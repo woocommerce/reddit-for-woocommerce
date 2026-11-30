@@ -36,7 +36,7 @@ Each line should start with change type prefix`(Fix|Add|…) - `, for example:
 
 If you remove the "Changelog entry" header, the Pull Request title will be used as the changelog entry.
 
-Add the `changelog: none` label if no changelog entry is needed.
+Add the `changelog:none` label if no changelog entry is needed.
 -->
 ### Changelog entry
 
