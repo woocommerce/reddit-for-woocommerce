@@ -526,6 +526,102 @@ class ConversionTrackingServiceTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The per-client and store-wide rate-limit filters change their limits.
+	 */
+	public function test_rate_limits_can_be_filtered() {
+		add_filter(
+			Helper::with_prefix( 'capi_rate_limit_per_client' ),
+			function () {
+				return 40;
+			}
+		);
+		add_filter(
+			Helper::with_prefix( 'capi_rate_limit_per_store' ),
+			function () {
+				return 45;
+			}
+		);
+
+		$this->tracker_mock->expects( $this->exactly( 45 ) )->method( 'track_page_view' );
+
+		for ( $i = 0; $i < 40; $i++ ) {
+			$this->assertSame( 0, $this->send_page_view( '203.0.113.1' ) );
+		}
+
+		$this->assertSame( 429, $this->send_page_view( '203.0.113.1' ) );
+
+		for ( $i = 0; $i < 5; $i++ ) {
+			$this->assertSame( 0, $this->send_page_view( '198.51.100.1' ) );
+		}
+
+		$this->assertSame( 429, $this->send_page_view( '198.51.100.1' ) );
+	}
+
+	/**
+	 * A filtered per-client limit that isn't a positive integer falls back to 30.
+	 *
+	 * @dataProvider invalid_rate_limit_provider
+	 *
+	 * @param mixed $limit Value returned by the filter.
+	 */
+	public function test_invalid_filtered_client_rate_limit_falls_back_to_default( $limit ) {
+		add_filter(
+			Helper::with_prefix( 'capi_rate_limit_per_client' ),
+			function () use ( $limit ) {
+				return $limit;
+			}
+		);
+
+		$this->tracker_mock->expects( $this->exactly( 30 ) )->method( 'track_page_view' );
+
+		for ( $i = 0; $i < 30; $i++ ) {
+			$this->assertSame( 0, $this->send_page_view( '203.0.113.1' ) );
+		}
+
+		$this->assertSame( 429, $this->send_page_view( '203.0.113.1' ) );
+	}
+
+	/**
+	 * A filtered store-wide limit that isn't a positive integer falls back to 300.
+	 *
+	 * @dataProvider invalid_rate_limit_provider
+	 *
+	 * @param mixed $limit Value returned by the filter.
+	 */
+	public function test_invalid_filtered_store_rate_limit_falls_back_to_default( $limit ) {
+		add_filter(
+			Helper::with_prefix( 'capi_rate_limit_per_store' ),
+			function () use ( $limit ) {
+				return $limit;
+			}
+		);
+
+		$this->tracker_mock->expects( $this->exactly( 300 ) )->method( 'track_page_view' );
+
+		for ( $i = 0; $i < 300; $i++ ) {
+			$this->assertSame( 0, $this->send_page_view( '203.0.113.' . intdiv( $i, 30 ) ) );
+		}
+
+		$this->assertSame( 429, $this->send_page_view( '203.0.113.200' ) );
+	}
+
+	/**
+	 * Invalid values returned by a rate-limit filter.
+	 *
+	 * @return array
+	 */
+	public function invalid_rate_limit_provider(): array {
+		return array(
+			'null'         => array( null ),
+			'zero'         => array( 0 ),
+			'negative'     => array( -5 ),
+			'decimal'      => array( 1.5 ),
+			'not a number' => array( 'abc' ),
+			'array'        => array( array( 40 ) ),
+		);
+	}
+
+	/**
 	 * Requests rejected as invalid don't count toward the rate limits.
 	 */
 	public function test_invalid_requests_do_not_count_toward_rate_limits() {

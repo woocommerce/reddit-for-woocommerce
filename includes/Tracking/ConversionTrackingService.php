@@ -409,13 +409,13 @@ class ConversionTrackingService implements ServiceStatusInterface {
 
 		$client_count = $this->get_rate_limit_count( $client_key, $window );
 
-		if ( $client_count >= self::RATE_LIMIT_PER_CLIENT ) {
+		if ( $client_count >= $this->get_client_rate_limit() ) {
 			return false;
 		}
 
 		$store_count = $this->get_rate_limit_count( $store_key, $window );
 
-		if ( $store_count >= self::RATE_LIMIT_PER_STORE ) {
+		if ( $store_count >= $this->get_store_rate_limit() ) {
 			return false;
 		}
 
@@ -437,6 +437,70 @@ class ConversionTrackingService implements ServiceStatusInterface {
 		);
 
 		return true;
+	}
+
+	/**
+	 * Returns the number of requests one client can make per window, after filtering.
+	 *
+	 * @since n.e.x.t
+	 *
+	 * @return int
+	 */
+	private function get_client_rate_limit(): int {
+		/**
+		 * Filters how many requests one client IP address can make to the public
+		 * AJAX conversion tracking endpoints per one-minute window.
+		 *
+		 * The limit is shared by the AddToCart, ViewContent and PageVisit endpoints.
+		 * Raise it when visitors share an IP address, such as behind a proxy that
+		 * doesn't pass on the client's address.
+		 *
+		 * @since n.e.x.t
+		 *
+		 * @param int $limit Requests per window. Default 30.
+		 */
+		$limit = apply_filters( Helper::with_prefix( 'capi_rate_limit_per_client' ), self::RATE_LIMIT_PER_CLIENT );
+
+		return self::validate_rate_limit( $limit, self::RATE_LIMIT_PER_CLIENT );
+	}
+
+	/**
+	 * Returns the number of requests the whole store accepts per window, after filtering.
+	 *
+	 * @since n.e.x.t
+	 *
+	 * @return int
+	 */
+	private function get_store_rate_limit(): int {
+		/**
+		 * Filters how many requests the whole store accepts on the public AJAX
+		 * conversion tracking endpoints per one-minute window.
+		 *
+		 * The limit is shared by the AddToCart, ViewContent and PageVisit endpoints.
+		 * Raise it for a high-traffic store.
+		 *
+		 * @since n.e.x.t
+		 *
+		 * @param int $limit Requests per window. Default 300.
+		 */
+		$limit = apply_filters( Helper::with_prefix( 'capi_rate_limit_per_store' ), self::RATE_LIMIT_PER_STORE );
+
+		return self::validate_rate_limit( $limit, self::RATE_LIMIT_PER_STORE );
+	}
+
+	/**
+	 * Returns a filtered rate limit, or the default when it isn't a positive integer.
+	 *
+	 * @since n.e.x.t
+	 *
+	 * @param mixed $limit    Value returned by the filter.
+	 * @param int   $fallback Limit to use when the filtered value is invalid.
+	 * @return int
+	 */
+	private static function validate_rate_limit( $limit, int $fallback ): int {
+		$limit = filter_var( $limit, FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1 ) ) );
+
+		return false === $limit ? $fallback : $limit;
 	}
 
 	/**
