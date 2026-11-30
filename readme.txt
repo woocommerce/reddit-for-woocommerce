@@ -56,11 +56,11 @@ Yes, it uses a [Jetpack](https://jetpack.com/) account to connect and communicat
 == Changelog ==
 
 = 1.1.1 - 2026-11-30 =
-* Add - Pass 'conversion_pixel_id' when creating campaigns.
 * Add - Validate the store currency and block onboarding and catalog creation when it isn't supported by Reddit.
+* Fix - Conversions API events no longer fail on page-cached sites, and failed events are always logged.
 * Fix - Exclude hidden and password-protected products from the Reddit catalog.
-* Fix - Fixed CAPI tracking on cached pages.
 * Fix - Reset the onboarding campaign budget to the recommended value after a campaign is created.
+* Fix - Stop campaign creation early with a clear message when no Reddit pixel is connected.
 * Tweak - Tighten capability checks for admin screens and AJAX actions.
 
 = 1.1.0 - 2026-11-25 =
