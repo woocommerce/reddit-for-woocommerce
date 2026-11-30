@@ -106,49 +106,57 @@ class ConversionTrackingServiceTest extends WP_UnitTestCase {
 	 * wp_die() here and fail the test.
 	 */
 	public function test_page_view_processes_without_nonce(): void {
-		$_POST['payload'] = wp_slash( wp_json_encode( array( 'conversionId' => 'evt-page' ) ) );
+		unset( $_REQUEST['security'] );
+		$this->set_payload( array( 'conversionId' => self::CONVERSION_ID ) );
 
-		$tracker = $this->createMock( ConversionTrackerInterface::class );
-		$tracker->expects( $this->once() )
+		$this->tracker_mock->expects( $this->once() )
 			->method( 'track_page_view' )
-			->with( 'evt-page' );
+			->with( self::CONVERSION_ID );
 
-		( new ConversionTrackingService( $tracker ) )->handle_async_page_view();
+		$this->service->handle_async_page_view();
 	}
 
 	/**
 	 * A ViewContent beacon with no nonce still reaches the tracker.
 	 */
 	public function test_view_content_processes_without_nonce(): void {
-		$_POST['payload'] = wp_slash( wp_json_encode( array(
-			'products'     => array( 'id' => 123 ),
-			'conversionId' => 'evt-view',
-		) ) );
+		unset( $_REQUEST['security'] );
+		$product_id = \WC_Helper_Product::create_simple_product()->get_id();
 
-		$tracker = $this->createMock( ConversionTrackerInterface::class );
-		$tracker->expects( $this->once() )
+		$this->set_payload(
+			array(
+				'products'     => array( 'id' => $product_id ),
+				'conversionId' => self::CONVERSION_ID,
+			)
+		);
+
+		$this->tracker_mock->expects( $this->once() )
 			->method( 'track_view_content' )
-			->with( 123, 'evt-view' );
+			->with( $product_id, self::CONVERSION_ID );
 
-		( new ConversionTrackingService( $tracker ) )->handle_async_view_content();
+		$this->service->handle_async_view_content();
 	}
 
 	/**
 	 * An AddToCart beacon with no nonce still reaches the tracker.
 	 */
 	public function test_add_to_cart_processes_without_nonce(): void {
-		$_POST['payload'] = wp_slash( wp_json_encode( array(
-			'productId'    => 55,
-			'quantity'     => 2,
-			'conversionId' => 'evt-cart',
-		) ) );
+		unset( $_REQUEST['security'] );
+		$product_id = \WC_Helper_Product::create_simple_product()->get_id();
 
-		$tracker = $this->createMock( ConversionTrackerInterface::class );
-		$tracker->expects( $this->once() )
+		$this->set_payload(
+			array(
+				'productId'    => $product_id,
+				'quantity'     => 2,
+				'conversionId' => self::CONVERSION_ID,
+			)
+		);
+
+		$this->tracker_mock->expects( $this->once() )
 			->method( 'track_add_to_cart' )
-			->with( 55, 2, 'evt-cart' );
+			->with( $product_id, 2, self::CONVERSION_ID );
 
-		( new ConversionTrackingService( $tracker ) )->handle_async_add_to_cart();
+		$this->service->handle_async_add_to_cart();
 	}
 
 	/**
