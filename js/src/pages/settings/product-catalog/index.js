@@ -119,6 +119,12 @@ const ProductCatalog = () => {
 			);
 		}
 
+		// Without a CSV, the message depends on whether any product can be exported,
+		// which is only known once the settings load.
+		if ( ! hasExport && ! hasFinishedResolution ) {
+			return null;
+		}
+
 		if ( ! hasExport && ! hasExportableProducts ) {
 			return __(
 				'Only physical products can be exported to Reddit. Publish a physical product to generate a CSV.',
@@ -220,16 +226,19 @@ const ProductCatalog = () => {
 				indicator={ getIndicator() }
 				actions={ <CatalogRoleNotice /> }
 			>
-				{ lastExported && ! fileUrl && hasExportableProducts && (
-					<div className="rfw-product-catalog__help">
-						<p>
-							{ __(
-								'The CSV file may have been deleted and could not be found. Click "Generate CSV" to regenerate a new one.',
-								'reddit-for-woocommerce'
-							) }
-						</p>
-					</div>
-				) }
+				{ lastExported &&
+					! fileUrl &&
+					hasFinishedResolution &&
+					hasExportableProducts && (
+						<div className="rfw-product-catalog__help">
+							<p>
+								{ __(
+									'The CSV file may have been deleted and could not be found. Click "Generate CSV" to regenerate a new one.',
+									'reddit-for-woocommerce'
+								) }
+							</p>
+						</div>
+					) }
 			</AccountCard>
 		</>
 	);

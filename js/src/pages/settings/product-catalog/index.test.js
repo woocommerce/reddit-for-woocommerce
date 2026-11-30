@@ -54,6 +54,25 @@ describe( 'ProductCatalog', () => {
 		).not.toBeInTheDocument();
 	} );
 
+	it( 'shows neither the export message nor the regenerate note while settings load and no CSV exists', () => {
+		mockSettings( {
+			hasFinishedResolution: false,
+			hasExportableProducts: true,
+		} );
+
+		render( <ProductCatalog /> );
+
+		expect(
+			screen.queryByText( /Last exported/i )
+		).not.toBeInTheDocument();
+		expect(
+			screen.queryByText( /Only physical products can be exported/i )
+		).not.toBeInTheDocument();
+		expect(
+			screen.queryByText( /may have been deleted/i )
+		).not.toBeInTheDocument();
+	} );
+
 	it( 'asks to regenerate the CSV when a previous CSV is gone and products can be exported', () => {
 		mockSettings( { hasExportableProducts: true } );
 
