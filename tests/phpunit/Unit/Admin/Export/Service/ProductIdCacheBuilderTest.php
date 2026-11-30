@@ -2,16 +2,13 @@
 /**
  * Unit tests for the ProductIdCacheBuilder class.
  *
- * Validates that handle_batch() correctly filters to physical products,
- * fires cache_completed on empty results regardless of page, and continues
- * pagination when a page has only virtual products.
- *
  * @package RedditForWooCommerce\Tests\Unit\Admin\Export\Service
  */
 
 namespace RedditForWooCommerce\Tests\Unit\Admin\Export\Service;
 
 use WP_UnitTestCase;
+use WC_Product_Simple;
 use RedditForWooCommerce\Admin\Export\Service\ProductIdCacheBuilder;
 use RedditForWooCommerce\Admin\MetaBox\ChannelVisibilityMetaBox;
 use RedditForWooCommerce\Utils\Helper;
@@ -24,6 +21,8 @@ use RedditForWooCommerce\Utils\Storage\OptionDefaults;
 class ProductIdCacheBuilderTest extends WP_UnitTestCase {
 
 	/**
+	 * Instance under test.
+	 *
 	 * @var ProductIdCacheBuilder
 	 */
 	private $builder;
@@ -153,23 +152,26 @@ class ProductIdCacheBuilderTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Creates a simple product.
+	 * Creates a published simple product.
 	 *
-	 * @param bool   $is_virtual      Whether the product is virtual.
-	 * @param bool   $is_downloadable Whether the product is downloadable.
-	 * @param string $status          Product status.
+	 * @param array $props Product props that override the defaults.
 	 *
-	 * @return \WC_Product_Simple
+	 * @return int Product ID.
 	 */
-	private function create_product( bool $is_virtual = false, bool $is_downloadable = false, string $status = 'publish' ): \WC_Product_Simple {
-		$product = new \WC_Product_Simple();
-		$product->set_name( 'Product' );
-		$product->set_status( $status );
-		$product->set_virtual( $is_virtual );
-		$product->set_downloadable( $is_downloadable );
-		$product->save();
+	private function create_product( array $props = array() ): int {
+		$product = new WC_Product_Simple();
+		$product->set_props(
+			array_merge(
+				array(
+					'name'          => 'Test product',
+					'regular_price' => '10',
+					'status'        => 'publish',
+				),
+				$props
+			)
+		);
 
-		return $product;
+		return $product->save();
 	}
 
 	/**
@@ -184,8 +186,8 @@ class ProductIdCacheBuilderTest extends WP_UnitTestCase {
 	 * products are published.
 	 */
 	public function test_has_exportable_products_is_false_with_only_virtual_and_downloadable_products(): void {
-		$this->create_product( true );
-		$this->create_product( false, true );
+		$this->create_product( array( 'virtual' => true ) );
+		$this->create_product( array( 'downloadable' => true ) );
 
 		$this->assertFalse( $this->builder->has_exportable_products() );
 	}
@@ -195,7 +197,7 @@ class ProductIdCacheBuilderTest extends WP_UnitTestCase {
 	 * is not published.
 	 */
 	public function test_has_exportable_products_is_false_with_only_unpublished_physical_products(): void {
-		$this->create_product( false, false, 'draft' );
+		$this->create_product( array( 'status' => 'draft' ) );
 
 		$this->assertFalse( $this->builder->has_exportable_products() );
 	}
@@ -205,8 +207,8 @@ class ProductIdCacheBuilderTest extends WP_UnitTestCase {
 	 * is excluded from the Reddit catalog.
 	 */
 	public function test_has_exportable_products_is_false_when_physical_product_is_excluded_from_catalog(): void {
-		$product = $this->create_product();
-		update_post_meta( $product->get_id(), Helper::with_prefix( ChannelVisibilityMetaBox::CATALOG_ITEM ), '0' );
+		$product_id = $this->create_product();
+		update_post_meta( $product_id, Helper::with_prefix( ChannelVisibilityMetaBox::CATALOG_ITEM ), '0' );
 
 		$this->assertFalse( $this->builder->has_exportable_products() );
 	}
@@ -215,9 +217,56 @@ class ProductIdCacheBuilderTest extends WP_UnitTestCase {
 	 * Tests that has_exportable_products() is true when a published physical product exists.
 	 */
 	public function test_has_exportable_products_is_true_with_a_physical_product(): void {
-		$this->create_product( true );
+		$this->create_product( array( 'virtual' => true ) );
 		$this->create_product();
 
 		$this->assertTrue( $this->builder->has_exportable_products() );
+	}
+
+	private function scan_first_page(): array {
+		$this->builder->handle_batch( 1 );
+
+		return Options::get( OptionDefaults::EXPORT_PRODUCT_IDS, array() );
+	}
+
+	public function test_handle_batch_excludes_hidden_products(): void {
+		$visible_id = $this->create_product();
+		$hidden_id  = $this->create_product( array( 'catalog_visibility' => 'hidden' ) );
+
+		$ids = $this->scan_first_page();
+
+		$this->assertContains( $visible_id, $ids );
+		$this->assertNotContains( $hidden_id, $ids );
+	}
+
+	public function test_handle_batch_excludes_password_protected_products(): void {
+		$public_id    = $this->create_product();
+		$protected_id = $this->create_product( array( 'post_password' => 'secret' ) );
+
+		$ids = $this->scan_first_page();
+
+		$this->assertContains( $public_id, $ids );
+		$this->assertNotContains( $protected_id, $ids );
+	}
+
+	public function test_handle_batch_keeps_shop_only_and_search_only_products(): void {
+		$shop_only_id   = $this->create_product( array( 'catalog_visibility' => 'catalog' ) );
+		$search_only_id = $this->create_product( array( 'catalog_visibility' => 'search' ) );
+
+		$ids = $this->scan_first_page();
+
+		$this->assertContains( $shop_only_id, $ids );
+		$this->assertContains( $search_only_id, $ids );
+	}
+
+	public function test_handle_batch_keeps_excluding_products_turned_off_in_channel_visibility(): void {
+		$included_id = $this->create_product();
+		$excluded_id = $this->create_product();
+		update_post_meta( $excluded_id, Helper::with_prefix( ChannelVisibilityMetaBox::CATALOG_ITEM ), '0' );
+
+		$ids = $this->scan_first_page();
+
+		$this->assertContains( $included_id, $ids );
+		$this->assertNotContains( $excluded_id, $ids );
 	}
 }
