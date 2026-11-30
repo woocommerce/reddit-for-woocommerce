@@ -1,5 +1,13 @@
 *** Reddit for WooCommerce Changelog ***
 
+= 1.1.1 - 2026-11-30 =
+* Add - Validate the store currency and block onboarding and catalog creation when it isn't supported by Reddit.
+* Fix - Conversions API events no longer fail on page-cached sites, and failed events are always logged.
+* Fix - Exclude hidden and password-protected products from the Reddit catalog.
+* Fix - Reset the onboarding campaign budget to the recommended value after a campaign is created.
+* Fix - Stop campaign creation early with a clear message when no Reddit pixel is connected.
+* Tweak - Tighten capability checks for admin screens and AJAX actions.
+
 = 1.1.0 - 2026-11-25 =
 * Add - Send hashed customer match keys (email, phone number, external ID) with Reddit conversion events when Advanced Sharing is enabled.
 * Dev - Update dompurify to 3.4.18 to resolve Dependabot security alerts.
