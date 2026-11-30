@@ -197,7 +197,8 @@ class ProductIdCacheBuilder implements CacheBuilderInterface {
 	 * Whether at least one published product would be exported.
 	 *
 	 * Uses the same rules as handle_batch(): the product must be visible in the Reddit
-	 * catalog and physical (not virtual and not downloadable).
+	 * catalog, not hidden or password-protected, and physical (not virtual and not
+	 * downloadable).
 	 *
 	 * @since n.e.x.t
 	 *
@@ -206,12 +207,13 @@ class ProductIdCacheBuilder implements CacheBuilderInterface {
 	public function has_exportable_products(): bool {
 		$query = new \WC_Product_Query(
 			array(
-				'limit'           => 1,
-				'status'          => 'publish',
-				'return'          => 'ids',
-				'virtual'         => false,
-				'downloadable'    => false,
-				'reddit_meta_key' => Helper::with_prefix( ChannelVisibilityMetaBox::CATALOG_ITEM ),
+				'limit'                               => 1,
+				'status'                              => 'publish',
+				'return'                              => 'ids',
+				'virtual'                             => false,
+				'downloadable'                        => false,
+				'reddit_meta_key'                     => Helper::with_prefix( ChannelVisibilityMetaBox::CATALOG_ITEM ),
+				'reddit_exclude_hidden_and_protected' => true,
 			)
 		);
 

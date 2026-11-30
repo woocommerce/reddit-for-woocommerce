@@ -214,6 +214,26 @@ class ProductIdCacheBuilderTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Tests that has_exportable_products() is false when the only physical product is
+	 * hidden, since handle_batch() would leave it out of the export.
+	 */
+	public function test_has_exportable_products_is_false_with_only_hidden_physical_products(): void {
+		$this->create_product( array( 'catalog_visibility' => 'hidden' ) );
+
+		$this->assertFalse( $this->builder->has_exportable_products() );
+	}
+
+	/**
+	 * Tests that has_exportable_products() is false when the only physical product is
+	 * password-protected, since handle_batch() would leave it out of the export.
+	 */
+	public function test_has_exportable_products_is_false_with_only_password_protected_physical_products(): void {
+		$this->create_product( array( 'post_password' => 'secret' ) );
+
+		$this->assertFalse( $this->builder->has_exportable_products() );
+	}
+
+	/**
 	 * Tests that has_exportable_products() is true when a published physical product exists.
 	 */
 	public function test_has_exportable_products_is_true_with_a_physical_product(): void {
