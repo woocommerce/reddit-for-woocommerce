@@ -55,6 +55,14 @@ Yes, it uses a [Jetpack](https://jetpack.com/) account to connect and communicat
 
 == Changelog ==
 
+= 1.1.1 - 2026-11-30 =
+* Add - Pass 'conversion_pixel_id' when creating campaigns.
+* Add - Validate the store currency and block onboarding and catalog creation when it isn't supported by Reddit.
+* Fix - Exclude hidden and password-protected products from the Reddit catalog.
+* Fix - Fixed CAPI tracking on cached pages.
+* Fix - Reset the onboarding campaign budget to the recommended value after a campaign is created.
+* Tweak - Tighten capability checks for admin screens and AJAX actions.
+
 = 1.1.0 - 2026-11-25 =
 * Add - Send hashed customer match keys (email, phone number, external ID) with Reddit conversion events when Advanced Sharing is enabled.
 * Dev - Update dompurify to 3.4.18 to resolve Dependabot security alerts.
@@ -66,10 +74,5 @@ Yes, it uses a [Jetpack](https://jetpack.com/) account to connect and communicat
 * Fix - Variation forms no longer stay stuck loading when Reddit tracking data is missing from the page.
 * Tweak - Bump WooCommerce "tested up to" version to 11.3.
 * Tweak - Update the WordPress.com logo on the account connection card.
-
-= 1.0.7 - 2026-10-08 =
-* Add - "Channel visibility" meta box on the product edit screen to show or hide each product in the Reddit catalog.
-* Add - Reddit Ads promotion in the "Order attribution" meta box for orders from Reddit.
-* Tweak - Bump WooCommerce "tested up to" version to 11.2.
 
 [See changelog for all versions](https://raw.githubusercontent.com/woocommerce/reddit-for-woocommerce/trunk/changelog.txt).
