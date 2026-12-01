@@ -152,7 +152,7 @@ abstract class AbstractEventPayloadBase implements ConversionCommonPayloadInterf
 	 * AddToCart's price × quantity, Purchase's per-line tax-inclusive unit
 	 * price) doesn't emit floating-point tails in the payload.
 	 *
-	 * @since 1.0.7
+	 * @since n.e.x.t
 	 *
 	 * @param float $amount Monetary amount to round.
 	 * @return float Rounded amount.
