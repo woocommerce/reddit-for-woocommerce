@@ -67,7 +67,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	 *
 	 * @var int
 	 */
-	private const RATE_LIMIT_PER_STORE = 300;
+	private const RATE_LIMIT_PER_STORE = 1200;
 
 	/**
 	 * Largest quantity accepted by the public AJAX AddToCart endpoint.
@@ -481,7 +481,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 		 *
 		 * @since n.e.x.t
 		 *
-		 * @param int $limit Requests per window. Default 300.
+		 * @param int $limit Requests per window. Default 1200.
 		 */
 		$limit = apply_filters( Helper::with_prefix( 'capi_rate_limit_per_store' ), self::RATE_LIMIT_PER_STORE );
 

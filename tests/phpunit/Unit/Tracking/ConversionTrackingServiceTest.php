@@ -498,12 +498,12 @@ class ConversionTrackingServiceTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * The whole store accepts at most 300 requests per window, across all clients.
+	 * The whole store accepts at most 1200 requests per window, across all clients.
 	 */
-	public function test_store_is_rate_limited_after_300_requests() {
-		$this->tracker_mock->expects( $this->exactly( 300 ) )->method( 'track_page_view' );
+	public function test_store_is_rate_limited_after_1200_requests() {
+		$this->tracker_mock->expects( $this->exactly( 1200 ) )->method( 'track_page_view' );
 
-		for ( $i = 0; $i < 300; $i++ ) {
+		for ( $i = 0; $i < 1200; $i++ ) {
 			$this->assertSame( 0, $this->send_page_view( '203.0.113.' . intdiv( $i, 30 ) ) );
 		}
 
@@ -514,13 +514,13 @@ class ConversionTrackingServiceTest extends WP_UnitTestCase {
 	 * Requests a client makes over its own limit don't use up the store-wide allowance.
 	 */
 	public function test_client_over_its_limit_does_not_use_store_allowance() {
-		$this->tracker_mock->expects( $this->exactly( 300 ) )->method( 'track_page_view' );
+		$this->tracker_mock->expects( $this->exactly( 1200 ) )->method( 'track_page_view' );
 
 		for ( $i = 0; $i < 100; $i++ ) {
 			$this->send_page_view( '203.0.113.1' );
 		}
 
-		for ( $i = 0; $i < 270; $i++ ) {
+		for ( $i = 0; $i < 1170; $i++ ) {
 			$this->assertSame( 0, $this->send_page_view( '198.51.100.' . intdiv( $i, 30 ) ) );
 		}
 	}
@@ -582,7 +582,7 @@ class ConversionTrackingServiceTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * A filtered store-wide limit that isn't a positive integer falls back to 300.
+	 * A filtered store-wide limit that isn't a positive integer falls back to 1200.
 	 *
 	 * @dataProvider invalid_rate_limit_provider
 	 *
@@ -596,9 +596,9 @@ class ConversionTrackingServiceTest extends WP_UnitTestCase {
 			}
 		);
 
-		$this->tracker_mock->expects( $this->exactly( 300 ) )->method( 'track_page_view' );
+		$this->tracker_mock->expects( $this->exactly( 1200 ) )->method( 'track_page_view' );
 
-		for ( $i = 0; $i < 300; $i++ ) {
+		for ( $i = 0; $i < 1200; $i++ ) {
 			$this->assertSame( 0, $this->send_page_view( '203.0.113.' . intdiv( $i, 30 ) ) );
 		}
 
