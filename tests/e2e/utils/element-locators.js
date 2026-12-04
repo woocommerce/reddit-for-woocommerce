@@ -195,12 +195,21 @@ export default class ElementLocators {
 	}
 
 	/**
-	 * Get the disconnect button inside the Reddit account card.
+	 * Get the "Manage Reddit connection" card on the Settings page.
+	 *
+	 * @return {import('@playwright/test').Locator} The Settings Reddit connection card.
+	 */
+	getSettingsRedditConnectionCard() {
+		return this.page.locator( '.rfw-linked-accounts' );
+	}
+
+	/**
+	 * Get the disconnect button inside the Settings Reddit connection card.
 	 *
 	 * @return {import('@playwright/test').Locator} The disconnect button locator.
 	 */
 	getRedditDisconnectButton() {
-		return this.getRedditAccountCard().getByRole( 'button', {
+		return this.getSettingsRedditConnectionCard().getByRole( 'button', {
 			name: 'Disconnect Reddit account',
 		} );
 	}
@@ -258,7 +267,7 @@ export default class ElementLocators {
 	getShareDataToggle() {
 		return this.page
 			.locator( '.rfw-data-sharing' )
-			.getByLabel( 'Share data with Reddit' );
+			.getByRole( 'switch', { name: 'Share data with Reddit' } );
 	}
 
 	/**
