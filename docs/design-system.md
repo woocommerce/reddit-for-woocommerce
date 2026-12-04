@@ -7,7 +7,7 @@ Reddit for WooCommerce lints and builds its UI code against the [WordPress Desig
 The ESLint rule [`use-recommended-components`](https://github.com/WordPress/gutenberg/blob/trunk/packages/eslint-plugin/docs/rules/use-recommended-components.md) flags imports of components that WordPress no longer recommends, such as `Card`, `Flex` or `Notice` from `@wordpress/components`, and names the replacement. It also flags `@wordpress/ui` components that are not yet marked as ready to use.
 
 - The rule runs as `wpds/use-recommended-components`. `@woocommerce/eslint-plugin` registers an older copy of `@wordpress/eslint-plugin` under the `@wordpress` name, so `eslint.config.js` takes this rule from the latest copy and registers it under its own name.
-- Existing uses are recorded in `eslint-suppressions.json` ([ESLint bulk suppressions](https://eslint.org/docs/latest/use/suppressions)). Only new uses fail.
+- Existing uses are recorded in `eslint-suppressions.json` ([ESLint bulk suppressions](https://eslint.org/docs/latest/use/suppressions)) as a count per file. Lint fails when a file has more uses than its count, so a file with no entry fails on its first use. Within a file that already has an entry, swapping one flagged component for another keeps the count the same and passes, so check the imports you add by hand.
 - After you migrate a file, run `npm run lint:js:prune-suppressions` and commit the updated `eslint-suppressions.json`. Lint fails while the file still lists uses that no longer exist.
 - Do not add new entries to the suppressions file to get a change through. Use the recommended component, or discuss the exception in the pull request.
 
