@@ -42,6 +42,18 @@ const Description = ( { children, className } ) => (
 );
 
 /**
+ * Bold line of text in a Settings card, such as the label above a description.
+ *
+ * @param {Object} props React props.
+ * @param {JSX.Element} props.children Text content.
+ */
+const RowTitle = ( { children } ) => (
+	<Text render={ <p /> } className="rfw-settings-card__row-title">
+		{ children }
+	</Text>
+);
+
+/**
  * A row with text on the left and an action, such as a button, on the right.
  * The action moves below the text on narrow screens.
  *
@@ -53,11 +65,7 @@ const Description = ( { children, className } ) => (
 const Row = ( { title, description, action } ) => (
 	<div className="rfw-settings-card__row">
 		<div className="rfw-settings-card__row-text">
-			{ title && (
-				<Text render={ <p /> } className="rfw-settings-card__row-title">
-					{ title }
-				</Text>
-			) }
+			{ title && <RowTitle>{ title }</RowTitle> }
 			{ description && <Description>{ description }</Description> }
 		</div>
 		{ action && (
@@ -68,5 +76,6 @@ const Row = ( { title, description, action } ) => (
 
 SettingsCard.Description = Description;
 SettingsCard.Row = Row;
+SettingsCard.RowTitle = RowTitle;
 
 export default SettingsCard;

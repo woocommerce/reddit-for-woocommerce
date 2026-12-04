@@ -97,12 +97,9 @@ export default function LinkedAccounts() {
 					height="40"
 				/>
 				<div className="rfw-linked-accounts__details">
-					<Text
-						render={ <p /> }
-						className="rfw-settings-card__row-title"
-					>
+					<SettingsCard.RowTitle>
 						{ __( 'Reddit', 'reddit-for-woocommerce' ) }
-					</Text>
+					</SettingsCard.RowTitle>
 					{ details.map( ( detail ) => (
 						<Text render={ <p /> } key={ detail }>
 							{ detail }

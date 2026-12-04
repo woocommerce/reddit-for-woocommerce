@@ -23,8 +23,8 @@ import { recordRfwEvent } from '~/utils/tracks';
 /**
  * Settings card with the Reddit Ads FAQs, collapsed by default.
  *
- * Sends the same tracking event and context as the FAQs in the onboarding flow,
- * so FAQ reports stay comparable to before the Settings page used this card.
+ * Uses the onboarding FAQs' event name and context, so FAQ clicks from both places
+ * report together.
  *
  * @fires rfw_setup_ads_faq When the user expands or collapses an FAQ item.
  */
