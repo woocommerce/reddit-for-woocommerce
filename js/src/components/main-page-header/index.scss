@@ -1,0 +1,5 @@
+// Layout only: wc-admin insets its content by `--large-gap` on both sides. Span the
+// full width of the page like a WordPress Design System page header.
+.rfw-main-page-header {
+	margin-inline: calc(-1 * var(--large-gap, 40px));
+}
