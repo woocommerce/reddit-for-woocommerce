@@ -20,6 +20,7 @@ import { getOnboardingUrl } from '~/utils/urls';
 import useMenuLinkUpdate from '~/hooks/useMenuLinkUpdate';
 import './index.scss';
 import Faqs from '~/components/paid-ads/ads-campaign/faqs';
+import MainPageHeader from '~/components/main-page-header';
 
 const Settings = () => {
 	// Make the component highlight SFW entry in the WC legacy menu.
@@ -39,6 +40,9 @@ const Settings = () => {
 
 	return (
 		<div className="rfw-settings">
+			<MainPageHeader
+				sectionTitle={ __( 'Settings', 'reddit-for-woocommerce' ) }
+			/>
 			{ isOnboardingSuccessModalOpen && <OnboardingSuccessModal /> }
 
 			<Section

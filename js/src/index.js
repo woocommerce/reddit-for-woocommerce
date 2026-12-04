@@ -74,6 +74,9 @@ const registerPluginAdminPages = () => {
 				],
 				container: Settings,
 				path: '/reddit/settings',
+				// The Settings page renders its own page header (`MainPageHeader`),
+				// so turn off the wc-admin one.
+				layout: { header: false },
 				wpOpenMenu: 'toplevel_page_woocommerce-marketing',
 			},
 		];

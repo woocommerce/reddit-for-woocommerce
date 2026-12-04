@@ -1,11 +1,11 @@
 .rfw-settings {
+	.rfw-main-page-header + .rfw-section {
+		margin-block-start: var(--large-gap);
+	}
+
 	.rfw-section {
 		margin-inline: auto;
 		max-inline-size: 1032px;
-
-		&:first-child {
-			margin-block-start: var(--large-gap);
-		}
 
 		header {
 			max-inline-size: 328px;
