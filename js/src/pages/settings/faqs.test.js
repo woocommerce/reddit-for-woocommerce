@@ -2,7 +2,7 @@
  * External dependencies
  */
 import '@testing-library/jest-dom';
-import { screen, render } from '@testing-library/react';
+import { screen, render, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 /**
@@ -25,12 +25,16 @@ describe( 'Faqs', () => {
 	it( 'is collapsed by default', () => {
 		render( <Faqs /> );
 
-		expect(
-			screen.getByRole( 'heading', {
-				level: 2,
-				name: 'Frequently asked questions',
-			} )
-		).toBeInTheDocument();
+		// The heading must wrap the toggle button: a heading inside a button is
+		// presentational to assistive tech, which jsdom does not model.
+		const heading = screen.getByRole( 'heading', {
+			level: 2,
+			name: 'Frequently asked questions',
+		} );
+		expect( within( heading ).getByRole( 'button' ) ).toHaveAttribute(
+			'aria-expanded',
+			'false'
+		);
 		expect(
 			screen.queryByRole( 'button', { name: QUESTION } )
 		).not.toBeInTheDocument();

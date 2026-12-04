@@ -31,8 +31,8 @@ import { recordRfwEvent } from '~/utils/tracks';
 const Faqs = () => {
 	return (
 		<CollapsibleCard.Root className="rfw-settings-card rfw-settings-faqs">
-			<CollapsibleCard.Header>
-				<Card.Title render={ <h2 /> }>
+			<CollapsibleCard.Header render={ <h2 /> }>
+				<Card.Title>
 					{ __(
 						'Frequently asked questions',
 						'reddit-for-woocommerce'
