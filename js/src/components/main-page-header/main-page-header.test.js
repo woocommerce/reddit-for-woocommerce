@@ -3,6 +3,7 @@
  */
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
+import { resetLocaleData, setLocaleData } from '@wordpress/i18n';
 
 /**
  * Internal dependencies
@@ -52,6 +53,27 @@ describe( 'MainPageHeader', () => {
 		expect( document.title ).toBe(
 			'Settings ‹ Reddit for WooCommerce ‹ Marketing ‹ WooCommerce FR ‹ My Store & Co — WooCommerce'
 		);
+	} );
+
+	it( "uses WooCommerce's translation of the wc-admin title format", () => {
+		setLocaleData(
+			{
+				'%1$s &lsaquo; %2$s &#8212; WooCommerce': [
+					'%1$s &lsaquo; %2$s &#8212; 우커머스',
+				],
+			},
+			'woocommerce'
+		);
+
+		try {
+			render( <MainPageHeader sectionTitle="Settings" /> );
+
+			expect( document.title ).toBe(
+				'Settings ‹ Reddit for WooCommerce ‹ Marketing ‹ WooCommerce ‹ My Store & Co — 우커머스'
+			);
+		} finally {
+			resetLocaleData( undefined, 'woocommerce' );
+		}
 	} );
 
 	it( 'leaves the browser tab title alone without a section title', () => {

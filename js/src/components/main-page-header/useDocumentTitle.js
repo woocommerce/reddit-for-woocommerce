@@ -33,11 +33,14 @@ const useDocumentTitle = ( sectionTitle ) => {
 			woocommerceTranslation,
 		];
 
+		// The wc-admin header's own title format, in the `woocommerce` text domain, so the
+		// tab title keeps WooCommerce's translation of it (its translated name, direction
+		// marks). The wc-admin app script loads that translation on every wc-admin page.
 		document.title = decodeEntities(
 			sprintf(
 				// translators: 1: the current page, from the most specific to the least, separated by "‹". 2: the site title.
-				__( '%1$s ‹ %2$s — WooCommerce', 'reddit-for-woocommerce' ),
-				sections.join( ' ‹ ' ),
+				__( '%1$s &lsaquo; %2$s &#8212; WooCommerce', 'woocommerce' ), // eslint-disable-line @wordpress/i18n-text-domain
+				sections.join( ' &lsaquo; ' ),
 				getSetting( 'siteTitle', '' )
 			)
 		);
