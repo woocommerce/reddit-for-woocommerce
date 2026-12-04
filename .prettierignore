@@ -12,6 +12,9 @@ composer.lock
 .github/*
 !.github/scripts
 
+# ESLint writes and prunes this file; Prettier's formatting would churn on every prune.
+eslint-suppressions.json
+
 # from .eslintignore file.
 build
 build-dev
