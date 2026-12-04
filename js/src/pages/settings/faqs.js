@@ -53,10 +53,12 @@ const Faqs = () => {
 								} );
 							} }
 						>
-							<Collapsible.Trigger className="rfw-settings-faqs__question">
-								<span>{ question }</span>
-								<Icon icon={ chevronDown } size={ 24 } />
-							</Collapsible.Trigger>
+							<h3 className="rfw-settings-faqs__heading">
+								<Collapsible.Trigger className="rfw-settings-faqs__question">
+									<span>{ question }</span>
+									<Icon icon={ chevronDown } size={ 24 } />
+								</Collapsible.Trigger>
+							</h3>
 							<Collapsible.Panel className="rfw-settings-faqs__answer">
 								{ answer }
 							</Collapsible.Panel>

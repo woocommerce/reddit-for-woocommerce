@@ -202,7 +202,7 @@ const ProductCatalog = () => {
 				action={ getAction() }
 			/>
 			{ lastExported && ! fileUrl && (
-				<SettingsCard.Description className="rfw-product-catalog__help">
+				<SettingsCard.Description>
 					{ __(
 						'The CSV file may have been deleted and could not be found. Click "Generate CSV" to regenerate a new one.',
 						'reddit-for-woocommerce'

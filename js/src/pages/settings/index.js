@@ -2,7 +2,7 @@
  * External dependencies
  */
 import { __ } from '@wordpress/i18n';
-import { useEffect } from '@wordpress/element';
+import { useEffect, useRef } from '@wordpress/element';
 import { getHistory, getQuery } from '@woocommerce/navigation';
 import { Spinner } from '@wordpress/ui';
 
@@ -34,12 +34,18 @@ const Settings = () => {
 		useRedditAccountConfig();
 
 	// Render the cards together once everything they read has loaded, rather than
-	// each card showing its own spinner and appearing at a different time.
-	const isReady =
-		isConnected &&
+	// each card showing its own spinner and appearing at a different time. Only the
+	// first load waits: a later refetch, such as the account config after creating a
+	// catalog, must not unmount the cards and lose their state (e.g. a running export).
+	const hasLoadedRef = useRef( false );
+	if (
 		hasFinishedResolution &&
 		hasResolvedSettings &&
-		hasResolvedAccountConfig;
+		hasResolvedAccountConfig
+	) {
+		hasLoadedRef.current = true;
+	}
+	const isReady = isConnected && hasLoadedRef.current;
 
 	// Show onboarding success guide modal by visiting the path with a specific query `onboarding=success`.
 	// For example: `/wp-admin/admin.php?page=wc-admin&path=%2Freddit%2Fsettings&onboarding=success`.
@@ -67,7 +73,11 @@ const Settings = () => {
 					<Faqs />
 				</div>
 			) : (
-				<div className="rfw-settings__loading">
+				<div
+					className="rfw-settings__loading"
+					role="status"
+					aria-label={ __( 'Loading…', 'reddit-for-woocommerce' ) }
+				>
 					<Spinner />
 				</div>
 			) }
