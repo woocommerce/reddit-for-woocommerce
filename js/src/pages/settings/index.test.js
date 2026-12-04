@@ -128,6 +128,18 @@ describe( 'Settings', () => {
 		);
 	} );
 
+	it( 'waits for the account request before redirecting to onboarding', () => {
+		// `isConnected` is false until the account loads, so redirecting early
+		// would send every connected merchant to onboarding.
+		mockResolution( { isConnected: false, account: false } );
+		const { rerender } = render( <Settings /> );
+		expect( getHistory().replace ).not.toHaveBeenCalled();
+
+		mockResolution( { isConnected: false } );
+		rerender( <Settings /> );
+		expect( getHistory().replace ).toHaveBeenCalledTimes( 1 );
+	} );
+
 	it( 'opens the onboarding success modal with `onboarding=success`', () => {
 		getQuery.mockReturnValue( { onboarding: 'success' } );
 		mockResolution();
