@@ -44,7 +44,7 @@ Getting started with the Reddit for WooCommerce plugin is quick and easy! Just f
 
 == External services ==
 
-This plugin connects to a [Reddit](https://www.reddit.com) Business account to automatically sync the product catalog and track pixel and conversions events. For pixel tracking, the plugin loads the pixel script from https://www.redditstatic.com/ and sends product details, order totals, user IP address, and user agent information in the event payload. Tracking runs by default. If a consent management plugin that supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) is active, events are not sent when it reports that the shopper hasn't given marketing consent, and they stop as soon as the shopper withdraws it.
+This plugin connects to a [Reddit](https://www.reddit.com) Business account to automatically sync the product catalog and track pixel and conversions events. For pixel tracking, the plugin loads the pixel script from https://www.redditstatic.com/ and sends product details, order totals, user IP address, and user agent information in the event payload. Tracking runs by default. If a consent management plugin that supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) is active, the plugin checks it each time an event happens and sends nothing while it reports that the shopper hasn't given marketing consent, including right after the shopper withdraws consent on the page they are viewing.
 
 This service is provided by "Reddit, Inc.": [terms of use](https://redditinc.com/policies/user-agreement), [privacy policy](https://www.reddit.com/policies/privacy-policy).
 
