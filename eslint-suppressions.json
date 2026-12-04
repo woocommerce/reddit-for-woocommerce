@@ -1,0 +1,117 @@
+{
+  "js/src/components/app-input-control/index.js": {
+    "wpds/use-recommended-components": {
+      "count": 1
+    }
+  },
+  "js/src/components/app-notice/index.js": {
+    "wpds/use-recommended-components": {
+      "count": 1
+    }
+  },
+  "js/src/components/app-select-control/index.js": {
+    "wpds/use-recommended-components": {
+      "count": 1
+    }
+  },
+  "js/src/components/connected-icon-label/index.js": {
+    "wpds/use-recommended-components": {
+      "count": 2
+    }
+  },
+  "js/src/components/onboarding-success-modal/index.js": {
+    "wpds/use-recommended-components": {
+      "count": 2
+    }
+  },
+  "js/src/components/paid-ads/ads-campaign/paid-ads-features-section.js": {
+    "wpds/use-recommended-components": {
+      "count": 2
+    }
+  },
+  "js/src/components/paid-ads/budget-section/index.js": {
+    "wpds/use-recommended-components": {
+      "count": 1
+    }
+  },
+  "js/src/components/paid-ads/budget-setup/budget-radio-control.js": {
+    "wpds/use-recommended-components": {
+      "count": 1
+    }
+  },
+  "js/src/components/paid-ads/budget-setup/budget-setup-header.js": {
+    "wpds/use-recommended-components": {
+      "count": 1
+    }
+  },
+  "js/src/components/paid-ads/budget-setup/low-budget-notice.js": {
+    "wpds/use-recommended-components": {
+      "count": 2
+    }
+  },
+  "js/src/components/section/card/body.js": {
+    "wpds/use-recommended-components": {
+      "count": 1
+    }
+  },
+  "js/src/components/section/card/footer.js": {
+    "wpds/use-recommended-components": {
+      "count": 1
+    }
+  },
+  "js/src/components/section/card/index.js": {
+    "wpds/use-recommended-components": {
+      "count": 1
+    }
+  },
+  "js/src/components/section/index.js": {
+    "wpds/use-recommended-components": {
+      "count": 1
+    }
+  },
+  "js/src/meta-boxes/channel-visibility/channel-visibility-settings.js": {
+    "wpds/use-recommended-components": {
+      "count": 5
+    }
+  },
+  "js/src/meta-boxes/channel-visibility/promo-cta.js": {
+    "wpds/use-recommended-components": {
+      "count": 2
+    }
+  },
+  "js/src/meta-boxes/channel-visibility/reddit-ads-promo.js": {
+    "wpds/use-recommended-components": {
+      "count": 3
+    }
+  },
+  "js/src/meta-boxes/order-attribution/reddit-ads-promo.js": {
+    "wpds/use-recommended-components": {
+      "count": 3
+    }
+  },
+  "js/src/pages/onboarding/setup-stepper/skip-paid-ads-confirmation-modal/survey-modal.js": {
+    "wpds/use-recommended-components": {
+      "count": 3
+    }
+  },
+  "js/src/pages/onboarding/setup-stepper/skip-paid-ads-confirmation-modal/survey.js": {
+    "wpds/use-recommended-components": {
+      "count": 2
+    }
+  },
+  "js/src/pages/settings/data-sharing.js": {
+    "wpds/use-recommended-components": {
+      "count": 3
+    }
+  },
+  "js/src/pages/settings/disconnect-modal/confirm-modal.js": {
+    "wpds/use-recommended-components": {
+      "count": 1
+    }
+  },
+  "js/src/pages/settings/product-catalog/index.js": {
+    "wpds/use-recommended-components": {
+      "count": 1
+    }
+  }
+}
