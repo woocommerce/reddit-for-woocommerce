@@ -21,7 +21,12 @@ describe( 'MainPageHeader', () => {
 	} );
 
 	it( 'renders "Reddit" as the only level 1 heading', () => {
-		render( <MainPageHeader sectionTitle="Settings" /> );
+		const { container } = render(
+			<MainPageHeader sectionTitle="Settings" />
+		);
+
+		// The page styles position the header and the first section by this class.
+		expect( container.firstChild ).toHaveClass( 'rfw-main-page-header' );
 
 		expect( screen.getAllByRole( 'heading', { level: 1 } ) ).toHaveLength(
 			1
