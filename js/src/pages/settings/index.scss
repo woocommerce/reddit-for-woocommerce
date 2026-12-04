@@ -1,5 +1,4 @@
 .rfw-settings {
-	// The page header comes first, so the first section follows it.
 	.rfw-main-page-header + .rfw-section {
 		margin-block-start: var(--large-gap);
 	}
