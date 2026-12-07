@@ -123,12 +123,30 @@ final class AdminAssetsTest extends WP_UnitTestCase {
 		$this->assertFalse( wp_script_is( self::HANDLE, 'enqueued' ) );
 	}
 
-	public function test_assets_not_enqueued_for_manager_on_other_wc_admin_page(): void {
+	/**
+	 * WC Admin moves between its pages client-side, without a new request, so
+	 * the Reddit routes must already be registered on whichever wc-admin page
+	 * the merchant starts from. Otherwise the router has no match for
+	 * `/reddit/*` and renders its "not allowed" fallback.
+	 *
+	 * @dataProvider provide_non_reddit_wc_admin_paths
+	 *
+	 * @param string $path Value of the `path` query arg.
+	 */
+	public function test_assets_enqueued_for_manager_on_any_wc_admin_page( string $path ): void {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
-		$this->visit( 'admin.php', '/analytics/overview' );
+		$this->visit( 'admin.php', $path );
 
 		( new Assets() )->enqueue_assets();
 
-		$this->assertFalse( wp_script_is( self::HANDLE, 'enqueued' ) );
+		$this->assertTrue( wp_script_is( self::HANDLE, 'enqueued' ) );
+	}
+
+	public function provide_non_reddit_wc_admin_paths(): array {
+		return array(
+			'home'      => array( '' ),
+			'marketing' => array( '/marketing' ),
+			'analytics' => array( '/analytics/overview' ),
+		);
 	}
 }
