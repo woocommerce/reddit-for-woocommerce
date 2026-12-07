@@ -17,6 +17,7 @@ namespace RedditForWooCommerce\Tests\Integration\Tracking;
 
 use WP_UnitTestCase;
 use WP_REST_Response;
+use WC_Product_Simple;
 use RedditForWooCommerce\Tracking\RemoteConversionTracker;
 use RedditForWooCommerce\Tracking\ConversionEventLogger;
 use RedditForWooCommerce\Connection\WcsClient;
@@ -35,6 +36,8 @@ class RemoteConversionTrackerTest extends WP_UnitTestCase {
 
 	public function tear_down(): void {
 		Options::delete( OptionDefaults::PIXEL_ID );
+		Options::delete( OptionDefaults::DUMMY_PURCHASE_TRACKED );
+		Options::delete( OptionDefaults::COLLECT_PII );
 		parent::tear_down();
 	}
 
@@ -119,5 +122,151 @@ class RemoteConversionTrackerTest extends WP_UnitTestCase {
 			array( 'data' => array() ),
 			array( 'event' => 'PURCHASE' )
 		);
+	}
+
+	/**
+	 * Captures the payloads track_dummy_purchase() dispatches, without sending them.
+	 *
+	 * @param array $payloads Receives each dispatched payload.
+	 * @return RemoteConversionTracker Tracker whose dispatched payloads land in $payloads.
+	 */
+	private function dummy_purchase_tracker( array &$payloads ): RemoteConversionTracker {
+		$hook = 'reddit_for_woocommerce_send_conversion_event';
+
+		remove_all_actions( $hook );
+		add_action(
+			$hook,
+			function ( $payload ) use ( &$payloads ) {
+				$payloads[] = $payload;
+			}
+		);
+
+		return new RemoteConversionTracker(
+			$this->createMock( WcsClient::class ),
+			$this->createMock( ConversionEventLogger::class )
+		);
+	}
+
+	/**
+	 * Order statuses the onboarding purchase used to read from, plus a store with no orders.
+	 *
+	 * @return array<string,array{0:string|null}>
+	 */
+	public function store_order_states(): array {
+		return array(
+			'completed order'  => array( 'completed' ),
+			'processing order' => array( 'processing' ),
+			'on-hold order'    => array( 'on-hold' ),
+			'no orders'        => array( null ),
+		);
+	}
+
+	/**
+	 * The onboarding purchase is synthetic, whatever orders the store has.
+	 *
+	 * @dataProvider store_order_states
+	 *
+	 * @param string|null $status Status of the store's only order, or null for no orders.
+	 */
+	public function test_dummy_purchase_sends_synthetic_data_only( ?string $status ): void {
+		$order = null;
+
+		if ( null !== $status ) {
+			$product = new WC_Product_Simple();
+			$product->set_name( 'Real Customer Product' );
+			$product->set_regular_price( 49.99 );
+			$product->save();
+
+			$order = wc_create_order();
+			$order->add_product( $product, 2 );
+			$order->set_currency( 'EUR' );
+			$order->calculate_totals();
+			$order->set_status( $status );
+			$order->save();
+		}
+
+		$payloads = array();
+		$this->dummy_purchase_tracker( $payloads )->track_dummy_purchase();
+
+		$this->assertCount( 1, $payloads );
+
+		$event    = $payloads[0]['data']['events'][0];
+		$metadata = $event['metadata'];
+
+		$this->assertSame( 'PURCHASE', $event['type']['tracking_type'] );
+		$this->assertSame( get_woocommerce_currency(), $metadata['currency'] );
+		$this->assertSame( 0.0, $metadata['value'] );
+		$this->assertSame( 0, $metadata['item_count'] );
+		$this->assertSame( array(), $metadata['products'] );
+		$this->assertTrue( wp_is_uuid( $metadata['conversion_id'], 4 ) );
+		$this->assertSame( home_url( '/' ), $event['event_source_url'] );
+
+		if ( $order ) {
+			$encoded = wp_json_encode( $payloads[0] );
+
+			$this->assertStringNotContainsString( $order->get_order_key(), $encoded );
+			$this->assertStringNotContainsString( 'Real Customer Product', $encoded );
+		}
+	}
+
+	/**
+	 * Nothing is sent once the onboarding purchase has been tracked.
+	 */
+	public function test_dummy_purchase_is_not_sent_twice(): void {
+		Options::set( OptionDefaults::DUMMY_PURCHASE_TRACKED, 'yes' );
+
+		$payloads = array();
+		$this->dummy_purchase_tracker( $payloads )->track_dummy_purchase();
+
+		$this->assertSame( array(), $payloads );
+	}
+
+	/**
+	 * Sending the onboarding purchase records it as tracked.
+	 */
+	public function test_dummy_purchase_marks_itself_tracked(): void {
+		$payloads = array();
+		$this->dummy_purchase_tracker( $payloads )->track_dummy_purchase();
+
+		$this->assertSame( 'yes', Options::get( OptionDefaults::DUMMY_PURCHASE_TRACKED ) );
+	}
+
+	/**
+	 * Each send gets its own conversion ID, so Reddit never sees a reused one.
+	 */
+	public function test_dummy_purchase_generates_a_new_conversion_id_per_send(): void {
+		$payloads = array();
+		$tracker  = $this->dummy_purchase_tracker( $payloads );
+
+		$tracker->track_dummy_purchase();
+		Options::delete( OptionDefaults::DUMMY_PURCHASE_TRACKED );
+		$tracker->track_dummy_purchase();
+
+		$this->assertCount( 2, $payloads );
+		$this->assertNotSame(
+			$payloads[0]['data']['events'][0]['metadata']['conversion_id'],
+			$payloads[1]['data']['events'][0]['metadata']['conversion_id']
+		);
+	}
+
+	/**
+	 * Customer match keys stay off the onboarding purchase even with PII collection on.
+	 */
+	public function test_dummy_purchase_omits_match_keys_when_pii_collection_is_on(): void {
+		Options::set( OptionDefaults::COLLECT_PII, 'yes' );
+
+		$admin_id = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		update_user_meta( $admin_id, 'billing_email', 'admin@example.com' );
+		update_user_meta( $admin_id, 'billing_phone', '+15555550100' );
+		wp_set_current_user( $admin_id );
+
+		$payloads = array();
+		$this->dummy_purchase_tracker( $payloads )->track_dummy_purchase();
+
+		$user = $payloads[0]['data']['events'][0]['user'] ?? array();
+
+		$this->assertArrayNotHasKey( 'email', $user );
+		$this->assertArrayNotHasKey( 'phone_number', $user );
+		$this->assertArrayNotHasKey( 'external_id', $user );
 	}
 }
