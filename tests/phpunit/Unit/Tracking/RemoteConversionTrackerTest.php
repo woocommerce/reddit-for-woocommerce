@@ -29,12 +29,21 @@ use RedditForWooCommerce\Utils\Storage\OptionDefaults;
  */
 class RemoteConversionTrackerTest extends WP_UnitTestCase {
 
+	/**
+	 * Copy of $_SERVER taken before each test, restored afterwards.
+	 *
+	 * @var array
+	 */
+	private array $server_backup = array();
+
 	public function set_up(): void {
 		parent::set_up();
+		$this->server_backup = $_SERVER;
 		Options::set( OptionDefaults::PIXEL_ID, 'pixel-123' );
 	}
 
 	public function tear_down(): void {
+		$_SERVER = $this->server_backup;
 		Options::delete( OptionDefaults::PIXEL_ID );
 		Options::delete( OptionDefaults::DUMMY_PURCHASE_TRACKED );
 		Options::delete( OptionDefaults::COLLECT_PII );
@@ -148,7 +157,7 @@ class RemoteConversionTrackerTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Order statuses the onboarding purchase used to read from, plus a store with no orders.
+	 * Paid order statuses a store may hold, plus a store with no orders.
 	 *
 	 * @return array<string,array{0:string|null}>
 	 */
@@ -212,7 +221,7 @@ class RemoteConversionTrackerTest extends WP_UnitTestCase {
 	/**
 	 * Nothing is sent once the onboarding purchase has been tracked.
 	 */
-	public function test_dummy_purchase_is_not_sent_twice(): void {
+	public function test_dummy_purchase_is_skipped_when_already_tracked(): void {
 		Options::set( OptionDefaults::DUMMY_PURCHASE_TRACKED, 'yes' );
 
 		$payloads = array();
@@ -260,11 +269,18 @@ class RemoteConversionTrackerTest extends WP_UnitTestCase {
 		update_user_meta( $admin_id, 'billing_phone', '+15555550100' );
 		wp_set_current_user( $admin_id );
 
+		// Request context so the event carries a `user` block for match keys to land in.
+		$_SERVER['REMOTE_ADDR']     = '192.0.2.10';
+		$_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 user-agent';
+
 		$payloads = array();
 		$this->dummy_purchase_tracker( $payloads )->track_dummy_purchase();
 
-		$user = $payloads[0]['data']['events'][0]['user'] ?? array();
+		$this->assertCount( 1, $payloads );
 
+		$user = $payloads[0]['data']['events'][0]['user'];
+
+		$this->assertArrayHasKey( 'user_agent', $user );
 		$this->assertArrayNotHasKey( 'email', $user );
 		$this->assertArrayNotHasKey( 'phone_number', $user );
 		$this->assertArrayNotHasKey( 'external_id', $user );
