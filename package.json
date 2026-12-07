@@ -25,7 +25,7 @@
 		"@woocommerce/navigation": "^9.0.0",
 		"@woocommerce/number": "^2.6.0",
 		"@woocommerce/tracks": "^1.5.1",
-		"@wordpress/admin-ui": "3.1.0",
+		"@wordpress/admin-ui": "3.3.0",
 		"@wordpress/api-fetch": "^7.33.1",
 		"@wordpress/base-styles": "^6.9.1",
 		"@wordpress/components": "^30.6.5",
@@ -37,7 +37,7 @@
 		"@wordpress/html-entities": "^4.57.0",
 		"@wordpress/i18n": "^6.6.1",
 		"@wordpress/icons": "^11.0.1",
-		"@wordpress/ui": "0.26.0",
+		"@wordpress/ui": "0.28.0",
 		"@wordpress/url": "^4.33.1",
 		"classnames": "^2.5.1",
 		"gridicons": "^3.4.2",
@@ -55,12 +55,12 @@
 		"@woocommerce/eslint-plugin": "^4.0.0",
 		"@wordpress/babel-preset-default": "^8.56.0",
 		"@wordpress/env": "^12.0.0",
-		"@wordpress/eslint-plugin": "^28.2.0",
+		"@wordpress/eslint-plugin": "^29.0.0",
 		"@wordpress/jest-preset-default": "^14.2.0",
 		"@wordpress/prettier-config": "^4.57.0",
 		"@wordpress/scripts": "^37.3.0",
 		"@wordpress/stylelint-config": "^27.3.0",
-		"@wordpress/theme": "^4.0.0",
+		"@wordpress/theme": "5.1.0",
 		"@wordpress/theme-build-tools": "^1.2.0",
 		"axios": "^1.20.0",
 		"babel-jest": "^30.5.2",
@@ -74,6 +74,7 @@
 		"prettier": "npm:wp-prettier@^3.9.6",
 		"react": "^18",
 		"react-dom": "^18",
+		"semver": "^6.3.1",
 		"stylelint-config-standard-scss": "^17.0.0",
 		"typescript": "^5.9.3",
 		"woocommerce-grow-jsdoc": "git+https://github.com/woocommerce/grow#jsdoc-v1"
@@ -102,6 +103,15 @@
 		"smol-toml": "^1.9.0",
 		"@wp-playground/storage": {
 			"isomorphic-git": "1.38.10"
+		},
+		"@wordpress/private-apis": "3.3.0",
+		"@automattic/tour-kit": {
+			"@wordpress/components@27.6.0": {
+				"@wordpress/private-apis": "0.40.0"
+			},
+			"@wordpress/data@9.28.0": {
+				"@wordpress/private-apis": "0.40.0"
+			}
 		}
 	},
 	"scripts": {
@@ -120,6 +130,7 @@
 		"lint:js:fix": "wp-scripts lint-js --fix",
 		"lint:js:prune-suppressions": "wp-scripts lint-js --prune-suppressions",
 		"lint:php": "vendor/bin/phpcs",
+		"lint:private-apis": "node .github/scripts/check-private-apis.js",
 		"packages-update": "wp-scripts packages-update",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"env": "wp-env",

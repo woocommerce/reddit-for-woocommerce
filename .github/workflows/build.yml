@@ -40,6 +40,21 @@ jobs:
           npm run build
           echo "::endgroup::"
 
+      # The bundled design system code must not call @wordpress/private-apis:
+      # WordPress loads its own copy, whose list of allowed modules depends on
+      # the WordPress version. See docs/design-system.md.
+      - name: Check the build does not opt in to private APIs
+        run: |
+          test -f js/build/index.asset.php
+          if grep -rlE "I acknowledge private features|I know using unstable features" js/build; then
+            echo "::error::A bundled module opts in to @wordpress/private-apis."
+            exit 1
+          fi
+          if grep -l "wp-private-apis" js/build/*.asset.php; then
+            echo "::error::A built script depends on wp-private-apis."
+            exit 1
+          fi
+
       - name: Publish dev build to GitHub
         if: ${{ github.event_name == 'push' && github.ref_name == 'develop' }}
         uses: woocommerce/grow/publish-extension-dev-build@e981c25267d29c39ff6ab1ae4ea09b267efae86c # actions-v3.0.6
