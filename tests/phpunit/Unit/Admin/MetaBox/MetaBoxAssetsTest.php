@@ -115,14 +115,19 @@ final class MetaBoxAssetsTest extends WP_UnitTestCase {
 			wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_CHANNEL, 'enqueued' ),
 			'Expected channel-visibility-meta-box on product edit.'
 		);
+		$payload = $this->decode_registered_metabox_payload( self::SCRIPT_HANDLE_CHANNEL );
+
 		$this->assertSame(
 			array(
 				'field_name'           => 'reddit_for_woocommerce_product_catalog_item',
 				'product_catalog_item' => '1',
 				'product_is_visible'   => true,
 			),
-			$this->decode_registered_metabox_payload( self::SCRIPT_HANDLE_CHANNEL )['channelVisibility'] ?? null
+			$payload['channelVisibility'] ?? null
 		);
+		// The order and channel payloads are built separately; order-only keys must not leak into the product screen.
+		$this->assertArrayNotHasKey( 'hasCampaign', $payload );
+		$this->assertArrayNotHasKey( 'orderAttributionSource', $payload );
 	}
 
 	public function test_channel_visibility_meta_read_once_per_enqueue_on_product_edit_screen(): void {
@@ -214,7 +219,6 @@ final class MetaBoxAssetsTest extends WP_UnitTestCase {
 			$this->markTestSkipped( 'Requires HPOS (custom order tables) as authoritative order store.' );
 		}
 
-		$get_backup = $_GET;
 		global $pagenow, $plugin_page;
 		$pagenow_backup     = isset( $GLOBALS['pagenow'] ) ? $GLOBALS['pagenow'] : null;
 		$plugin_page_backup = isset( $GLOBALS['plugin_page'] ) ? $GLOBALS['plugin_page'] : null;
@@ -268,7 +272,6 @@ final class MetaBoxAssetsTest extends WP_UnitTestCase {
 				wc_get_container()->get( PageController::class )->setup();
 			}
 
-			$_GET = $get_backup;
 			// phpcs:disable WordPress.WP.GlobalVariablesOverride.Prohibited
 			if ( null !== $pagenow_backup ) {
 				$pagenow = $pagenow_backup;

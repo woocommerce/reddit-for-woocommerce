@@ -9,11 +9,15 @@
 namespace RedditForWooCommerce\Admin;
 
 /**
- * Single source of the `path` values the plugin's wc-admin screens use.
+ * The `path` values of the plugin's wc-admin screens, as used by the admin menu,
+ * the onboarding page registration and the admin asset gate.
  *
  * Keep this list in sync with `pluginAdminPages` in `js/src/index.js`. A route
  * the JS app renders but this list omits still works after in-app navigation,
  * but loses its assets on a full page load or a deep link.
+ *
+ * Paths match exactly. Variants such as a trailing slash are deliberately not
+ * accepted, because no plugin or WooCommerce link produces them.
  *
  * @since n.e.x.t
  */

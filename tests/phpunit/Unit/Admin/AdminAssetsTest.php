@@ -93,7 +93,8 @@ final class AdminAssetsTest extends WP_UnitTestCase {
 	}
 
 	public function provide_plugin_routes(): array {
-		$routes   = array( '/reddit/start', '/reddit/setup', '/reddit/settings', '/reddit/onboarding' );
+		$routes = array( '/reddit/start', '/reddit/setup', '/reddit/settings', '/reddit/onboarding' );
+		// The menu links to setup or settings depending on onboarding status; the asset gate must not.
 		$statuses = array( 'connected', 'disconnected' );
 		$cases    = array();
 
@@ -123,6 +124,8 @@ final class AdminAssetsTest extends WP_UnitTestCase {
 	public function provide_non_plugin_paths(): array {
 		return array(
 			'prefix look-alike'       => array( '/redditfoo' ),
+			'bare prefix'             => array( '/reddit' ),
+			'trailing slash'          => array( '/reddit/settings/' ),
 			'unregistered sub-route'  => array( '/reddit/xyz' ),
 			'nested under a route'    => array( '/reddit/settings/extra' ),
 			'other wc-admin page'     => array( '/analytics/overview' ),
