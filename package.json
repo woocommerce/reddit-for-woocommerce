@@ -58,7 +58,7 @@
 		"@wordpress/eslint-plugin": "^28.2.0",
 		"@wordpress/jest-preset-default": "^14.2.0",
 		"@wordpress/prettier-config": "^4.57.0",
-		"@wordpress/scripts": "^36.1.0",
+		"@wordpress/scripts": "^37.3.0",
 		"@wordpress/stylelint-config": "^27.3.0",
 		"@wordpress/theme": "^4.0.0",
 		"@wordpress/theme-build-tools": "^1.2.0",
