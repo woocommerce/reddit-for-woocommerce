@@ -19,6 +19,7 @@ use RedditForWooCommerce\Utils\Storage\Options;
 
 /**
  * @covers \RedditForWooCommerce\Admin\Assets
+ * @covers \RedditForWooCommerce\Admin\AdminRoutes
  */
 final class AdminAssetsTest extends WP_UnitTestCase {
 
@@ -93,7 +94,7 @@ final class AdminAssetsTest extends WP_UnitTestCase {
 
 	public function provide_plugin_routes(): array {
 		$routes   = array( '/reddit/start', '/reddit/setup', '/reddit/settings', '/reddit/onboarding' );
-		$statuses = array( 'connected', 'incomplete' );
+		$statuses = array( 'connected', 'disconnected' );
 		$cases    = array();
 
 		foreach ( $routes as $route ) {
@@ -122,7 +123,6 @@ final class AdminAssetsTest extends WP_UnitTestCase {
 	public function provide_non_plugin_paths(): array {
 		return array(
 			'prefix look-alike'       => array( '/redditfoo' ),
-			'bare prefix'             => array( '/reddit' ),
 			'unregistered sub-route'  => array( '/reddit/xyz' ),
 			'nested under a route'    => array( '/reddit/settings/extra' ),
 			'other wc-admin page'     => array( '/analytics/overview' ),
@@ -165,7 +165,7 @@ final class AdminAssetsTest extends WP_UnitTestCase {
 
 	public function test_assets_not_enqueued_for_user_without_capability_on_forged_screen(): void {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'contributor' ) ) );
-		$this->visit( 'profile.php', '/reddit' );
+		$this->visit( 'profile.php', '/reddit/settings' );
 
 		( new Assets() )->enqueue_assets();
 

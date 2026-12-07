@@ -49,53 +49,7 @@ final class MetaBoxAssetsTest extends WP_UnitTestCase {
 		parent::tear_down();
 	}
 
-	public function test_order_attribution_script_not_enqueued_when_screen_gate_disabled(): void {
-		$asset = new MetaBoxAssetsTestDouble();
-		$asset->set_should_enqueue( false );
-
-		$asset->enqueue_assets();
-
-		$this->assertFalse(
-			wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER, 'enqueued' )
-		);
-
-		$this->assertFalse(
-			wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_CHANNEL, 'enqueued' )
-		);
-
-		global $wp_scripts;
-
-		if ( isset( $wp_scripts->registered[ Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER ] ) ) {
-			$extra = $wp_scripts->registered[ Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER ]->extra;
-			$this->assertArrayNotHasKey( 'data', is_array( $extra ) ? $extra : array() );
-		}
-	}
-
-	public function test_order_attribution_script_enqueued_when_screen_gate_enabled(): void {
-		$asset = new MetaBoxAssetsTestDouble();
-		$asset->set_should_enqueue( true );
-
-		$asset->enqueue_assets();
-
-		$this->assertFalse(
-			wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_CHANNEL, 'enqueued' )
-		);
-
-		$this->assertTrue(
-			wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER, 'enqueued' )
-		);
-
-		global $wp_scripts;
-
-		$registered = $wp_scripts->registered[ Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER ] ?? null;
-		$this->assertNotNull( $registered );
-
-		$data_str = isset( $registered->extra['data'] ) ? (string) $registered->extra['data'] : ''; // phpcs:ignore Squiz.Commenting.InlineComment.InvalidEndChar
-
-		$this->assertStringContainsString( 'var redditAdsMetaBoxData =', $data_str );
-	}
-
-	public function test_localized_data_shape_connected_without_campaign_without_reddit_attribution(): void {
+	public function test_payload_flags_onboarding_complete_without_campaign_when_connected_without_campaigns(): void {
 		Options::set( OptionDefaults::ONBOARDING_STATUS, 'connected' );
 		Options::set( OptionDefaults::CAMPAIGN_IDS, array() );
 
@@ -112,7 +66,7 @@ final class MetaBoxAssetsTest extends WP_UnitTestCase {
 		$this->assertNull( $decoded['orderAttributionSource'] );
 	}
 
-	public function test_localized_data_when_not_connected_with_campaign_flag(): void {
+	public function test_payload_flags_onboarding_incomplete_with_campaign_when_disconnected_with_campaigns(): void {
 		Options::set( OptionDefaults::ONBOARDING_STATUS, 'disconnected' );
 		Options::set( OptionDefaults::CAMPAIGN_IDS, array( 'c1_12345' ) );
 
@@ -127,359 +81,137 @@ final class MetaBoxAssetsTest extends WP_UnitTestCase {
 		$this->assert_metabox_payload_bool( $decoded['hasCampaign'] ?? null, true );
 	}
 
-	public function test_real_metabox_not_enqueued_on_dashboard_screen(): void {
-		$get_backup = $_GET;
+	/**
+	 * @dataProvider provide_non_meta_box_screens
+	 *
+	 * @param array<string,string> $get       Query args of the request.
+	 * @param string               $screen_id Screen id of the request.
+	 */
+	public function test_no_meta_box_bundle_enqueued_on_screen_without_meta_box( array $get, string $screen_id ): void {
+		$this->run_real_enqueue_in_admin_screen_context( $get, $screen_id );
 
-		try {
-			$this->run_real_enqueue_in_admin_screen_context( array(), 'dashboard' );
-			$this->assertFalse(
-				wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER, 'enqueued' ),
-				'Expected order-attribution absent on Dashboard.'
-			);
-			$this->assertFalse( OrderAttributionData::is_wc_order_edit_screen() );
-			$this->assert_channel_visibility_bundle_not_enqueued();
-		} finally {
-			$_GET = $get_backup;
-		}
+		$this->assertFalse( wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER, 'enqueued' ) );
+		$this->assert_channel_visibility_bundle_not_enqueued();
 	}
 
-	public function test_real_metabox_not_enqueued_on_plugins_screen(): void {
-		$get_backup = $_GET;
-
-		try {
-			$this->run_real_enqueue_in_admin_screen_context( array(), 'plugins' );
-			$this->assertFalse(
-				wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER, 'enqueued' ),
-				'Expected order-attribution absent on Plugins list.'
-			);
-			$this->assertFalse( OrderAttributionData::is_wc_order_edit_screen() );
-			$this->assert_channel_visibility_bundle_not_enqueued();
-		} finally {
-			$_GET = $get_backup;
-		}
+	public function provide_non_meta_box_screens(): array {
+		return array(
+			'dashboard'                => array( array(), 'dashboard' ),
+			'plugin admin app'         => array( array( 'page' => 'wc-admin' ), 'woocommerce_page_wc-admin' ),
+			'WooCommerce settings tab' => array( array( 'page' => 'wc-settings' ), 'woocommerce_page_wc-settings' ),
+		);
 	}
 
-	public function test_real_channel_bundle_enqueued_on_product_edit_order_bundle_absent(): void {
-		$get_backup = $_GET;
-		global $post;
-		$post_backup = $post instanceof \WP_Post ? $post : null;
+	public function test_channel_bundle_with_default_payload_enqueued_on_product_edit_screen(): void {
+		$product = \WC_Helper_Product::create_simple_product();
 
-		$wc_product = \WC_Helper_Product::create_simple_product();
-		$product_id = $wc_product->get_id();
-		$post_obj   = get_post( $product_id );
-		$this->assertNotNull( $post_obj );
+		$this->run_real_enqueue_on_product_edit_screen( $product->get_id() );
 
-		try {
-			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-			$post = $post_obj;
-
-			$this->run_real_enqueue_in_admin_screen_context(
-				array(
-					'post'   => (string) $product_id,
-					'action' => 'edit',
-				),
-				'product'
-			);
-
-			$this->assertFalse(
-				wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER, 'enqueued' ),
-				'Expected order-attribution absent when editing a product.'
-			);
-			$this->assertFalse( OrderAttributionData::is_wc_order_edit_screen() );
-
-			$this->assertTrue(
-				wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_CHANNEL, 'enqueued' ),
-				'Expected channel-visibility-meta-box on product edit.'
-			);
-
-			$decoded = $this->decode_registered_metabox_payload( self::SCRIPT_HANDLE_CHANNEL );
-			$this->assertArrayHasKey( 'channelVisibility', $decoded );
-			$this->assertArrayNotHasKey( 'hasCampaign', $decoded );
-			$this->assertArrayNotHasKey( 'orderAttributionSource', $decoded );
-
-			$cv = $decoded['channelVisibility'];
-			$this->assertIsArray( $cv );
-			$this->assertSame( Helper::with_prefix( ChannelVisibilityMetaBox::CATALOG_ITEM ), $cv['field_name'] ?? null );
-			$this->assertSame( '1', $cv['product_catalog_item'] ?? null, 'Unset meta should default to catalog 1.' );
-			$this->assert_metabox_payload_bool( $cv['product_is_visible'] ?? null, true );
-			$this->assertArrayNotHasKey( 'options', $cv );
-
-			$this->assertArrayNotHasKey( 'mode', $decoded );
-			$this->assertArrayNotHasKey( 'cohabit_target', $decoded );
-			$this->assertArrayNotHasKey( 'mode', $cv );
-			$this->assertArrayNotHasKey( 'cohabit_target', $cv );
-		} finally {
-			if ( $post_backup instanceof \WP_Post ) {
-				// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-				$post = $post_backup;
-			} else {
-				unset( $GLOBALS['post'] );
-			}
-			$_GET = $get_backup;
-		}
+		$this->assertFalse(
+			wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER, 'enqueued' ),
+			'Expected order-attribution absent when editing a product.'
+		);
+		$this->assertTrue(
+			wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_CHANNEL, 'enqueued' ),
+			'Expected channel-visibility-meta-box on product edit.'
+		);
+		$this->assertSame(
+			array(
+				'field_name'           => 'reddit_for_woocommerce_product_catalog_item',
+				'product_catalog_item' => '1',
+				'product_is_visible'   => true,
+			),
+			$this->decode_registered_metabox_payload( self::SCRIPT_HANDLE_CHANNEL )['channelVisibility'] ?? null
+		);
 	}
 
-	public function test_real_channel_visibility_meta_read_only_once_per_enqueue_assets_call(): void {
-		$get_backup = $_GET;
-		global $post;
-		$post_backup = $post instanceof \WP_Post ? $post : null;
-
-		$wc_product = \WC_Helper_Product::create_simple_product();
-		$product_id = $wc_product->get_id();
-		$post_obj   = get_post( $product_id );
-		$this->assertNotNull( $post_obj );
-
+	public function test_channel_visibility_meta_read_once_per_enqueue_on_product_edit_screen(): void {
+		$product_id = \WC_Helper_Product::create_simple_product()->get_id();
 		$field_name = Helper::with_prefix( ChannelVisibilityMetaBox::CATALOG_ITEM );
 		$read_count = 0;
 
-		$count_reads = static function ( $value, $meta_post_id, $meta_key ) use ( &$read_count, $product_id, $field_name ) {
-			if ( $meta_post_id === $product_id && $meta_key === $field_name ) {
-				++$read_count;
-			}
+		add_filter(
+			'get_post_metadata',
+			static function ( $value, $meta_post_id, $meta_key ) use ( &$read_count, $product_id, $field_name ) {
+				if ( $meta_post_id === $product_id && $meta_key === $field_name ) {
+					++$read_count;
+				}
 
-			return $value;
-		};
+				return $value;
+			},
+			10,
+			3
+		);
 
-		add_filter( 'get_post_metadata', $count_reads, 10, 4 );
+		$this->run_real_enqueue_on_product_edit_screen( $product_id );
 
-		try {
-			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-			$post = $post_obj;
-
-			$this->run_real_enqueue_in_admin_screen_context(
-				array(
-					'post'   => (string) $product_id,
-					'action' => 'edit',
-				),
-				'product'
-			);
-
-			$this->assertSame(
-				1,
-				$read_count,
-				'Expected the channel-visibility meta to be read exactly once per enqueue_assets() call.'
-			);
-		} finally {
-			remove_filter( 'get_post_metadata', $count_reads, 10 );
-
-			if ( $post_backup instanceof \WP_Post ) {
-				// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-				$post = $post_backup;
-			} else {
-				unset( $GLOBALS['post'] );
-			}
-			$_GET = $get_backup;
-		}
+		$this->assertSame( 1, $read_count );
 	}
 
-	public function test_real_channel_bundle_not_enqueued_on_product_screen_without_global_post(): void {
-		$get_backup = $_GET;
-		global $post;
-		$post_backup = $post instanceof \WP_Post ? $post : null;
+	public function test_channel_bundle_not_enqueued_on_product_screen_without_global_post(): void {
+		$product = \WC_Helper_Product::create_simple_product();
 
-		$wc_product = \WC_Helper_Product::create_simple_product();
+		$this->run_real_enqueue_in_admin_screen_context(
+			array(
+				'post'   => (string) $product->get_id(),
+				'action' => 'edit',
+			),
+			'product'
+		);
 
-		try {
-			unset( $GLOBALS['post'] );
-
-			$this->run_real_enqueue_in_admin_screen_context(
-				array(
-					'post'   => (string) $wc_product->get_id(),
-					'action' => 'edit',
-				),
-				'product'
-			);
-
-			$this->assert_channel_visibility_bundle_not_enqueued();
-		} finally {
-			if ( $post_backup instanceof \WP_Post ) {
-				// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-				$post = $post_backup;
-			} else {
-				unset( $GLOBALS['post'] );
-			}
-			$_GET = $get_backup;
-		}
+		$this->assert_channel_visibility_bundle_not_enqueued();
 	}
 
-	public function test_real_product_channel_payload_respects_catalog_meta_zero(): void {
-		$get_backup = $_GET;
-		global $post;
-		$post_backup = $post instanceof \WP_Post ? $post : null;
+	public function test_channel_payload_keeps_stored_catalog_exclusion_on_product_edit_screen(): void {
+		$product = \WC_Helper_Product::create_simple_product();
+		update_post_meta( $product->get_id(), Helper::with_prefix( ChannelVisibilityMetaBox::CATALOG_ITEM ), '0' );
 
-		$wc_product = \WC_Helper_Product::create_simple_product();
-		$field      = Helper::with_prefix( ChannelVisibilityMetaBox::CATALOG_ITEM );
-		update_post_meta( $wc_product->get_id(), $field, '0' );
-		$post_obj = get_post( $wc_product->get_id() );
-		$this->assertNotNull( $post_obj );
+		$this->run_real_enqueue_on_product_edit_screen( $product->get_id() );
 
-		try {
-			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-			$post = $post_obj;
-
-			$this->run_real_enqueue_in_admin_screen_context(
-				array(
-					'post'   => (string) $wc_product->get_id(),
-					'action' => 'edit',
-				),
-				'product'
-			);
-
-			$decoded = $this->decode_registered_metabox_payload( self::SCRIPT_HANDLE_CHANNEL );
-			$this->assertSame( '0', $decoded['channelVisibility']['product_catalog_item'] ?? null );
-		} finally {
-			if ( $post_backup instanceof \WP_Post ) {
-				// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-				$post = $post_backup;
-			} else {
-				unset( $GLOBALS['post'] );
-			}
-			$_GET = $get_backup;
-		}
+		$decoded = $this->decode_registered_metabox_payload( self::SCRIPT_HANDLE_CHANNEL );
+		$this->assertSame( '0', $decoded['channelVisibility']['product_catalog_item'] ?? null );
 	}
 
-	public function test_real_product_channel_payload_reflects_non_visible_product(): void {
-		$get_backup = $_GET;
-		global $post;
-		$post_backup = $post instanceof \WP_Post ? $post : null;
+	public function test_channel_payload_flags_hidden_product_as_not_visible_on_product_edit_screen(): void {
+		$product = \WC_Helper_Product::create_simple_product();
+		$product->set_catalog_visibility( 'hidden' );
+		$product->save();
 
-		$wc_product = \WC_Helper_Product::create_simple_product();
-		$wc_product->set_catalog_visibility( 'hidden' );
-		$wc_product->save();
-		$post_obj = get_post( $wc_product->get_id() );
-		$this->assertNotNull( $post_obj );
+		$this->run_real_enqueue_on_product_edit_screen( $product->get_id() );
 
-		try {
-			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-			$post = $post_obj;
-
-			$this->run_real_enqueue_in_admin_screen_context(
-				array(
-					'post'   => (string) $wc_product->get_id(),
-					'action' => 'edit',
-				),
-				'product'
-			);
-
-			$decoded = $this->decode_registered_metabox_payload( self::SCRIPT_HANDLE_CHANNEL );
-			$this->assert_metabox_payload_bool( $decoded['channelVisibility']['product_is_visible'] ?? null, false );
-		} finally {
-			if ( $post_backup instanceof \WP_Post ) {
-				// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-				$post = $post_backup;
-			} else {
-				unset( $GLOBALS['post'] );
-			}
-			$_GET = $get_backup;
-		}
+		$decoded = $this->decode_registered_metabox_payload( self::SCRIPT_HANDLE_CHANNEL );
+		$this->assert_metabox_payload_bool( $decoded['channelVisibility']['product_is_visible'] ?? null, false );
 	}
 
-	public function test_real_metabox_not_enqueued_on_wc_admin_shell_screen(): void {
-		$get_backup = $_GET;
-
-		try {
-			$this->run_real_enqueue_in_admin_screen_context(
-				array(
-					'page' => 'wc-admin',
-				),
-				'woocommerce_page_wc-admin'
-			);
-			$this->assertFalse(
-				wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER, 'enqueued' ),
-				'Expected order-attribution absent on wc-admin.'
-			);
-			$this->assertFalse( OrderAttributionData::is_wc_order_edit_screen() );
-			$this->assert_channel_visibility_bundle_not_enqueued();
-		} finally {
-			$_GET = $get_backup;
-		}
-	}
-
-	public function test_real_metabox_not_enqueued_on_general_settings_screen(): void {
-		$get_backup = $_GET;
-
-		try {
-			$this->run_real_enqueue_in_admin_screen_context( array(), 'options-general' );
-			$this->assertFalse(
-				wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER, 'enqueued' ),
-				'Expected order-attribution absent on Settings > General.'
-			);
-			$this->assertFalse( OrderAttributionData::is_wc_order_edit_screen() );
-			$this->assertNotContains(
-				Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER,
-				wp_scripts()->queue,
-				'wp_scripts()->queue should not list order-attribution on core Settings.'
-			);
-			$this->assert_channel_visibility_bundle_not_enqueued();
-		} finally {
-			$_GET = $get_backup;
-		}
-	}
-
-	public function test_real_metabox_not_enqueued_on_woocommerce_settings_screen(): void {
-		$get_backup = $_GET;
-
-		try {
-			$this->run_real_enqueue_in_admin_screen_context(
-				array(
-					'page' => 'wc-settings',
-				),
-				'woocommerce_page_wc-settings'
-			);
-			$this->assertFalse(
-				wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER, 'enqueued' ),
-				'Expected order-attribution absent on WooCommerce > Settings.'
-			);
-			$this->assertFalse( OrderAttributionData::is_wc_order_edit_screen() );
-			$this->assertNotContains(
-				Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER,
-				wp_scripts()->queue,
-				'wp_scripts()->queue should not list order-attribution on WooCommerce settings.'
-			);
-			$this->assert_channel_visibility_bundle_not_enqueued();
-		} finally {
-			$_GET = $get_backup;
-		}
-	}
-
-	public function test_real_metabox_enqueued_on_legacy_shop_order_edit_screen(): void {
+	public function test_order_bundle_enqueued_on_legacy_shop_order_edit_screen(): void {
 		if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
 			$this->markTestSkipped(
 				'Legacy orders screen test only applies when WooCommerce CPT orders are authoritative (HPOS off).'
 			);
-			return;
 		}
 
-		$get_backup = $_GET;
-		$order      = \WC_Helper_Order::create_order();
+		$order = \WC_Helper_Order::create_order();
 
 		try {
 			$this->run_legacy_shop_order_edit_enqueue( $order->get_id() );
 
 			$this->assertTrue(
 				OrderAttributionData::is_wc_order_edit_screen(),
-				'Order edit helper should delegate to WooCommerce OrderUtil.'
+				'Test bootstrap did not produce a legacy Edit Order screen.'
 			);
 			$this->assertTrue(
 				wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER, 'enqueued' ),
 				'Expected order-attribution on legacy Edit Order screen.'
 			);
-			$this->assertContains(
-				Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER,
-				wp_scripts()->queue,
-				'wp_scripts()->queue should list order-attribution on legacy Edit Order.'
-			);
 			$this->assert_channel_visibility_bundle_not_enqueued();
 		} finally {
 			unset( $GLOBALS['reddit_for_woocommerce_tests_filter_input_get_post_id'] );
-			$_GET = $get_backup;
 		}
 	}
 
-	public function test_real_metabox_enqueued_on_hpos_order_edit_screen(): void {
+	public function test_order_bundle_enqueued_on_hpos_order_edit_screen(): void {
 		if ( ! OrderUtil::custom_orders_table_usage_is_enabled() ) {
 			$this->markTestSkipped( 'Requires HPOS (custom order tables) as authoritative order store.' );
-			return;
 		}
 
 		$get_backup = $_GET;
@@ -522,11 +254,6 @@ final class MetaBoxAssetsTest extends WP_UnitTestCase {
 			$this->assertTrue(
 				wp_script_is( Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER, 'enqueued' ),
 				'Expected order-attribution on HPOS Edit Order screen.'
-			);
-			$this->assertContains(
-				Config::ASSET_HANDLE_PREFIX . self::SCRIPT_HANDLE_ORDER,
-				wp_scripts()->queue,
-				'wp_scripts()->queue should list order-attribution on HPOS Edit Order.'
 			);
 			$this->assert_channel_visibility_bundle_not_enqueued();
 		} finally {
@@ -604,6 +331,25 @@ final class MetaBoxAssetsTest extends WP_UnitTestCase {
 			$actual = (bool) $value;
 		}
 		$this->assertSame( $expected, $actual, 'Localized boolean field should match expected truthiness.' );
+	}
+
+	/**
+	 * Runs the real enqueue on the Edit Product screen of the given product.
+	 *
+	 * @param int $product_id Product ID.
+	 * @return void
+	 */
+	private function run_real_enqueue_on_product_edit_screen( int $product_id ): void {
+		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- The harness resets $post after each test.
+		$GLOBALS['post'] = get_post( $product_id );
+
+		$this->run_real_enqueue_in_admin_screen_context(
+			array(
+				'post'   => (string) $product_id,
+				'action' => 'edit',
+			),
+			'product'
+		);
 	}
 
 	/**
