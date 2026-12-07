@@ -76,10 +76,11 @@ test.describe( 'Merchant Onboarding', () => {
 		await locator.getRedditConnectButton().click();
 
 		await expect(
-			page.locator( '.components-snackbar', {
-				hasText:
-					'Unable to connect your Reddit account. Please try again later.',
-			} )
+			page
+				.getByText(
+					'Unable to connect your Reddit account. Please try again later.'
+				)
+				.first()
 		).toBeVisible();
 		await expect( locator.getRedditConnectButton() ).toBeEnabled();
 		expect( page.url() ).toBe( setupUrl );

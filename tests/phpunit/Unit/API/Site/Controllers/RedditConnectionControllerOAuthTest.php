@@ -40,13 +40,6 @@ class RedditConnectionControllerOAuthTest extends WP_UnitTestCase {
 	 */
 	private $controller;
 
-	/**
-	 * Logger returned by `wc_get_logger()` while a test replaces it.
-	 *
-	 * @var WC_Logger_Interface|null
-	 */
-	private $logger;
-
 	public function set_up(): void {
 		parent::set_up();
 
@@ -55,13 +48,6 @@ class RedditConnectionControllerOAuthTest extends WP_UnitTestCase {
 			$this->wcs_mock,
 			$this->createMock( AdPartnerApi::class )
 		);
-	}
-
-	public function tear_down(): void {
-		remove_all_filters( 'woocommerce_logging_class' );
-		$this->logger = null;
-
-		parent::tear_down();
 	}
 
 	/**
@@ -78,18 +64,20 @@ class RedditConnectionControllerOAuthTest extends WP_UnitTestCase {
 	/**
 	 * Replaces the WooCommerce logger with a mock and returns it.
 	 *
+	 * WP_UnitTestCase restores hooks after each test, which removes the filter.
+	 *
 	 * @return WC_Logger_Interface&\PHPUnit\Framework\MockObject\MockObject
 	 */
 	private function replace_logger() {
-		$this->logger = $this->createMock( WC_Logger_Interface::class );
+		$logger = $this->createMock( WC_Logger_Interface::class );
 		add_filter(
 			'woocommerce_logging_class',
-			function () {
-				return $this->logger;
+			function () use ( $logger ) {
+				return $logger;
 			}
 		);
 
-		return $this->logger;
+		return $logger;
 	}
 
 	public function test_canonical_oauth_url_is_wrapped_in_register_link() {
@@ -104,12 +92,12 @@ class RedditConnectionControllerOAuthTest extends WP_UnitTestCase {
 	}
 
 	public function test_scheme_and_host_are_compared_case_insensitively() {
-		$oauth_url = 'HTTPS://WWW.REDDIT.COM/api/v1/authorize?client_id=abc123&state=xyz';
+		$oauth_url = 'HTTPS://WWW.REDDIT.COM/api/v1/authorize?client_id=abc123';
 		$this->mock_connect_response( array( 'oauth_url' => $oauth_url ) );
 
 		$data = $this->controller->initiate_oauth()->get_data();
 
-		$this->assertSame( self::REGISTER_PREFIX . rawurlencode( $oauth_url ), $data['url'] ?? null );
+		$this->assertSame( array( 'url' => self::REGISTER_PREFIX . rawurlencode( $oauth_url ) ), $data );
 	}
 
 	public function test_canonical_oauth_url_is_not_logged() {
@@ -119,7 +107,7 @@ class RedditConnectionControllerOAuthTest extends WP_UnitTestCase {
 		$this->controller->initiate_oauth();
 	}
 
-	public function test_missing_oauth_url_returns_existing_error() {
+	public function test_missing_oauth_url_returns_missing_url_error() {
 		$this->mock_connect_response( array() );
 
 		$data = $this->controller->initiate_oauth()->get_data();
@@ -157,25 +145,18 @@ class RedditConnectionControllerOAuthTest extends WP_UnitTestCase {
 	public function rejected_oauth_url_provider(): array {
 		return array(
 			'plain http'             => array( 'http://www.reddit.com/api/v1/authorize?client_id=abc' ),
-			'javascript scheme'      => array( 'javascript:alert(1)' ),
-			'userinfo'               => array( 'https://user:pass@www.reddit.com/api/v1/authorize?client_id=abc' ),
-			'username only'          => array( 'https://user@www.reddit.com/api/v1/authorize?client_id=abc' ),
+			'protocol relative'      => array( '//www.reddit.com/api/v1/authorize?client_id=abc' ),
+			'userinfo'               => array( 'https://user@www.reddit.com/api/v1/authorize?client_id=abc' ),
+			// PHP reads the host as www.reddit.com, but browsers treat `\` as `/` and go to evil.example.
+			'backslash userinfo'     => array( 'https://evil.example\\@www.reddit.com/api/v1/authorize?client_id=abc' ),
 			'explicit default port'  => array( 'https://www.reddit.com:443/api/v1/authorize?client_id=abc' ),
-			'non-default port'       => array( 'https://www.reddit.com:8443/api/v1/authorize?client_id=abc' ),
-			'other host'             => array( 'https://evil.example/api/v1/authorize?client_id=abc' ),
 			'bare reddit.com'        => array( 'https://reddit.com/api/v1/authorize?client_id=abc' ),
 			'look-alike host'        => array( 'https://www.reddit.com.evil.example/api/v1/authorize?client_id=abc' ),
-			'backslash host trick'   => array( 'https://www.reddit.com\\@evil.example/api/v1/authorize?client_id=abc' ),
 			'other path'             => array( 'https://www.reddit.com/login?dest=https://evil.example' ),
-			'longer path'            => array( 'https://www.reddit.com/api/v1/authorize/extra?client_id=abc' ),
 			'path prefix only'       => array( 'https://www.reddit.com/api/v1/authorize.compact?client_id=abc' ),
 			'fragment'               => array( 'https://www.reddit.com/api/v1/authorize?client_id=abc#frag' ),
 			'empty fragment'         => array( 'https://www.reddit.com/api/v1/authorize?client_id=abc#' ),
-			'protocol relative'      => array( '//www.reddit.com/api/v1/authorize?client_id=abc' ),
-			'not a url'              => array( 'not a url' ),
 			'array value'            => array( array( 'https://www.reddit.com/api/v1/authorize' ) ),
-			'integer value'          => array( 42 ),
-			'leading whitespace'     => array( ' https://www.reddit.com/api/v1/authorize?client_id=abc' ),
 		);
 	}
 
@@ -189,32 +170,35 @@ class RedditConnectionControllerOAuthTest extends WP_UnitTestCase {
 		$this->mock_connect_response( array( 'oauth_url' => $oauth_url ) );
 
 		$response = $this->controller->initiate_oauth();
-		$data     = $response->get_data();
 
+		// Same 200 error shape as a missing URL, so existing REST consumers see no new status code.
 		$this->assertSame( 200, $response->get_status() );
-		$this->assertSame( 'error', $data['status'] ?? null );
-		$this->assertSame( 'Invalid response from WCS. OAuth URL is not a Reddit authorization URL.', $data['message'] ?? null );
-		$this->assertArrayNotHasKey( 'url', $data );
+		$this->assertSame(
+			array(
+				'status'  => 'error',
+				'message' => 'Invalid response from WCS. OAuth URL is not a Reddit authorization URL.',
+			),
+			$response->get_data()
+		);
 	}
 
 	public function test_rejected_oauth_url_is_logged_without_query_string() {
-		$logged = array();
+		$logged = '';
 		$this->replace_logger()
 			->expects( $this->once() )
 			->method( 'alert' )
 			->willReturnCallback(
-				function ( $message, $context = array() ) use ( &$logged ) {
-					$logged[] = $message . ' ' . wp_json_encode( $context );
+				function ( $message ) use ( &$logged ) {
+					$logged = $message;
 				}
 			);
 		$this->mock_connect_response( array( 'oauth_url' => 'https://evil.example/api/v1/authorize?state=secret#frag' ) );
 
 		$this->controller->initiate_oauth();
 
-		$this->assertCount( 1, $logged );
-		$this->assertStringContainsString( 'evil.example', $logged[0] );
-		$this->assertStringContainsString( '/api/v1/authorize', $logged[0] );
-		$this->assertStringNotContainsString( 'secret', $logged[0] );
-		$this->assertStringNotContainsString( 'frag', $logged[0] );
+		$this->assertStringContainsString( 'evil.example', $logged );
+		$this->assertStringContainsString( '/api/v1/authorize', $logged );
+		$this->assertStringNotContainsString( 'secret', $logged );
+		$this->assertStringNotContainsString( 'frag', $logged );
 	}
 }

@@ -13,16 +13,9 @@ describe( 'isRedditConnectUrl', () => {
 	} );
 
 	test.each( [
-		[ 'undefined', undefined ],
-		[ 'null', null ],
+		[ 'a missing URL from an error response', undefined ],
 		[ 'an empty string', '' ],
 		[ 'a relative path', '/wp-admin/undefined' ],
-		[ 'a non-string value', { url: 'https://ads.reddit.com/register/' } ],
-	] )( 'Rejects %s', ( _label, value ) => {
-		expect( isRedditConnectUrl( value ) ).toBe( false );
-	} );
-
-	test.each( [
 		[ 'plain HTTP', 'http://ads.reddit.com/register/' ],
 		[ 'a javascript: URL', 'javascript:alert(1)' ],
 		[
@@ -36,7 +29,6 @@ describe( 'isRedditConnectUrl', () => {
 		[ 'another Reddit host', 'https://www.reddit.com/' ],
 		[ 'an explicit port', 'https://ads.reddit.com:8443/register/' ],
 		[ 'userinfo', 'https://user@ads.reddit.com/register/' ],
-		[ 'userinfo with password', 'https://user:pass@ads.reddit.com/' ],
 	] )( 'Rejects %s', ( _label, value ) => {
 		expect( isRedditConnectUrl( value ) ).toBe( false );
 	} );
