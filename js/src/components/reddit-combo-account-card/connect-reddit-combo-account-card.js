@@ -13,6 +13,7 @@ import AppButton from '~/components/app-button';
 import AccountCard, { APPEARANCE } from '~/components/account-card';
 import useDispatchCoreNotices from '~/hooks/useDispatchCoreNotices';
 import useApiFetchCallback from '~/hooks/useApiFetchCallback';
+import isRedditConnectUrl from '~/utils/isRedditConnectUrl';
 
 /**
  * Clicking on the button to connect a Reddit account.
@@ -35,8 +36,11 @@ const ConnectRedditComboAccountCard = ( { disabled } ) => {
 
 	const handleConnectClick = async () => {
 		try {
-			const d = await fetchRedditConnect();
-			window.location.href = d.url;
+			const { url } = await fetchRedditConnect();
+			if ( ! isRedditConnectUrl( url ) ) {
+				throw new Error( 'Unexpected Reddit connect URL.' );
+			}
+			window.location.href = url;
 		} catch {
 			createNotice(
 				'error',
