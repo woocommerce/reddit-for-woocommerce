@@ -23,11 +23,26 @@ The fallback values are added at build time instead. `webpack.config.js` adds `p
 
 ## Versions
 
-Update these development dependencies together, so the lint rules, the token list and the fallback values all describe the same release of the design system:
+WordPress does not ship `@wordpress/ui`, `@wordpress/admin-ui` or `@wordpress/theme`, so we bundle them. They are pinned to exact versions from the same design system release, because each one depends on the others: `@wordpress/admin-ui` requires a matching `@wordpress/ui`, which requires a matching `@wordpress/theme`.
+
+- `@wordpress/ui`
+- `@wordpress/admin-ui`
+- `@wordpress/theme`
+
+Update these development dependencies in the same change, so the lint rules, the token list and the fallback values describe the release we bundle:
 
 - `@wordpress/eslint-plugin`
 - `@wordpress/stylelint-config`
 - `@wordpress/theme-build-tools`
-- `@wordpress/theme`
 
-After an update, run `npm run lint:js`, `npm run lint:css` and `npm run lint:js:prune-suppressions`.
+After an update, run `npm run lint:js`, `npm run lint:css`, `npm run lint:js:prune-suppressions` and `npm run test:js`.
+
+### One copy of `@wordpress/private-apis`
+
+`@wordpress/private-apis` keeps a registry of locked objects in each copy, so an object locked by one copy cannot be unlocked by another. When the `@wordpress/*` packages in the tree resolve different copies, Jest suites can fail with "Cannot unlock an object that was not locked before". Whether they do depends on how npm happens to resolve the tree, so a passing test run does not prove there is only one copy. `npm run lint:private-apis` does: it fails when `package-lock.json` holds a copy the overrides don't account for, or when the override is outside the range a bundled package asks for. The JavaScript unit tests workflow runs it.
+
+The `overrides` entry in `package.json` makes the whole tree use the version the bundled packages require. Set it to the range the new `@wordpress/ui` asks for whenever you update the packages above.
+
+The one exception that runs is `@automattic/tour-kit`, which `@woocommerce/components` pulls in. Its nested `@wordpress/components` 27.6.0 and `@wordpress/data` 9.28.0 use the opt-in text from the 0.x releases, which newer releases reject, so the override keeps them on 0.40.0. They share no locked objects with our code. The same two versions also sit under `@types/wordpress__blocks` and resolve 3.3.0 there, which is harmless because nothing loads the JavaScript inside a types package.
+
+This only affects the npm tree. The production build loads `@wordpress/private-apis` from WordPress, and none of the bundled code calls it today. The Build workflow fails if that changes. A bundled package that starts opting in has to pass a module name that the oldest WordPress version the plugin supports accepts, so check that before allowing it.
