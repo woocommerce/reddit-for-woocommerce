@@ -45,7 +45,7 @@ class Onboarding {
 					array(
 						'title'      => __( 'Reddit Setup Wizard', 'reddit-for-woocommerce' ),
 						'parent'     => '',
-						'path'       => '/reddit/onboarding',
+						'path'       => AdminRoutes::ONBOARDING,
 						'id'         => Helper::with_prefix( 'onboarding' ),
 						'capability' => 'manage_woocommerce',
 					)

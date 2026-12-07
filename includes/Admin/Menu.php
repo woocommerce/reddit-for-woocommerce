@@ -58,7 +58,7 @@ class Menu {
 				'id'       => 'reddit-for-woocommerce',
 				'title'    => __( 'Reddit', 'reddit-for-woocommerce' ),
 				'parent'   => 'woocommerce-marketing',
-				'path'     => OnboardingStatus::is_setup_completed() ? '/reddit/settings' : '/reddit/setup',
+				'path'     => OnboardingStatus::is_setup_completed() ? AdminRoutes::SETTINGS : AdminRoutes::SETUP,
 				'position' => 30,
 			)
 		);

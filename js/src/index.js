@@ -52,6 +52,8 @@ const registerPluginAdminPages = () => {
 			__( 'Reddit for WooCommerce', 'reddit-for-woocommerce' ),
 		];
 
+		// Admin assets load only on paths listed in includes/Admin/AdminRoutes.php,
+		// so a route added here without adding it there breaks on a full page load.
 		const pluginAdminPages = [
 			{
 				breadcrumbs: [ ...initialBreadcrumbs ],
