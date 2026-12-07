@@ -51,8 +51,21 @@ const Settings = () => {
 	// For example: `/wp-admin/admin.php?page=wc-admin&path=%2Freddit%2Fsettings&onboarding=success`.
 	const isOnboardingSuccessModalOpen = getQuery()?.onboarding === 'success';
 
+	// Only a store that opens Settings without a connection goes to onboarding.
+	// Disconnecting from this page clears the account too, but `LinkedAccounts`
+	// then loads Marketing > Overview, and redirecting here would flash the setup
+	// modal before that page loads.
+	const wasConnectedRef = useRef( false );
+	if ( isConnected ) {
+		wasConnectedRef.current = true;
+	}
+
 	useEffect( () => {
-		if ( ! isConnected && hasFinishedResolution ) {
+		if (
+			! isConnected &&
+			hasFinishedResolution &&
+			! wasConnectedRef.current
+		) {
 			getHistory().replace( getOnboardingUrl() );
 		}
 	}, [ isConnected, hasFinishedResolution ] );

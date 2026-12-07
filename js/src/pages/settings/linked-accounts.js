@@ -10,6 +10,8 @@ import { Badge, Text } from '@wordpress/ui';
  */
 import useRedditAccount from '~/hooks/useRedditAccount';
 import useRedditAccountConfig from '~/hooks/useRedditAccountConfig';
+import useAdminUrl from '~/hooks/useAdminUrl';
+import { getMarketingOverviewUrl } from '~/utils/urls';
 import AppButton from '~/components/app-button';
 import redditLogoURL from '~/images/logo/reddit.svg';
 import TitledCard from '~/components/titled-card';
@@ -38,9 +40,13 @@ export default function LinkedAccounts() {
 	const openDisconnectRedditAccountModal = () => setModalOpen( true );
 	const dismissModal = () => setModalOpen( false );
 
+	const adminUrl = useAdminUrl();
+
+	// There is nothing to show for Reddit once it's disconnected, so go to
+	// Marketing > Overview, as closing onboarding before setup does. A full page
+	// load also refreshes the `rfwData` set by the static script.
 	const handleDisconnected = () => {
-		// Reload WC admin page to update the `rfwData` initiated from the static script.
-		window.location.reload();
+		window.location.href = adminUrl + getMarketingOverviewUrl();
 	};
 
 	const details = [

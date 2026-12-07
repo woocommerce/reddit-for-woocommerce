@@ -199,10 +199,10 @@ test.describe( 'Reddit Settings', () => {
 		await locator.getRedditFinalDisconnectButton().click();
 
 		await page.waitForURL(
-			'**/wp-admin/admin.php?page=wc-admin&path=%2Freddit%2Fsetup'
+			'**/wp-admin/admin.php?page=wc-admin&path=%2Fmarketing'
 		);
 		expect( await page.url() ).toContain(
-			`/wp-admin/admin.php?page=wc-admin&path=%2Freddit%2Fsetup`
+			`/wp-admin/admin.php?page=wc-admin&path=%2Fmarketing`
 		);
 	} );
 } );
