@@ -7,6 +7,7 @@ import { __ } from '@wordpress/i18n';
  * Internal dependencies
  */
 import useAdminUrl from '~/hooks/useAdminUrl';
+import { getMarketingOverviewUrl, getSettingsUrl } from '~/utils/urls';
 import OnboardingModal from '~/components/onboarding-modal';
 import HelpIconButton from '~/components/help-icon-button';
 import { STEP_NAME_KEY_MAP } from './constants';
@@ -22,8 +23,15 @@ import { STEP_NAME_KEY_MAP } from './constants';
 const SetupModal = ( { currentStep, onStepClick, children } ) => {
 	const adminUrl = useAdminUrl();
 
+	// Continuing from the accounts step completes the setup, so from the campaign
+	// step closing goes to Settings, where Marketing > Reddit now leads. Before that
+	// there is nothing to show for Reddit yet, so it goes to Marketing > Overview.
 	const handleRequestClose = () => {
-		window.location.href = adminUrl;
+		window.location.href =
+			adminUrl +
+			( currentStep === STEP_NAME_KEY_MAP.paid_ads
+				? getSettingsUrl()
+				: getMarketingOverviewUrl() );
 	};
 
 	const steps = [
