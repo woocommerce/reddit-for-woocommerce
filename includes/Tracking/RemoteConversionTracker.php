@@ -243,18 +243,20 @@ class RemoteConversionTracker implements ConversionTrackerInterface {
 	}
 
 	/**
-	 * Tracks a dummy purchase event during the onboarding process with latest order or sample data.
+	 * Tracks a synthetic purchase event during the onboarding process.
 	 *
-	 * This method is called just before the Reddit onboarding process is marked as completed.
-	 * As we want to send this as early as possible, during the onboarding process.
+	 * Reddit only offers the "PURCHASE" optimization goal for a catalog sales
+	 * campaign once the pixel has received a Purchase event. A new store may not
+	 * have sent one yet, so onboarding sends a single synthetic Purchase right
+	 * after the ad account and pixel are connected.
 	 *
-	 * This method is used to track a dummy purchase event with latest order or sample data during onboarding,
-	 * to enable the "PURCHASE" optimization goal for the ad campaign.
-	 *
-	 * Instantiates a {@see PurchaseEvent} object using the latest order ID,
-	 * generates a valid API payload, and sends it immediately to the Ad Partner
+	 * The event is built without an order: store currency, zero value, no items,
+	 * no products and a freshly generated conversion ID. No real order is read,
+	 * so no shopper's purchase data or order key leaves the store for a setup
+	 * event.
 	 *
 	 * @since 0.1.0
+	 * @since n.e.x.t Always sends synthetic data instead of the store's latest order.
 	 *
 	 * @return void
 	 */
@@ -264,24 +266,10 @@ class RemoteConversionTracker implements ConversionTrackerInterface {
 			return;
 		}
 
-		// Get latest order.
-		$orders = wc_get_orders(
+		$event   = new PurchaseEvent( 0 );
+		$payload = $event->build_payload(
 			array(
-				'status'  => array( 'processing', 'completed', 'on-hold' ), // Paid statuses.
-				'limit'   => 1,
-				'orderby' => 'date',
-				'order'   => 'DESC',
-				'return'  => 'ids',
-			)
-		);
-
-		$latest_order_id = ! empty( $orders ) ? $orders[0] : 0;
-
-		$latest_order = wc_get_order( $latest_order_id );
-		$event        = new PurchaseEvent( $latest_order_id );
-		$payload      = $event->build_payload(
-			array(
-				'conversion_id'    => $latest_order ? $latest_order->get_order_key() : wp_generate_uuid4(),
+				'conversion_id'    => wp_generate_uuid4(),
 				'user_data'        => UserIdentifier::get_user_data( null, false ),
 				// Synthetic onboarding event fired from an admin request; use the
 				// store root so the payload carries the store domain rather than an
