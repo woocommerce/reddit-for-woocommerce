@@ -39,7 +39,7 @@ After an update, run `npm run lint:js`, `npm run lint:css`, `npm run lint:js:pru
 
 ### One copy of `@wordpress/private-apis`
 
-`@wordpress/private-apis` keeps a registry of locked objects in each copy, so an object locked by one copy cannot be unlocked by another. When the `@wordpress/*` packages in the tree resolve different copies, Jest suites can fail with "Cannot unlock an object that was not locked before". Whether they do depends on how npm happens to resolve the tree, so a passing test run does not prove there is only one copy. `npm run lint:private-apis` does: it fails when `package-lock.json` holds a copy the overrides don't account for, or when the override is outside the range a bundled package asks for. The JavaScript unit tests workflow runs it.
+`@wordpress/private-apis` keeps a registry of locked objects in each copy, so an object locked by one copy cannot be unlocked by another. When the `@wordpress/*` packages in the tree resolve different copies, Jest suites can fail with "Cannot unlock an object that was not locked before". Whether they do depends on how npm happens to resolve the tree, so a passing test run does not prove there is only one copy. `npm run lint:private-apis` does: it follows Node's module resolution from every package that depends on `@wordpress/private-apis`, and fails when one loads a copy the overrides don't assign to it, or when the override is outside the range a bundled package asks for. The JavaScript unit tests workflow runs it.
 
 The `overrides` entry in `package.json` makes the whole tree use the version the bundled packages require. Set it to the range the new `@wordpress/ui` asks for whenever you update the packages above.
 
