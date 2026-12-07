@@ -13,7 +13,7 @@
  * Requires at least: 7.0
  * Tested up to: 7.1
  * WC requires at least: 11.1
- * WC tested up to: 11.3
+ * WC tested up to: 11.4
  * Woo:
  *
  * License: GNU General Public License v3.0
