@@ -13,7 +13,7 @@ import useRedditAccountConfig from '~/hooks/useRedditAccountConfig';
 import AppButton from '~/components/app-button';
 import redditLogoURL from '~/images/logo/reddit.svg';
 import SettingsCard from './settings-card';
-import DisconnectModal, { REDDIT_ACCOUNT } from './disconnect-modal';
+import DisconnectModal from './disconnect-modal';
 
 /**
  * Clicking on the button to disconnect the Reddit account.
@@ -34,10 +34,9 @@ export default function LinkedAccounts() {
 		ad_account_name: adsAccountName,
 		pixel_id: pixelId,
 	} = useRedditAccountConfig();
-	const [ openedModal, setOpenedModal ] = useState( null );
-	const openDisconnectRedditAccountModal = () =>
-		setOpenedModal( REDDIT_ACCOUNT );
-	const dismissModal = () => setOpenedModal( null );
+	const [ isModalOpen, setModalOpen ] = useState( false );
+	const openDisconnectRedditAccountModal = () => setModalOpen( true );
+	const dismissModal = () => setModalOpen( false );
 
 	const handleDisconnected = () => {
 		// Reload WC admin page to update the `rfwData` initiated from the static script.
@@ -73,11 +72,10 @@ export default function LinkedAccounts() {
 			className="rfw-linked-accounts"
 			title={ __( 'Manage Reddit connection', 'reddit-for-woocommerce' ) }
 		>
-			{ openedModal && (
+			{ isModalOpen && (
 				<DisconnectModal
 					onRequestClose={ dismissModal }
 					onDisconnected={ handleDisconnected }
-					disconnectTarget={ openedModal }
 				/>
 			) }
 

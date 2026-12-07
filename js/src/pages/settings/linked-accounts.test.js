@@ -18,13 +18,7 @@ jest.mock( '~/hooks/useRedditAccountConfig', () => jest.fn() );
 jest.mock( '~/utils/tracks', () => ( {
 	recordRfwEvent: jest.fn(),
 } ) );
-jest.mock( './disconnect-modal', () => ( {
-	__esModule: true,
-	REDDIT_ACCOUNT: 'reddit-account',
-	default: ( { disconnectTarget } ) => (
-		<div>Disconnect modal for { disconnectTarget }</div>
-	),
-} ) );
+jest.mock( './disconnect-modal', () => () => <div>Disconnect modal</div> );
 
 const FULL_CONFIG = {
 	business_name: 'R4W Business',
@@ -81,9 +75,7 @@ describe( 'LinkedAccounts', () => {
 			screen.getByRole( 'button', { name: 'Disconnect Reddit account' } )
 		);
 
-		expect(
-			screen.getByText( 'Disconnect modal for reddit-account' )
-		).toBeInTheDocument();
+		expect( screen.getByText( 'Disconnect modal' ) ).toBeInTheDocument();
 		expect( recordRfwEvent ).toHaveBeenCalledWith(
 			'rfw_disconnect_reddit_account_button_click',
 			undefined

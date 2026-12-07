@@ -221,8 +221,7 @@ export default class ElementLocators {
 	 */
 	getRedditDisconnectModal() {
 		return this.page.locator( '.rfw-disconnect-accounts-modal', {
-			hasText:
-				'I understand that I am disconnecting my Reddit account from this WooCommerce extension.',
+			hasText: 'Disconnect Reddit account?',
 		} );
 	}
 
@@ -233,7 +232,7 @@ export default class ElementLocators {
 	 */
 	getRedditDisconnectConfirmCheckbox() {
 		return this.getRedditDisconnectModal().getByRole( 'checkbox', {
-			name: 'Yes, I want to disconnect my Reddit account',
+			name: "I understand this can't be undone.",
 		} );
 	}
 
@@ -244,7 +243,7 @@ export default class ElementLocators {
 	 */
 	getRedditFinalDisconnectButton() {
 		return this.getRedditDisconnectModal().getByRole( 'button', {
-			name: 'Disconnect Reddit Account',
+			name: 'Disconnect Reddit account',
 		} );
 	}
 
