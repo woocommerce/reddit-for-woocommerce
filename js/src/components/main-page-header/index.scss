@@ -1,0 +1,5 @@
+// wc-admin insets its content by `--large-gap` on both sides. Cancel it so the
+// header spans the full width of the page.
+.rfw-main-page-header {
+	margin-inline: calc(-1 * var(--large-gap, 40px));
+}

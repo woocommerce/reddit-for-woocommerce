@@ -34,6 +34,7 @@
 		"@wordpress/dom-ready": "~4.33.1",
 		"@wordpress/element": "^6.33.1",
 		"@wordpress/hooks": "^4.33.1",
+		"@wordpress/html-entities": "^4.57.0",
 		"@wordpress/i18n": "^6.6.1",
 		"@wordpress/icons": "^11.0.1",
 		"@wordpress/ui": "0.28.0",
