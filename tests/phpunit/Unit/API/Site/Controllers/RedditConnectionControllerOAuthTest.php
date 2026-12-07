@@ -81,6 +81,7 @@ class RedditConnectionControllerOAuthTest extends WP_UnitTestCase {
 	}
 
 	public function test_canonical_oauth_url_is_wrapped_in_register_link() {
+		$this->replace_logger()->expects( $this->never() )->method( 'alert' );
 		$this->mock_connect_response( array( 'oauth_url' => self::CANONICAL_OAUTH_URL ) );
 
 		$data = $this->controller->initiate_oauth()->get_data();
@@ -98,13 +99,6 @@ class RedditConnectionControllerOAuthTest extends WP_UnitTestCase {
 		$data = $this->controller->initiate_oauth()->get_data();
 
 		$this->assertSame( array( 'url' => self::REGISTER_PREFIX . rawurlencode( $oauth_url ) ), $data );
-	}
-
-	public function test_canonical_oauth_url_is_not_logged() {
-		$this->replace_logger()->expects( $this->never() )->method( 'alert' );
-		$this->mock_connect_response( array( 'oauth_url' => self::CANONICAL_OAUTH_URL ) );
-
-		$this->controller->initiate_oauth();
 	}
 
 	public function test_missing_oauth_url_returns_missing_url_error() {

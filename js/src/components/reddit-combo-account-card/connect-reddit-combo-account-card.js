@@ -2,17 +2,15 @@
  * External dependencies
  */
 import { __ } from '@wordpress/i18n';
-import { addQueryArgs } from '@wordpress/url';
 
 /**
  * Internal dependencies
  */
 import { rfwData } from '~/constants';
-import { API_NAMESPACE } from '~/data/constants';
 import AppButton from '~/components/app-button';
 import AccountCard, { APPEARANCE } from '~/components/account-card';
 import useDispatchCoreNotices from '~/hooks/useDispatchCoreNotices';
-import useApiFetchCallback from '~/hooks/useApiFetchCallback';
+import useRedditAuthorization from '~/hooks/useRedditAuthorization';
 import isRedditConnectUrl from '~/utils/isRedditConnectUrl';
 
 /**
@@ -28,12 +26,8 @@ import isRedditConnectUrl from '~/utils/isRedditConnectUrl';
 const ConnectRedditComboAccountCard = ( { disabled } ) => {
 	const { createNotice } = useDispatchCoreNotices();
 	const nextPageName = rfwData?.setupComplete ? 'reconnect' : 'setup-reddit';
-	const query = { next_page_name: nextPageName };
-	const path = addQueryArgs( `${ API_NAMESPACE }/reddit/connect`, query );
 	const [ fetchRedditConnect, { loading, data, reset } ] =
-		useApiFetchCallback( {
-			path,
-		} );
+		useRedditAuthorization( nextPageName );
 
 	const handleConnectClick = async () => {
 		try {
