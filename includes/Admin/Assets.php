@@ -75,7 +75,7 @@ class Assets {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$path = sanitize_text_field( wp_unslash( $_GET['path'] ?? '' ) );
 
-		if ( ! ( 'wc-admin' === $page && str_starts_with( $path, '/reddit' ) ) ) {
+		if ( ! ( 'wc-admin' === $page && AdminRoutes::is_plugin_route( $path ) ) ) {
 			return;
 		}
 
