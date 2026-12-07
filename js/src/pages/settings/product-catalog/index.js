@@ -127,35 +127,26 @@ const ProductCatalog = () => {
 		);
 	};
 
-	const getAction = () => {
-		if ( hasExport ) {
-			return (
-				<AppButton
-					variant="secondary"
-					size="compact"
-					onClick={ handleOnGenerateCsvClick }
-					loading={ exportInProgress }
-					eventName="rfw_regenerate_csv_button_click"
-					eventProps={ { context: 'settings' } }
-				>
-					{ __( 'Regenerate CSV', 'reddit-for-woocommerce' ) }
-				</AppButton>
-			);
-		}
-
-		return (
-			<AppButton
-				variant="secondary"
-				size="compact"
-				onClick={ handleOnGenerateCsvClick }
-				loading={ exportInProgress }
-				eventName="rfw_generate_csv_button_click"
-				eventProps={ { context: 'settings' } }
-			>
-				{ __( 'Generate CSV', 'reddit-for-woocommerce' ) }
-			</AppButton>
-		);
-	};
+	const getAction = () => (
+		<AppButton
+			variant="secondary"
+			size="compact"
+			onClick={ handleOnGenerateCsvClick }
+			// AppButton's `loading` would add a spinner inside the button; `isBusy` uses the button's own progress style.
+			isBusy={ exportInProgress }
+			disabled={ exportInProgress }
+			eventName={
+				hasExport
+					? 'rfw_regenerate_csv_button_click'
+					: 'rfw_generate_csv_button_click'
+			}
+			eventProps={ { context: 'settings' } }
+		>
+			{ hasExport
+				? __( 'Regenerate CSV', 'reddit-for-woocommerce' )
+				: __( 'Generate CSV', 'reddit-for-woocommerce' ) }
+		</AppButton>
+	);
 
 	useExportPoller( exportInProgress, handleOnTick );
 
