@@ -2,15 +2,13 @@
  * External dependencies
  */
 import { __ } from '@wordpress/i18n';
-import { Flex, FlexBlock } from '@wordpress/components';
 import { megaphone, tag, Icon } from '@wordpress/icons';
 
 /**
  * Internal dependencies
  */
-import Section from '~/components/section';
+import TitledCard from '~/components/titled-card';
 import FreeAdCredit from '~/components/free-ad-credit';
-import VerticalGapLayout from '~/components/vertical-gap-layout';
 import mobileViewUrl from '~/images/logo/mobile-view.svg';
 import './paid-ads-features-section.scss';
 
@@ -42,79 +40,75 @@ function FeatureList() {
 		},
 	];
 
-	const optionItems = options.map( ( option, index ) => (
-		<div key={ index } className="rfw-paid-ads-feature-list-item">
-			<div className="rfw-paid-ads-feature-list-icon">
-				<Icon icon={ option.icon } size={ 24 } />
-			</div>
-			<div>
-				<div className="rfw-paid-ads-feature-list-title">
-					{ option.title }
-				</div>
-				<div className="rfw-paid-ads-feature-list-description">
-					{ option.description }
-				</div>
-			</div>
-		</div>
-	) );
-
 	return (
 		<div className="rfw-paid-ads-features-section__feature-info">
-			<div className="rfw-paid-ads-feature-list">{ optionItems }</div>
-			<div className="rfw-paid-ads-feature-mobile-view-image">
-				<img
-					src={ mobileViewUrl }
-					alt={ __(
-						'Reddit site mobile view',
-						'reddit-for-woocommerce'
-					) }
-				/>
-			</div>
+			<ul className="rfw-paid-ads-feature-list">
+				{ options.map( ( option ) => (
+					<li
+						key={ option.title }
+						className="rfw-paid-ads-feature-list-item"
+					>
+						<Icon
+							className="rfw-paid-ads-feature-list-icon"
+							icon={ option.icon }
+							size={ 24 }
+						/>
+						<div>
+							<TitledCard.RowTitle>
+								{ option.title }
+							</TitledCard.RowTitle>
+							<TitledCard.Description>
+								{ option.description }
+							</TitledCard.Description>
+						</div>
+					</li>
+				) ) }
+			</ul>
+			<img
+				className="rfw-paid-ads-feature-mobile-view-image"
+				src={ mobileViewUrl }
+				alt={ __(
+					'Reddit site mobile view',
+					'reddit-for-woocommerce'
+				) }
+			/>
 		</div>
 	);
 }
 
 /**
- * Renders a section layout to elaborate on the features of paid ads and show the buttons
- * for the next actions: skip or continue the paid ads setup.
+ * Renders a card that elaborates on the features of paid ads.
  */
 export default function PaidAdsFeaturesSection() {
 	return (
-		<Section
+		<TitledCard
 			className="rfw-paid-ads-features-section"
 			title={ __( 'Ad campaign', 'reddit-for-woocommerce' ) }
 		>
-			<Section.Card>
-				<Section.Card.Body>
-					<div className="rfw-paid-ads-features-section__header">
-						<Section.Card.Title className="rfw-paid-ads-section-title">
-							{ __(
-								'Use Dynamic Ads to Promote Products',
-								'reddit-for-woocommerce'
-							) }
-						</Section.Card.Title>
-						<p className="rfw-paid-ads-features-section__subtitle">
-							{ __(
-								'Reddit Dynamic Ads automatically turn your product catalog into creative, delivering relevant, personalized ads across Reddit — including:',
-								'reddit-for-woocommerce'
-							) }
-						</p>
-					</div>
+			<TitledCard.Description>
+				{ __(
+					"You're ready to launch a Reddit Ads campaign to reach your target audience across Reddit communities. Once your product catalog is synced and approved, ads will be generated and shown to relevant Reddit users.",
+					'reddit-for-woocommerce'
+				) }
+			</TitledCard.Description>
 
-					<VerticalGapLayout size="large">
-						<Flex
-							className="rfw-paid-ads-features-section__content"
-							align="center"
-							gap={ 9 }
-						>
-							<FlexBlock>
-								<FeatureList />
-							</FlexBlock>
-						</Flex>
-						<FreeAdCredit />
-					</VerticalGapLayout>
-				</Section.Card.Body>
-			</Section.Card>
-		</Section>
+			<div className="rfw-paid-ads-features-section__intro">
+				<TitledCard.RowTitle>
+					{ __(
+						'Use Dynamic Ads to promote products',
+						'reddit-for-woocommerce'
+					) }
+				</TitledCard.RowTitle>
+				<TitledCard.Description>
+					{ __(
+						'Reddit Dynamic Ads automatically turn your product catalog into creative, delivering relevant, personalized ads across Reddit, including:',
+						'reddit-for-woocommerce'
+					) }
+				</TitledCard.Description>
+			</div>
+
+			<FeatureList />
+			<FreeAdCredit />
+		</TitledCard>
 	);
 }

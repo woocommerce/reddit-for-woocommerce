@@ -12,7 +12,7 @@ import useRedditAccount from '~/hooks/useRedditAccount';
 import useRedditAccountConfig from '~/hooks/useRedditAccountConfig';
 import AppButton from '~/components/app-button';
 import redditLogoURL from '~/images/logo/reddit.svg';
-import SettingsCard from './settings-card';
+import TitledCard from '~/components/titled-card';
 import DisconnectModal from './disconnect-modal';
 
 /**
@@ -68,7 +68,7 @@ export default function LinkedAccounts() {
 	].filter( Boolean );
 
 	return (
-		<SettingsCard
+		<TitledCard
 			className="rfw-linked-accounts"
 			title={ __( 'Manage Reddit connection', 'reddit-for-woocommerce' ) }
 		>
@@ -79,12 +79,12 @@ export default function LinkedAccounts() {
 				/>
 			) }
 
-			<SettingsCard.Description>
+			<TitledCard.Description>
 				{ __(
 					'See your currently connected account or disconnect.',
 					'reddit-for-woocommerce'
 				) }
-			</SettingsCard.Description>
+			</TitledCard.Description>
 
 			<div className="rfw-linked-accounts__account">
 				<img
@@ -95,9 +95,9 @@ export default function LinkedAccounts() {
 					height="40"
 				/>
 				<div className="rfw-linked-accounts__details">
-					<SettingsCard.RowTitle>
+					<TitledCard.RowTitle>
 						{ __( 'Reddit', 'reddit-for-woocommerce' ) }
-					</SettingsCard.RowTitle>
+					</TitledCard.RowTitle>
 					{ details.map( ( detail ) => (
 						<Text render={ <p /> } key={ detail }>
 							{ detail }
@@ -120,6 +120,6 @@ export default function LinkedAccounts() {
 					{ __( 'Connected', 'reddit-for-woocommerce' ) }
 				</Badge>
 			</div>
-		</SettingsCard>
+		</TitledCard>
 	);
 }

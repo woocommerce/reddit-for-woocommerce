@@ -14,51 +14,6 @@
 		padding-block: var(--wpds-dimension-padding-3xl);
 	}
 
-	.rfw-settings-card {
-		h2 {
-			margin: 0;
-		}
-
-		p {
-			margin: 0;
-		}
-	}
-
-	.rfw-settings-card__content {
-		display: flex;
-		flex-direction: column;
-		gap: var(--wpds-dimension-gap-lg);
-		overflow-wrap: anywhere;
-	}
-
-	.rfw-settings-card__description {
-		color: var(--wpds-color-foreground-content-neutral-weak);
-	}
-
-	.rfw-settings-card__row {
-		align-items: center;
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--wpds-dimension-gap-lg);
-	}
-
-	.rfw-settings-card__row-text {
-		display: flex;
-		flex: 1 1 320px;
-		flex-direction: column;
-		gap: var(--wpds-dimension-gap-xs);
-	}
-
-	.rfw-settings-card__row-title {
-		font-weight: var(--wpds-typography-font-weight-emphasis);
-	}
-
-	.rfw-settings-card__row-action {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--wpds-dimension-gap-sm);
-	}
-
 	.rfw-linked-accounts__account {
 		align-items: flex-start;
 		display: flex;
@@ -81,60 +36,5 @@
 		align-self: flex-start;
 		height: auto;
 		padding: 0;
-	}
-
-	.rfw-settings-faqs__items {
-		border-block-start: 1px solid var(--wpds-color-stroke-surface-neutral);
-	}
-
-	.rfw-settings-faqs__item {
-		border-block-end: 1px solid var(--wpds-color-stroke-surface-neutral);
-
-		&:last-child {
-			border-block-end: 0;
-		}
-	}
-
-	.rfw-settings-faqs__heading {
-		font-size: inherit;
-		margin: 0;
-	}
-
-	.rfw-settings-faqs__question {
-		align-items: center;
-		background: none;
-		border: 0;
-		color: inherit;
-		cursor: pointer;
-		display: flex;
-		font: inherit;
-		font-weight: var(--wpds-typography-font-weight-emphasis);
-		gap: var(--wpds-dimension-gap-sm);
-		inline-size: 100%;
-		justify-content: space-between;
-		padding-block: var(--wpds-dimension-padding-lg);
-		padding-inline: 0;
-		text-align: start;
-
-		svg {
-			fill: currentcolor;
-			flex-shrink: 0;
-			transition: transform 0.2s ease-out;
-		}
-
-		&[data-panel-open] svg {
-			transform: rotate(180deg);
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-			svg {
-				transition: none;
-			}
-		}
-	}
-
-	.rfw-settings-faqs__answer {
-		color: var(--wpds-color-foreground-content-neutral-weak);
-		padding-block-end: var(--wpds-dimension-padding-lg);
 	}
 }

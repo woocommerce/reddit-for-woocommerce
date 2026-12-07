@@ -9,7 +9,7 @@ import { useState, useEffect, useCallback } from '@wordpress/element';
  */
 import { rfwData } from '~/constants';
 import AppButton from '~/components/app-button';
-import SettingsCard from '../settings-card';
+import TitledCard from '~/components/titled-card';
 import useSettings from '~/hooks/useSettings';
 import useExportPoller from './useExportPoller';
 import useProductCatalogExport from './useProductCatalogExport';
@@ -180,11 +180,11 @@ const ProductCatalog = () => {
 	}, [ lastExportTimeStamp, exportFileUrl ] );
 
 	return (
-		<SettingsCard
+		<TitledCard
 			className="rfw-product-catalog"
 			title={ __( 'Product catalog', 'reddit-for-woocommerce' ) }
 		>
-			<SettingsCard.Row
+			<TitledCard.Row
 				title={ __(
 					'Export product catalog',
 					'reddit-for-woocommerce'
@@ -193,15 +193,15 @@ const ProductCatalog = () => {
 				action={ getAction() }
 			/>
 			{ lastExported && ! fileUrl && (
-				<SettingsCard.Description>
+				<TitledCard.Description>
 					{ __(
 						'The CSV file may have been deleted and could not be found. Click "Generate CSV" to regenerate a new one.',
 						'reddit-for-woocommerce'
 					) }
-				</SettingsCard.Description>
+				</TitledCard.Description>
 			) }
 			<CatalogRoleNotice />
-		</SettingsCard>
+		</TitledCard>
 	);
 };
 

@@ -21,7 +21,7 @@ import ConnectBusiness from './connect-business';
 import SwitchAccountButton from './switch-account-button';
 import getAccountConnectionTexts from './getAccountConnectionTexts';
 import Indicator from './indicator';
-import SpinnerCard from '~/components/spinner-card';
+import AppSpinner from '~/components/app-spinner';
 import CreateBusinessAccountNotice from './create-business-account-notice';
 import './connected-reddit-combo-account-card.scss';
 import CatalogRoleNotice from '~/pages/settings/product-catalog/catalog-role-notice';
@@ -103,7 +103,7 @@ const ConnectedRedditComboAccountCard = () => {
 	] );
 
 	if ( ! hasDetermined ) {
-		return <SpinnerCard />;
+		return <AppSpinner />;
 	}
 
 	const switchAccountButton = <SwitchAccountButton isTertiary />;

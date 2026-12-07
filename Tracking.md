@@ -90,15 +90,6 @@ When a documentation link is clicked.
 - [`AppDocumentationLink`](js/src/components/app-documentation-link/index.js#L29)
 - [`SurveyModal`](js/src/pages/onboarding/setup-stepper/skip-paid-ads-confirmation-modal/survey-modal.js#L47) with `{ context: 'skip-paid-ads-survey-modal', link_id: 'paid-ads-learn-more', href: 'https://www.business.reddit.com/learn' }`
 
-### [`rfw_faq`](js/src/components/faqs-panel/index.js#L22)
-Clicking on faq item to collapse or expand it.
-#### Properties
-| name | type | description |
-| ---- | ---- | ----------- |
-`id` | `string` | FAQ identifier
-`action` | `string` | (`expand`\|`collapse`)
-`context` | `string` | Indicates which page / module the FAQ is in
-
 ### [`rfw_generate_csv_button_click`](js/src/pages/settings/product-catalog/index.js#L24)
 Clicking on the button to generate the product catalog CSV file.
 #### Emitters
@@ -137,10 +128,10 @@ Clicking on the "Complete setup" button to complete the onboarding flow with pai
 #### Emitters
 - [`exports`](js/src/pages/onboarding/setup-stepper/setup-paid-ads.js#L41)
 
-### [`rfw_onboarding_completed`](js/src/pages/onboarding/setup-stepper/setup-accounts/index.js#L30)
+### [`rfw_onboarding_completed`](js/src/pages/onboarding/setup-stepper/setup-accounts/index.js#L27)
 Clicking on the "Continue" button to complete the onboarding process.
 #### Emitters
-- [`SetupAccounts`](js/src/pages/onboarding/setup-stepper/setup-accounts/index.js#L41) When the user clicks on the "Continue" button to complete the onboarding process.
+- [`SetupAccounts`](js/src/pages/onboarding/setup-stepper/setup-accounts/index.js#L38) When the user clicks on the "Continue" button to complete the onboarding process.
 
 ### [`rfw_pixel_id_disconnect_button_click`](js/src/components/reddit-combo-account-card/connect-pixels/disconnect-account-button.js#L15)
 Clicking on the button to disconnect the Pixel ID.
@@ -256,19 +247,8 @@ Clicking on the button to regenerate the product catalog CSV file.
 #### Emitters
 - [`ProductCatalog`](js/src/pages/settings/product-catalog/index.js#L46) When the user clicks on the button to regenerate the product catalog CSV file.
 
-### [`rfw_setup_ads_faq`](js/src/components/paid-ads/ads-campaign/faqs.js#L92)
-Clicking on faq items to collapse or expand it in the Onboarding Flow or creating/editing a campaign
-#### Properties
-| name | type | description |
-| ---- | ---- | ----------- |
-`id` | `string` | FAQ identifier
-`action` | `string` | (`expand`\|`collapse`)
-#### Emitters
-- [`Faqs`](js/src/components/paid-ads/ads-campaign/faqs.js#L105)
-- [`Faqs`](js/src/pages/settings/faqs.js#L31) When the user expands or collapses an FAQ item.
-
-### [`rfw_setup_ads_faq`](js/src/pages/settings/faqs.js#L14)
-Clicking on faq items to collapse or expand it on the Settings page.
+### [`rfw_setup_ads_faq`](js/src/components/faqs-card/index.js#L15)
+Clicking on faq items to collapse or expand it in the onboarding flow or on the Settings page.
 #### Properties
 | name | type | description |
 | ---- | ---- | ----------- |
@@ -276,8 +256,7 @@ Clicking on faq items to collapse or expand it on the Settings page.
 `action` | `string` | (`expand`\|`collapse`)
 `context` | `string` | Indicates which page / module the FAQ is in
 #### Emitters
-- [`Faqs`](js/src/components/paid-ads/ads-campaign/faqs.js#L105)
-- [`Faqs`](js/src/pages/settings/faqs.js#L31) When the user expands or collapses an FAQ item.
+- [`FaqsCard`](js/src/components/faqs-card/index.js#L32) When the user expands or collapses an FAQ item.
 
 ### [`rfw_skip_campaign_creation_survey`](js/src/pages/onboarding/setup-stepper/skip-paid-ads-confirmation-modal/survey-modal.js#L21)
 Send survey responses when the user skips the paid ads setup.

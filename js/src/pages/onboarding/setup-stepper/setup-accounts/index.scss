@@ -1,3 +1,5 @@
-.rfw-wp-reddit-accounts-section {
-	margin-block-end: var(--main-gap);
+.rfw-setup-accounts__list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wpds-dimension-gap-xl);
 }

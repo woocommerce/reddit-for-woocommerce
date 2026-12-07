@@ -1,26 +1,17 @@
 /**
  * Internal dependencies
  */
-import useLayout from '~/hooks/useLayout';
 import useMenuLinkUpdate from '~/hooks/useMenuLinkUpdate';
-import SetupTopBar from './setup-top-bar';
 import SetupStepper from './setup-stepper';
 
 /**
- * The entry page component of the Onboarding flow.
- *
- * It's also the former `SetupMC` page component.
+ * The entry page component of the Onboarding flow. The flow renders in a full-screen
+ * modal over the WordPress admin.
  */
 const Onboarding = () => {
-	useLayout( 'full-page' );
 	useMenuLinkUpdate();
 
-	return (
-		<>
-			<SetupTopBar />
-			<SetupStepper />
-		</>
-	);
+	return <SetupStepper />;
 };
 
 export default Onboarding;

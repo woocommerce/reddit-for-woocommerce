@@ -129,7 +129,7 @@ test.describe( 'Merchant Onboarding', () => {
 			'Business: R4W Business'
 		);
 		await expect( locator.getRedditAccountCard() ).toContainText(
-			'Ads Account: R4W Ad Account (ad-account-def123)'
+			'Ads account: R4W Ad Account (ad-account-def123)'
 		);
 		await expect( locator.getRedditAccountCard() ).toContainText(
 			'Pixel ID: pixel-def123'

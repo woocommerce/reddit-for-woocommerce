@@ -44,7 +44,7 @@ jest.mock( './product-catalog', () => {
 jest.mock( './reddit-ads', () => () => <div>Reddit Ads card</div> );
 jest.mock( './data-sharing', () => () => <div>Data sharing card</div> );
 jest.mock( './linked-accounts', () => () => <div>Connection card</div> );
-jest.mock( './faqs', () => () => <div>FAQ card</div> );
+jest.mock( '~/components/faqs-card', () => () => <div>FAQ card</div> );
 
 const CARDS = [
 	'Product catalog card',

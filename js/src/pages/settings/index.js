@@ -21,7 +21,7 @@ import OnboardingSuccessModal from '~/components/onboarding-success-modal';
 import { getOnboardingUrl } from '~/utils/urls';
 import useMenuLinkUpdate from '~/hooks/useMenuLinkUpdate';
 import './index.scss';
-import Faqs from './faqs';
+import FaqsCard from '~/components/faqs-card';
 import MainPageHeader from '~/components/main-page-header';
 
 const Settings = () => {
@@ -70,7 +70,7 @@ const Settings = () => {
 					<RedditAds />
 					<DataSharing />
 					<LinkedAccounts />
-					<Faqs />
+					<FaqsCard />
 				</div>
 			) : (
 				<div

@@ -8,11 +8,12 @@ import { chevronDown, Icon } from '@wordpress/icons';
 /**
  * Internal dependencies
  */
-import { faqItems } from '~/components/paid-ads/ads-campaign/faqs';
+import { faqItems } from './faq-items';
 import { recordRfwEvent } from '~/utils/tracks';
+import './index.scss';
 
 /**
- * Clicking on faq items to collapse or expand it on the Settings page.
+ * Clicking on faq items to collapse or expand it in the onboarding flow or on the Settings page.
  *
  * @event rfw_setup_ads_faq
  * @property {string} id FAQ identifier
@@ -21,16 +22,16 @@ import { recordRfwEvent } from '~/utils/tracks';
  */
 
 /**
- * Settings card with the Reddit Ads FAQs, collapsed by default.
+ * Card with the Reddit Ads FAQs, collapsed by default.
  *
- * Uses the onboarding FAQs' event name and context, so FAQ clicks from both places
- * report together.
+ * Onboarding and Settings both render it with the same `context`, so FAQ clicks from
+ * both places report together.
  *
  * @fires rfw_setup_ads_faq When the user expands or collapses an FAQ item.
  */
-const Faqs = () => {
+const FaqsCard = () => {
 	return (
-		<CollapsibleCard.Root className="rfw-settings-card rfw-settings-faqs">
+		<CollapsibleCard.Root className="rfw-titled-card rfw-faqs-card">
 			<CollapsibleCard.Header render={ <h2 /> }>
 				<Card.Title>
 					{ __(
@@ -40,11 +41,11 @@ const Faqs = () => {
 				</Card.Title>
 			</CollapsibleCard.Header>
 			<CollapsibleCard.Content>
-				<div className="rfw-settings-faqs__items">
+				<div className="rfw-faqs-card__items">
 					{ faqItems.map( ( { trackId, question, answer } ) => (
 						<Collapsible.Root
 							key={ trackId }
-							className="rfw-settings-faqs__item"
+							className="rfw-faqs-card__item"
 							onOpenChange={ ( isOpen ) => {
 								recordRfwEvent( 'rfw_setup_ads_faq', {
 									id: trackId,
@@ -53,13 +54,13 @@ const Faqs = () => {
 								} );
 							} }
 						>
-							<h3 className="rfw-settings-faqs__heading">
-								<Collapsible.Trigger className="rfw-settings-faqs__question">
+							<h3 className="rfw-faqs-card__heading">
+								<Collapsible.Trigger className="rfw-faqs-card__question">
 									<span>{ question }</span>
 									<Icon icon={ chevronDown } size={ 24 } />
 								</Collapsible.Trigger>
 							</h3>
-							<Collapsible.Panel className="rfw-settings-faqs__answer">
+							<Collapsible.Panel className="rfw-faqs-card__answer">
 								{ answer }
 							</Collapsible.Panel>
 						</Collapsible.Root>
@@ -70,4 +71,4 @@ const Faqs = () => {
 	);
 };
 
-export default Faqs;
+export default FaqsCard;
