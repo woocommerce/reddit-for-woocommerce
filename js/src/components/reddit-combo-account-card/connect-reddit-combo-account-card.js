@@ -30,9 +30,10 @@ const ConnectRedditComboAccountCard = ( { disabled } ) => {
 	const nextPageName = rfwData?.setupComplete ? 'reconnect' : 'setup-reddit';
 	const query = { next_page_name: nextPageName };
 	const path = addQueryArgs( `${ API_NAMESPACE }/reddit/connect`, query );
-	const [ fetchRedditConnect, { loading, data } ] = useApiFetchCallback( {
-		path,
-	} );
+	const [ fetchRedditConnect, { loading, data, reset } ] =
+		useApiFetchCallback( {
+			path,
+		} );
 
 	const handleConnectClick = async () => {
 		try {
@@ -42,6 +43,7 @@ const ConnectRedditComboAccountCard = ( { disabled } ) => {
 			}
 			window.location.href = url;
 		} catch {
+			reset();
 			createNotice(
 				'error',
 				__(

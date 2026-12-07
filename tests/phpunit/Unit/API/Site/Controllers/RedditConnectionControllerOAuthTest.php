@@ -185,6 +185,7 @@ class RedditConnectionControllerOAuthTest extends WP_UnitTestCase {
 	 * @param mixed $oauth_url Upstream value.
 	 */
 	public function test_unexpected_oauth_url_is_rejected( $oauth_url ) {
+		$this->replace_logger()->expects( $this->once() )->method( 'alert' );
 		$this->mock_connect_response( array( 'oauth_url' => $oauth_url ) );
 
 		$response = $this->controller->initiate_oauth();

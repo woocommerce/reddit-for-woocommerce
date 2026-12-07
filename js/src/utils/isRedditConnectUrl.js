@@ -1,7 +1,6 @@
 /**
- * The connect flow always starts on Reddit Ads' register page, which the
- * server builds with this fixed origin. Anything else in the connect
- * response is unexpected, so the browser should not navigate to it.
+ * The connect endpoint always returns Reddit Ads' register page, so any other
+ * origin means the response was not built by this plugin's server.
  */
 const REDDIT_CONNECT_ORIGIN = 'https://ads.reddit.com';
 

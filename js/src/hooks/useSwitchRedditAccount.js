@@ -30,7 +30,11 @@ const useSwitchRedditAccount = () => {
 
 	const [
 		fetchRedditConnect,
-		{ loading: loadingRedditConnect, data: dataRedditConnect },
+		{
+			loading: loadingRedditConnect,
+			data: dataRedditConnect,
+			reset: resetRedditConnect,
+		},
 	] = useRedditAuthorization( 'setup-reddit' );
 
 	const handleSwitch = async () => {
@@ -51,6 +55,7 @@ const useSwitchRedditAccount = () => {
 			}
 			window.location.href = url;
 		} catch {
+			resetRedditConnect();
 			removeNotice( notice.id );
 			createNotice(
 				'error',

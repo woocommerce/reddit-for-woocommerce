@@ -207,8 +207,7 @@ class RedditConnectionController extends RESTBaseController {
 
 		if ( ! $this->is_reddit_authorize_url( $data['oauth_url'] ) ) {
 			wc_get_logger()->alert(
-				'Rejected unexpected OAuth URL from WCS: ' . $this->describe_url_without_query( $data['oauth_url'] ),
-				array( 'source' => 'reddit-for-woocommerce' )
+				'Rejected unexpected OAuth URL from WCS: ' . $this->describe_url_without_query( $data['oauth_url'] )
 			);
 
 			return rest_ensure_response(
@@ -266,7 +265,6 @@ class RedditConnectionController extends RESTBaseController {
 			return false;
 		}
 
-		// WCS never sends credentials or an explicit port.
 		if ( isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['port'] ) ) {
 			return false;
 		}
