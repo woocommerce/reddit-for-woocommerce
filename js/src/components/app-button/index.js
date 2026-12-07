@@ -2,7 +2,6 @@
  * External dependencies
  */
 import { Button } from '@wordpress/components';
-import { Spinner } from '@woocommerce/components';
 import classnames from 'classnames';
 
 /**
@@ -14,7 +13,7 @@ import './index.scss';
 /**
  * Renders a Button component with extra props.
  *
- * Set `loading` to `true` and it will render a disabled Button with a loading spinner indicator.
+ * Set `loading` to `true` and it will render a disabled Button in its busy state.
  *
  * Set `eventName` and upon `onClick` it will call `recordRfwEvent` with provided `eventName` and `eventProps`.
  *
@@ -27,7 +26,7 @@ import './index.scss';
  * ```
  *
  * @param {*} props Props to be forwarded to {@link Button}.
- * @param {boolean} [props.loading] If true, the button will be disabled and will display a loading spinner indicator beside the button text.
+ * @param {boolean} [props.loading] If true, the button will be disabled and shown in its busy state.
  */
 const AppButton = ( props ) => {
 	const {
@@ -51,20 +50,7 @@ const AppButton = ( props ) => {
 
 	const disabledButton = disabled || loading;
 	const classes = [ 'rfw-app-button', className ];
-	let text;
-
-	if ( loading ) {
-		text = <Spinner />;
-	}
-
 	if ( passedInText ) {
-		text = (
-			<>
-				{ loading && <Spinner /> }
-				{ passedInText }
-			</>
-		);
-
 		if ( rest.icon ) {
 			classes.push( 'rfw-app-button--icon-with-text' );
 		}
@@ -78,7 +64,8 @@ const AppButton = ( props ) => {
 			className={ classnames( ...classes ) }
 			disabled={ disabledButton }
 			aria-disabled={ disabledButton }
-			text={ text }
+			isBusy={ loading }
+			text={ passedInText }
 			onClick={ handleClick }
 			{ ...rest }
 		/>

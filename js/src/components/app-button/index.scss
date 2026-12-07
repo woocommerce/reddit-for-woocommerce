@@ -15,7 +15,6 @@
 	}
 
 	// Add a gap between the SVG icon and text when the icon is on the right side.
-	// `:last-child` is to prevent this style apply on the loading <Spinner>.
 	&--icon-position-right.has-icon svg:last-child {
 		margin-inline-start: wpVariables.$grid-unit;
 	}
