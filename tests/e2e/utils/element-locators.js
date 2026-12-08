@@ -204,14 +204,24 @@ export default class ElementLocators {
 	}
 
 	/**
-	 * Get the disconnect button inside the Settings Reddit connection card.
+	 * Get the button that opens the actions menu of the Settings Reddit connection card.
 	 *
-	 * @return {import('@playwright/test').Locator} The disconnect button locator.
+	 * @return {import('@playwright/test').Locator} The card actions menu button locator.
 	 */
-	getRedditDisconnectButton() {
+	getRedditConnectionActionsButton() {
 		return this.getSettingsRedditConnectionCard().getByRole( 'button', {
-			name: 'Disconnect Reddit account',
+			name: 'Reddit connection actions',
 		} );
+	}
+
+	/**
+	 * Get the Disconnect item in the Reddit connection card's actions menu.
+	 * The menu opens in a popover outside the card, so this looks it up on the page.
+	 *
+	 * @return {import('@playwright/test').Locator} The Disconnect menu item locator.
+	 */
+	getRedditDisconnectMenuItem() {
+		return this.page.getByRole( 'menuitem', { name: 'Disconnect' } );
 	}
 
 	/**
