@@ -34,7 +34,13 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		return;
 	}
 
+	// Consent can be withdrawn after the page loads, and not every consent
+	// plugin reloads the page when it is, so check again on every click.
 	onSingleAddToCartClick( ( event ) => {
+		if ( ! hasUserConsent() ) {
+			return;
+		}
+
 		const eventId = document.querySelector(
 			`[name=${ TRACKING_DATA_VAR.event_id_el_name }]`
 		)?.value;
@@ -45,6 +51,10 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	} );
 
 	onLoopAddToCartClick( ( event ) => {
+		if ( ! hasUserConsent() ) {
+			return;
+		}
+
 		const eventId = window.crypto.randomUUID();
 
 		if ( isPixelEnabled ) {

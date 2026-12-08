@@ -38,6 +38,9 @@ jobs:
         with:
           node-version-file: ".nvmrc"
 
+      - name: Check for a single copy of @wordpress/private-apis
+        run: npm run lint:private-apis
+
       - name: Run JavaScript unit tests
         run: npm run test:js
 
