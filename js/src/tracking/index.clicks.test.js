@@ -107,6 +107,19 @@ describe( 'Add to cart click tracking', () => {
 		);
 	} );
 
+	test( 'Sends the quantity the loop button adds to the Conversions API', () => {
+		setConsent( true );
+		loadPage();
+
+		buttons.loop().dataset.quantity = '2';
+		buttons.loop().click();
+
+		expect( capi.sendCapiEvent ).toHaveBeenCalledWith(
+			RedditEvent.ADD_TO_CART,
+			expect.objectContaining( { productId: '42', quantity: 2 } )
+		);
+	} );
+
 	test.each( [ 'loop', 'block' ] )(
 		'Tracks the %s button when no consent API is installed',
 		( button ) => {

@@ -67,7 +67,10 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			sendCapiEvent( RedditEvent.ADD_TO_CART, {
 				conversionId: eventId,
 				productId: data.product_id,
-				quantity: 1,
+				// Catalog buttons can add more than one unit, such as a
+				// product's minimum purchase quantity, so send what the
+				// button adds, as the pixel event does.
+				quantity: parseInt( data.quantity, 10 ) || 1,
 			} );
 		}
 	} );
