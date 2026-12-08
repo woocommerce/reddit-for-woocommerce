@@ -12,6 +12,7 @@ import {
 	onSingleProductPageVisit,
 	onPageVisit,
 	onFoundVariation,
+	getLoopAddToCartQuantity,
 } from './utils';
 import { singleAddToCartClick, addToCartClick } from './pixel/utils';
 import { sendCapiEvent } from './conversions/utils';
@@ -56,9 +57,10 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		}
 
 		const eventId = window.crypto.randomUUID();
+		const quantity = getLoopAddToCartQuantity( event.currentTarget );
 
 		if ( isPixelEnabled ) {
-			addToCartClick( event, eventId );
+			addToCartClick( event, eventId, quantity );
 		}
 
 		const data = event.currentTarget.dataset;
@@ -67,10 +69,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			sendCapiEvent( RedditEvent.ADD_TO_CART, {
 				conversionId: eventId,
 				productId: data.product_id,
-				// Catalog buttons can add more than one unit, such as a
-				// product's minimum purchase quantity, so send what the
-				// button adds, as the pixel event does.
-				quantity: parseInt( data.quantity, 10 ) || 1,
+				quantity,
 			} );
 		}
 	} );

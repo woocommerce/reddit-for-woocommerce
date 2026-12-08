@@ -107,18 +107,82 @@ describe( 'Add to cart click tracking', () => {
 		);
 	} );
 
-	test( 'Sends the quantity the loop button adds to the Conversions API', () => {
-		setConsent( true );
-		loadPage();
+	// Classic loop buttons add their `data-quantity`. The Product Button block
+	// has no such attribute and adds the `quantityToAdd` from its
+	// Interactivity API context instead.
+	const setLoopQuantity = ( quantity ) => {
+		buttons.loop().dataset.quantity = quantity;
+	};
+	const setBlockContext = ( context ) => {
+		const wrapper = buttons.block().parentElement;
+		wrapper.dataset.wpInteractive = 'woocommerce/product-button';
+		wrapper.dataset.wpContext = context;
+	};
 
-		buttons.loop().dataset.quantity = '2';
-		buttons.loop().click();
-
+	const expectBothEventsToSendQuantity = ( productId, quantity ) => {
+		expect( pixel.addToCartClick ).toHaveBeenCalledTimes( 1 );
+		const [ , eventId, pixelQuantity ] =
+			pixel.addToCartClick.mock.calls[ 0 ];
+		expect( pixelQuantity ).toBe( quantity );
 		expect( capi.sendCapiEvent ).toHaveBeenCalledWith(
 			RedditEvent.ADD_TO_CART,
-			expect.objectContaining( { productId: '42', quantity: 2 } )
+			{ conversionId: eventId, productId, quantity }
 		);
-	} );
+	};
+
+	test.each( [
+		[ 'loop', '42', () => setLoopQuantity( '2' ) ],
+		[
+			'block',
+			'43',
+			() => setBlockContext( '{"quantityToAdd":2,"tempQuantity":0}' ),
+		],
+	] )(
+		'Sends the quantity the %s button adds with both events',
+		( button, productId, setQuantity ) => {
+			setConsent( true );
+			loadPage();
+
+			setQuantity();
+			buttons[ button ]().click();
+
+			expectBothEventsToSendQuantity( productId, 2 );
+		}
+	);
+
+	test.each( [
+		[ 'loop', 'a quantity of 0', '42', () => setLoopQuantity( '0' ) ],
+		[
+			'loop',
+			'a non-numeric quantity',
+			'42',
+			() => setLoopQuantity( 'x' ),
+		],
+		[ 'block', 'no context', '43', () => {} ],
+		[
+			'block',
+			'an unreadable context',
+			'43',
+			() => setBlockContext( '{' ),
+		],
+		[
+			'block',
+			'a context without quantityToAdd',
+			'43',
+			() => setBlockContext( '{"tempQuantity":0}' ),
+		],
+	] )(
+		'Sends a quantity of 1 with both events for a %s button with %s',
+		( button, _case, productId, setQuantity ) => {
+			setConsent( true );
+			loadPage();
+
+			setQuantity();
+			buttons[ button ]().click();
+
+			expectBothEventsToSendQuantity( productId, 1 );
+		}
+	);
 
 	test.each( [ 'loop', 'block' ] )(
 		'Tracks the %s button when no consent API is installed',
