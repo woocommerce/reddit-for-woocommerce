@@ -132,9 +132,7 @@ const ProductCatalog = () => {
 			variant="secondary"
 			size="compact"
 			onClick={ handleOnGenerateCsvClick }
-			// AppButton's `loading` would add a spinner inside the button; `isBusy` uses the button's own progress style.
-			isBusy={ exportInProgress }
-			disabled={ exportInProgress }
+			loading={ exportInProgress }
 			eventName={
 				hasExport
 					? 'rfw_regenerate_csv_button_click'
