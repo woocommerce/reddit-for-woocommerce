@@ -24,7 +24,7 @@ import DisconnectModal from './disconnect-modal';
  */
 
 /**
- * Settings card showing the connected Reddit account, with a link to disconnect it.
+ * Settings card showing the connected Reddit account, with a card action to disconnect it.
  *
  * @fires rfw_disconnect_reddit_account_button_click When the user clicks on the button to disconnect the Reddit account.
  */
@@ -77,6 +77,20 @@ export default function LinkedAccounts() {
 		<TitledCard
 			className="rfw-linked-accounts"
 			title={ __( 'Manage Reddit connection', 'reddit-for-woocommerce' ) }
+			actions={
+				<AppButton
+					variant="secondary"
+					size="compact"
+					isDestructive
+					onClick={ openDisconnectRedditAccountModal }
+					eventName="rfw_disconnect_reddit_account_button_click"
+				>
+					{ __(
+						'Disconnect Reddit account',
+						'reddit-for-woocommerce'
+					) }
+				</AppButton>
+			}
 		>
 			{ isModalOpen && (
 				<DisconnectModal
@@ -109,18 +123,6 @@ export default function LinkedAccounts() {
 							{ detail }
 						</Text>
 					) ) }
-					<AppButton
-						className="rfw-linked-accounts__disconnect"
-						variant="link"
-						isDestructive
-						onClick={ openDisconnectRedditAccountModal }
-						eventName="rfw_disconnect_reddit_account_button_click"
-					>
-						{ __(
-							'Disconnect Reddit account',
-							'reddit-for-woocommerce'
-						) }
-					</AppButton>
 				</div>
 				<Badge intent="stable">
 					{ __( 'Connected', 'reddit-for-woocommerce' ) }

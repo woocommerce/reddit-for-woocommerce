@@ -63,6 +63,18 @@ describe( 'LinkedAccounts', () => {
 		expect( screen.queryByText( pattern ) ).not.toBeInTheDocument();
 	} );
 
+	it( 'shows the disconnect button as an action in the card header', () => {
+		render( <LinkedAccounts /> );
+
+		const header = screen
+			.getByRole( 'heading', { name: 'Manage Reddit connection' } )
+			.closest( '.rfw-titled-card__header' );
+
+		expect( header ).toContainElement(
+			screen.getByRole( 'button', { name: 'Disconnect Reddit account' } )
+		);
+	} );
+
 	it( 'opens the disconnect modal and records the click', async () => {
 		const user = userEvent.setup();
 		render( <LinkedAccounts /> );
