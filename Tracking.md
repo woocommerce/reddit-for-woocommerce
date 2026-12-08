@@ -73,10 +73,10 @@ Clicking on Disconnect in the Reddit connection card's actions menu.
 #### Emitters
 - [`exports`](js/src/pages/settings/linked-accounts.js#L31) When the user clicks on Disconnect in the card's actions menu.
 
-### [`rfw_disconnect_reddit_account_confirm_modal_button_click`](js/src/pages/settings/disconnect-modal/confirm-modal.js#L16)
+### [`rfw_disconnect_reddit_account_confirm_modal_button_click`](js/src/pages/settings/disconnect-modal/confirm-modal.js#L15)
 Confirm the action to disconnect the Reddit account.
 #### Emitters
-- [`exports`](js/src/pages/settings/disconnect-modal/confirm-modal.js#L32) When the user confirms the action to disconnect the Reddit account.
+- [`exports`](js/src/pages/settings/disconnect-modal/confirm-modal.js#L31) When the user confirms the action to disconnect the Reddit account.
 
 ### [`rfw_documentation_link_click`](js/src/components/app-documentation-link/index.js#L6)
 When a documentation link is clicked.

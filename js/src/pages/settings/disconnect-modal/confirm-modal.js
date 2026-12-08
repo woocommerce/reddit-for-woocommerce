@@ -10,7 +10,6 @@ import { useState } from '@wordpress/element';
  */
 import AppModal from '~/components/app-modal';
 import AppButton from '~/components/app-button';
-import WarningIcon from '~/components/warning-icon';
 import { useAppDispatch } from '~/data';
 
 /**
@@ -63,15 +62,10 @@ export default function ConfirmModal( {
 	return (
 		<AppModal
 			className="rfw-disconnect-accounts-modal"
-			title={
-				<>
-					<WarningIcon size={ 20 } />
-					{ __(
-						'Disconnect Reddit account?',
-						'reddit-for-woocommerce'
-					) }
-				</>
-			}
+			title={ __(
+				'Disconnect Reddit account?',
+				'reddit-for-woocommerce'
+			) }
 			isDismissible={ ! isDisconnecting }
 			buttons={ [
 				<AppButton
