@@ -72,10 +72,13 @@ class Assets {
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$page = sanitize_text_field( wp_unslash( $_GET['page'] ?? '' ) );
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$path = sanitize_text_field( wp_unslash( $_GET['path'] ?? '' ) );
 
-		if ( ! ( 'wc-admin' === $page && str_starts_with( $path, '/reddit' ) ) ) {
+		// Load on every wc-admin page, not only on the Reddit routes. WC Admin
+		// moves between its pages client-side, without a new request, so the
+		// Reddit routes must already be registered on whichever wc-admin page
+		// the merchant starts from. Otherwise the router renders "Sorry, you
+		// are not allowed to access this page." for `/reddit/*`.
+		if ( 'wc-admin' !== $page ) {
 			return;
 		}
 
