@@ -63,7 +63,7 @@ describe( 'LinkedAccounts', () => {
 		expect( screen.queryByText( pattern ) ).not.toBeInTheDocument();
 	} );
 
-	it( 'shows the disconnect button as an action in the card header', () => {
+	it( 'shows the card actions menu in the card header', () => {
 		render( <LinkedAccounts /> );
 
 		const header = screen
@@ -71,11 +71,11 @@ describe( 'LinkedAccounts', () => {
 			.closest( '.rfw-titled-card__header' );
 
 		expect( header ).toContainElement(
-			screen.getByRole( 'button', { name: 'Disconnect Reddit account' } )
+			screen.getByRole( 'button', { name: 'Reddit connection actions' } )
 		);
 	} );
 
-	it( 'opens the disconnect modal and records the click', async () => {
+	it( 'opens the disconnect modal from the card actions menu and records the click', async () => {
 		const user = userEvent.setup();
 		render( <LinkedAccounts /> );
 
@@ -84,13 +84,18 @@ describe( 'LinkedAccounts', () => {
 		).not.toBeInTheDocument();
 
 		await user.click(
-			screen.getByRole( 'button', { name: 'Disconnect Reddit account' } )
+			screen.getByRole( 'button', { name: 'Reddit connection actions' } )
+		);
+		await user.click(
+			screen.getByRole( 'menuitem', { name: 'Disconnect' } )
 		);
 
 		expect( screen.getByText( 'Disconnect modal' ) ).toBeInTheDocument();
+		expect(
+			screen.queryByRole( 'menuitem', { name: 'Disconnect' } )
+		).not.toBeInTheDocument();
 		expect( recordRfwEvent ).toHaveBeenCalledWith(
-			'rfw_disconnect_reddit_account_button_click',
-			undefined
+			'rfw_disconnect_reddit_account_button_click'
 		);
 	} );
 } );

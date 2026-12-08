@@ -181,7 +181,8 @@ test.describe( 'Reddit Settings', () => {
 		await settingPage.mockRedditDisconnection();
 		settingPage.goto();
 
-		await locator.getRedditDisconnectButton().click();
+		await locator.getRedditConnectionActionsButton().click();
+		await locator.getRedditDisconnectMenuItem().click();
 
 		await expect( locator.getSettingsRedditConnectionCard() ).toContainText(
 			'Business: R4W Business'

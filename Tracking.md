@@ -68,10 +68,10 @@ Toggle the Conversions API tracking with the "Share data with Reddit" toggle.
 #### Emitters
 - [`DataSharing`](js/src/pages/settings/data-sharing.js#L47) When the user toggles "Share data with Reddit".
 
-### [`rfw_disconnect_reddit_account_button_click`](js/src/pages/settings/linked-accounts.js#L20)
-Clicking on the button to disconnect the Reddit account.
+### [`rfw_disconnect_reddit_account_button_click`](js/src/pages/settings/linked-accounts.js#L22)
+Clicking on Disconnect in the Reddit connection card's actions menu.
 #### Emitters
-- [`exports`](js/src/pages/settings/linked-accounts.js#L31) When the user clicks on the button to disconnect the Reddit account.
+- [`exports`](js/src/pages/settings/linked-accounts.js#L33) When the user clicks on Disconnect in the card's actions menu.
 
 ### [`rfw_disconnect_reddit_account_confirm_modal_button_click`](js/src/pages/settings/disconnect-modal/confirm-modal.js#L16)
 Confirm the action to disconnect the Reddit account.

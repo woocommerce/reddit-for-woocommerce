@@ -3,6 +3,8 @@
  */
 import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
+import { DropdownMenu, MenuGroup, MenuItem } from '@wordpress/components';
+import { moreVertical } from '@wordpress/icons';
 import { Badge, Text } from '@wordpress/ui';
 
 /**
@@ -12,21 +14,21 @@ import useRedditAccount from '~/hooks/useRedditAccount';
 import useRedditAccountConfig from '~/hooks/useRedditAccountConfig';
 import useAdminUrl from '~/hooks/useAdminUrl';
 import { getMarketingOverviewUrl } from '~/utils/urls';
-import AppButton from '~/components/app-button';
 import redditLogoURL from '~/images/logo/reddit.svg';
 import TitledCard from '~/components/titled-card';
 import DisconnectModal from './disconnect-modal';
+import { recordRfwEvent } from '~/utils/tracks';
 
 /**
- * Clicking on the button to disconnect the Reddit account.
+ * Clicking on Disconnect in the Reddit connection card's actions menu.
  *
  * @event rfw_disconnect_reddit_account_button_click
  */
 
 /**
- * Settings card showing the connected Reddit account, with a card action to disconnect it.
+ * Settings card showing the connected Reddit account, with an actions menu to disconnect it.
  *
- * @fires rfw_disconnect_reddit_account_button_click When the user clicks on the button to disconnect the Reddit account.
+ * @fires rfw_disconnect_reddit_account_button_click When the user clicks on Disconnect in the card's actions menu.
  */
 export default function LinkedAccounts() {
 	const { email } = useRedditAccount();
@@ -37,7 +39,10 @@ export default function LinkedAccounts() {
 		pixel_id: pixelId,
 	} = useRedditAccountConfig();
 	const [ isModalOpen, setModalOpen ] = useState( false );
-	const openDisconnectRedditAccountModal = () => setModalOpen( true );
+	const openDisconnectRedditAccountModal = () => {
+		recordRfwEvent( 'rfw_disconnect_reddit_account_button_click' );
+		setModalOpen( true );
+	};
 	const dismissModal = () => setModalOpen( false );
 
 	const adminUrl = useAdminUrl();
@@ -78,18 +83,28 @@ export default function LinkedAccounts() {
 			className="rfw-linked-accounts"
 			title={ __( 'Manage Reddit connection', 'reddit-for-woocommerce' ) }
 			actions={
-				<AppButton
-					variant="secondary"
-					size="compact"
-					isDestructive
-					onClick={ openDisconnectRedditAccountModal }
-					eventName="rfw_disconnect_reddit_account_button_click"
-				>
-					{ __(
-						'Disconnect Reddit account',
+				<DropdownMenu
+					icon={ moreVertical }
+					label={ __(
+						'Reddit connection actions',
 						'reddit-for-woocommerce'
 					) }
-				</AppButton>
+					toggleProps={ { size: 'compact' } }
+				>
+					{ ( { onClose } ) => (
+						<MenuGroup>
+							<MenuItem
+								isDestructive
+								onClick={ () => {
+									onClose();
+									openDisconnectRedditAccountModal();
+								} }
+							>
+								{ __( 'Disconnect', 'reddit-for-woocommerce' ) }
+							</MenuItem>
+						</MenuGroup>
+					) }
+				</DropdownMenu>
 			}
 		>
 			{ isModalOpen && (
