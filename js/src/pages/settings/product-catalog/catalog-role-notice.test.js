@@ -20,8 +20,8 @@ jest.mock( '~/constants', () => ( {
 // AppButton transitively imports the wp-data store, which reads `window.redditAdsAdminData`
 // at module load time. That global isn't set up in the test environment, so stub the button
 // out rather than exercising it here; it isn't what this test is verifying.
-jest.mock( '~/components/app-button', () => ( { isDisabled } ) => (
-	<button type="button" disabled={ isDisabled }>
+jest.mock( '~/components/app-button', () => ( { disabled, loading } ) => (
+	<button type="button" disabled={ disabled || loading }>
 		mock-app-button
 	</button>
 ) );

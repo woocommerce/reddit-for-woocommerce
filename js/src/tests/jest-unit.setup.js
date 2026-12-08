@@ -25,3 +25,12 @@ global.ResizeObserver = jest
 		unobserve: jest.fn().mockName( 'resizeObserver.unobserve' ),
 		disconnect: jest.fn().mockName( 'resizeObserver.disconnect' ),
 	} ) );
+
+// Fix "PointerEvent is not a constructor" caused by `@base-ui/react`, which the
+// `@wordpress/ui` controls are built on and which dispatches PointerEvents on click.
+// jsdom doesn't provide PointerEvent.
+if ( ! global.window.PointerEvent ) {
+	global.window.PointerEvent = class PointerEvent extends (
+		global.window.MouseEvent
+	) {};
+}

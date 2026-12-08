@@ -15,7 +15,6 @@
 	}
 
 	// Add a gap between the SVG icon and text when the icon is on the right side.
-	// `:last-child` is to prevent this style apply on the loading <Spinner>.
 	&--icon-position-right.has-icon svg:last-child {
 		margin-inline-start: wpVariables.$grid-unit;
 	}
@@ -29,5 +28,41 @@
 	&--icon-with-text.has-icon {
 		padding-block: calc(wpVariables.$grid-unit-15 / 2);
 		padding-inline: wpVariables.$grid-unit-15;
+	}
+
+	/**
+	 * Show only a spinner while loading, the same way the `loading` prop of
+	 * `Button` from `@wordpress/ui` does. The content stays in place, hidden,
+	 * so the button keeps its size and its accessible name.
+	 *
+	 * `-webkit-text-fill-color` hides the text without competing with the
+	 * `color` that each variant's disabled styles set. Like `@wordpress/ui`,
+	 * the spinner uses the variant's enabled text color, not the disabled one.
+	 */
+	&--loading {
+		position: relative;
+		-webkit-text-fill-color: transparent;
+
+		> :not(.rfw-app-button__spinner) {
+			opacity: 0;
+		}
+	}
+
+	&__spinner {
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		inline-size: 1em;
+		block-size: 1em;
+		color: var(--wp-components-color-accent, var(--wp-admin-theme-color, #3858e9));
+		pointer-events: none;
+
+		> * {
+			stroke-width: 2.75;
+		}
+	}
+
+	&.is-primary &__spinner {
+		color: var(--wp-components-color-accent-inverted, #fff);
 	}
 }

@@ -99,17 +99,7 @@
       "count": 2
     }
   },
-  "js/src/pages/settings/data-sharing.js": {
-    "wpds/use-recommended-components": {
-      "count": 3
-    }
-  },
   "js/src/pages/settings/disconnect-modal/confirm-modal.js": {
-    "wpds/use-recommended-components": {
-      "count": 1
-    }
-  },
-  "js/src/pages/settings/product-catalog/index.js": {
     "wpds/use-recommended-components": {
       "count": 1
     }

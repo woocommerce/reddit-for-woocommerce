@@ -10,8 +10,7 @@ import useAdminUrl from '~/hooks/useAdminUrl';
 import { getOnboardingUrl } from '~/utils/urls';
 import useSettings from '~/hooks/useSettings';
 import AppButton from '~/components/app-button';
-import AccountCard from '~/components/account-card';
-import SpinnerCard from '~/components/spinner-card';
+import SettingsCard from '../settings-card';
 
 /**
  * Clicking on the button to create a campaign on the Reddit Ads manager.
@@ -41,7 +40,7 @@ import SpinnerCard from '~/components/spinner-card';
  * @return {JSX.Element} The rendered RedditAds settings UI.
  */
 const RedditAds = () => {
-	const { isCampaignCreated, hasFinishedResolution } = useSettings();
+	const { isCampaignCreated } = useSettings();
 	const adminUrl = useAdminUrl();
 	const getDescription = () => {
 		return isCampaignCreated
@@ -55,7 +54,7 @@ const RedditAds = () => {
 				);
 	};
 
-	const getIndicator = () => {
+	const getAction = () => {
 		const handleCreateCampaignButtonClick = () => {
 			window.location.href = adminUrl + getOnboardingUrl();
 		};
@@ -80,50 +79,50 @@ const RedditAds = () => {
 			return (
 				<AppButton
 					variant="secondary"
+					size="compact"
 					onClick={ handleCreateCampaignButtonClick }
 					eventName="rfw_reddit_ads_create_campaign_button_click"
 					eventProps={ { context: 'settings' } }
 				>
-					{ __( 'Create Campaign', 'reddit-for-woocommerce' ) }
+					{ __( 'Create campaign', 'reddit-for-woocommerce' ) }
 				</AppButton>
 			);
 		}
 
 		return (
-			<div className="rfw-reddit-ads-buttons">
+			<>
 				<AppButton
 					variant="secondary"
+					size="compact"
 					onClick={ handleCreateCampaignOnRedditButtonClick }
 					eventName="rfw_reddit_ads_create_campaign_on_reddit_button_click"
 					eventProps={ { context: 'settings' } }
 				>
-					{ __( 'Create Campaign', 'reddit-for-woocommerce' ) }
+					{ __( 'Create campaign', 'reddit-for-woocommerce' ) }
 				</AppButton>
 				<AppButton
 					variant="secondary"
+					size="compact"
 					onClick={ handleGoToDashboardButtonClick }
 					eventName="rfw_reddit_go_to_dashboard_button_click"
 					eventProps={ { context: 'settings' } }
 				>
-					{ __( 'Go to Dashboard', 'reddit-for-woocommerce' ) }
+					{ __( 'Go to dashboard', 'reddit-for-woocommerce' ) }
 				</AppButton>
-			</div>
+			</>
 		);
 	};
 
-	if ( ! hasFinishedResolution ) {
-		return <SpinnerCard />;
-	}
-
 	return (
-		<>
-			<AccountCard
-				className="rfw-reddit-ads"
-				title={ __( 'Reddit Ads', 'reddit-for-woocommerce' ) }
+		<SettingsCard
+			className="rfw-reddit-ads"
+			title={ __( 'Reddit Ads', 'reddit-for-woocommerce' ) }
+		>
+			<SettingsCard.Row
 				description={ getDescription() }
-				indicator={ getIndicator() }
-			></AccountCard>
-		</>
+				action={ getAction() }
+			/>
+		</SettingsCard>
 	);
 };
 

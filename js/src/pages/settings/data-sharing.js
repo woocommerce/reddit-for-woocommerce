@@ -3,11 +3,7 @@
  */
 import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
-import {
-	CardDivider,
-	RadioControl,
-	ToggleControl,
-} from '@wordpress/components';
+import { RadioGroupControl, SwitchControl } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -15,8 +11,7 @@ import {
 import { useAppDispatch } from '~/data';
 import useSettings from '~/hooks/useSettings';
 import useDispatchCoreNotices from '~/hooks/useDispatchCoreNotices';
-import Section from '~/components/section';
-import SpinnerCard from '~/components/spinner-card';
+import SettingsCard from './settings-card';
 import { recordRfwEvent } from '~/utils/tracks';
 
 const SHARING_LEVEL = {
@@ -50,8 +45,7 @@ const SHARING_LEVEL = {
  * @return {JSX.Element} The rendered data sharing settings card.
  */
 const DataSharing = () => {
-	const { isCapiEnabled, isPiiCollectionEnabled, hasFinishedResolution } =
-		useSettings();
+	const { isCapiEnabled, isPiiCollectionEnabled } = useSettings();
 	const [ isSaving, setIsSaving ] = useState( false );
 	const { createNotice } = useDispatchCoreNotices();
 	const { updateSettings } = useAppDispatch();
@@ -99,82 +93,72 @@ const DataSharing = () => {
 		} );
 	};
 
-	if ( ! hasFinishedResolution ) {
-		return <SpinnerCard />;
-	}
-
 	return (
-		<Section.Card className="rfw-data-sharing">
-			<Section.Card.Body>
-				<ToggleControl
-					label={ __(
-						'Share data with Reddit',
-						'reddit-for-woocommerce'
-					) }
-					help={ __(
-						"Reddit Pixel shares data from customer actions on your website to measure conversions. Without it, you can't measure conversions from your Reddit campaigns.",
-						'reddit-for-woocommerce'
-					) }
-					checked={ isCapiEnabled }
-					disabled={ isSaving }
-					onChange={ handleShareDataChange }
-					__nextHasNoMarginBottom
-				/>
-
-				{ isCapiEnabled && (
-					<>
-						<CardDivider margin={ 6 } />
-
-						{ /* Hidden since the radio control already announces this text. */ }
-						<Section.Card.Title aria-hidden="true">
-							{ __(
-								'Choose what to share',
-								'reddit-for-woocommerce'
-							) }
-						</Section.Card.Title>
-
-						<RadioControl
-							label={ __(
-								'Choose what to share',
-								'reddit-for-woocommerce'
-							) }
-							selected={
-								isPiiCollectionEnabled
-									? SHARING_LEVEL.ADVANCED
-									: SHARING_LEVEL.STANDARD
-							}
-							options={ [
-								{
-									value: SHARING_LEVEL.ADVANCED,
-									label: __(
-										'Advanced Sharing',
-										'reddit-for-woocommerce'
-									),
-									description: __(
-										'This option uses Reddit Pixel to share all available data from customer actions on your website, including customer phone number and e-mail.',
-										'reddit-for-woocommerce'
-									),
-								},
-								{
-									value: SHARING_LEVEL.STANDARD,
-									label: __(
-										'Standard Sharing',
-										'reddit-for-woocommerce'
-									),
-									description: __(
-										'This option uses Reddit Pixel to share data from customer actions on your website, excluding customer phone number and e-mail.',
-										'reddit-for-woocommerce'
-									),
-								},
-							] }
-							disabled={ isSaving }
-							onChange={ handleSharingLevelChange }
-							hideLabelFromVision
-						/>
-					</>
+		<SettingsCard
+			className="rfw-data-sharing"
+			title={ __( 'Data sharing', 'reddit-for-woocommerce' ) }
+		>
+			<SettingsCard.Description>
+				{ __(
+					'Manage what customer data is shared with Reddit to measure conversions.',
+					'reddit-for-woocommerce'
 				) }
-			</Section.Card.Body>
-		</Section.Card>
+			</SettingsCard.Description>
+
+			<SwitchControl
+				label={ __(
+					'Share data with Reddit',
+					'reddit-for-woocommerce'
+				) }
+				description={ __(
+					"Reddit Pixel shares data from customer actions on your website to measure conversions. Without it, you can't measure conversions from your Reddit campaigns.",
+					'reddit-for-woocommerce'
+				) }
+				checked={ isCapiEnabled }
+				disabled={ isSaving }
+				onCheckedChange={ handleShareDataChange }
+			/>
+
+			{ isCapiEnabled && (
+				<RadioGroupControl
+					label={ __(
+						'Choose what to share',
+						'reddit-for-woocommerce'
+					) }
+					value={
+						isPiiCollectionEnabled
+							? SHARING_LEVEL.ADVANCED
+							: SHARING_LEVEL.STANDARD
+					}
+					items={ [
+						{
+							value: SHARING_LEVEL.ADVANCED,
+							label: __(
+								'Advanced Sharing',
+								'reddit-for-woocommerce'
+							),
+							description: __(
+								'This option uses Reddit Pixel to share all available data from customer actions on your website, including customer phone number and e-mail.',
+								'reddit-for-woocommerce'
+							),
+						},
+						{
+							value: SHARING_LEVEL.STANDARD,
+							label: __(
+								'Standard Sharing',
+								'reddit-for-woocommerce'
+							),
+							description: __(
+								'This option uses Reddit Pixel to share data from customer actions on your website, excluding customer phone number and e-mail.',
+								'reddit-for-woocommerce'
+							),
+						},
+					] }
+					disabled={ isSaving }
+					onValueChange={ handleSharingLevelChange }
+				/>
+			) }
+		</SettingsCard>
 	);
 };
 

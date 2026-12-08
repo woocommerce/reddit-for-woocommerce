@@ -2,7 +2,6 @@
  * External dependencies
  */
 import { __, sprintf } from '@wordpress/i18n';
-import { Flex } from '@wordpress/components';
 import { useState, useEffect, useCallback } from '@wordpress/element';
 
 /**
@@ -10,11 +9,10 @@ import { useState, useEffect, useCallback } from '@wordpress/element';
  */
 import { rfwData } from '~/constants';
 import AppButton from '~/components/app-button';
-import AccountCard from '~/components/account-card';
+import SettingsCard from '../settings-card';
 import useSettings from '~/hooks/useSettings';
 import useExportPoller from './useExportPoller';
 import useProductCatalogExport from './useProductCatalogExport';
-import './index.scss';
 import CatalogRoleNotice from './catalog-role-notice';
 
 /**
@@ -129,35 +127,24 @@ const ProductCatalog = () => {
 		);
 	};
 
-	const getIndicator = () => {
-		if ( hasExport ) {
-			return (
-				<Flex spacing={ 4 } wrap="wrap">
-					<AppButton
-						variant="secondary"
-						onClick={ handleOnGenerateCsvClick }
-						loading={ exportInProgress }
-						eventName="rfw_regenerate_csv_button_click"
-						eventProps={ { context: 'settings' } }
-					>
-						{ __( 'Regenerate CSV', 'reddit-for-woocommerce' ) }
-					</AppButton>
-				</Flex>
-			);
-		}
-
-		return (
-			<AppButton
-				variant="secondary"
-				onClick={ handleOnGenerateCsvClick }
-				loading={ exportInProgress }
-				eventName="rfw_generate_csv_button_click"
-				eventProps={ { context: 'settings' } }
-			>
-				{ __( 'Generate CSV', 'reddit-for-woocommerce' ) }
-			</AppButton>
-		);
-	};
+	const getAction = () => (
+		<AppButton
+			variant="secondary"
+			size="compact"
+			onClick={ handleOnGenerateCsvClick }
+			loading={ exportInProgress }
+			eventName={
+				hasExport
+					? 'rfw_regenerate_csv_button_click'
+					: 'rfw_generate_csv_button_click'
+			}
+			eventProps={ { context: 'settings' } }
+		>
+			{ hasExport
+				? __( 'Regenerate CSV', 'reddit-for-woocommerce' )
+				: __( 'Generate CSV', 'reddit-for-woocommerce' ) }
+		</AppButton>
+	);
 
 	useExportPoller( exportInProgress, handleOnTick );
 
@@ -191,29 +178,28 @@ const ProductCatalog = () => {
 	}, [ lastExportTimeStamp, exportFileUrl ] );
 
 	return (
-		<>
-			<AccountCard
-				className="rfw-product-catalog"
+		<SettingsCard
+			className="rfw-product-catalog"
+			title={ __( 'Product catalog', 'reddit-for-woocommerce' ) }
+		>
+			<SettingsCard.Row
 				title={ __(
-					'Export Product Catalog',
+					'Export product catalog',
 					'reddit-for-woocommerce'
 				) }
 				description={ getDescription() }
-				indicator={ getIndicator() }
-				actions={ <CatalogRoleNotice /> }
-			>
-				{ lastExported && ! fileUrl && (
-					<div className="rfw-product-catalog__help">
-						<p>
-							{ __(
-								'The CSV file may have been deleted and could not be found. Click "Generate CSV" to regenerate a new one.',
-								'reddit-for-woocommerce'
-							) }
-						</p>
-					</div>
-				) }
-			</AccountCard>
-		</>
+				action={ getAction() }
+			/>
+			{ lastExported && ! fileUrl && (
+				<SettingsCard.Description>
+					{ __(
+						'The CSV file may have been deleted and could not be found. Click "Generate CSV" to regenerate a new one.',
+						'reddit-for-woocommerce'
+					) }
+				</SettingsCard.Description>
+			) }
+			<CatalogRoleNotice />
+		</SettingsCard>
 	);
 };
 

@@ -10,7 +10,7 @@ import { Link } from '@woocommerce/components';
  */
 import FaqsPanel from '~/components/faqs-panel';
 
-const faqItems = [
+export const faqItems = [
 	{
 		trackId: 'how-should-i-set-budget-and-pacing-at-launch',
 		question: __(

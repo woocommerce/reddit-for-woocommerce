@@ -195,14 +195,33 @@ export default class ElementLocators {
 	}
 
 	/**
-	 * Get the disconnect button inside the Reddit account card.
+	 * Get the "Manage Reddit connection" card on the Settings page.
 	 *
-	 * @return {import('@playwright/test').Locator} The disconnect button locator.
+	 * @return {import('@playwright/test').Locator} The Settings Reddit connection card.
 	 */
-	getRedditDisconnectButton() {
-		return this.getRedditAccountCard().getByRole( 'button', {
-			name: 'Disconnect Reddit account',
+	getSettingsRedditConnectionCard() {
+		return this.page.locator( '.rfw-linked-accounts' );
+	}
+
+	/**
+	 * Get the button that opens the actions menu of the Settings Reddit connection card.
+	 *
+	 * @return {import('@playwright/test').Locator} The card actions menu button locator.
+	 */
+	getRedditConnectionActionsButton() {
+		return this.getSettingsRedditConnectionCard().getByRole( 'button', {
+			name: 'Reddit connection actions',
 		} );
+	}
+
+	/**
+	 * Get the Disconnect item in the Reddit connection card's actions menu.
+	 * The menu opens in a popover outside the card, so this looks it up on the page.
+	 *
+	 * @return {import('@playwright/test').Locator} The Disconnect menu item locator.
+	 */
+	getRedditDisconnectMenuItem() {
+		return this.page.getByRole( 'menuitem', { name: 'Disconnect' } );
 	}
 
 	/**
@@ -212,8 +231,7 @@ export default class ElementLocators {
 	 */
 	getRedditDisconnectModal() {
 		return this.page.locator( '.rfw-disconnect-accounts-modal', {
-			hasText:
-				'I understand that I am disconnecting my Reddit account from this WooCommerce extension.',
+			hasText: 'Disconnect Reddit account?',
 		} );
 	}
 
@@ -224,7 +242,7 @@ export default class ElementLocators {
 	 */
 	getRedditDisconnectConfirmCheckbox() {
 		return this.getRedditDisconnectModal().getByRole( 'checkbox', {
-			name: 'Yes, I want to disconnect my Reddit account',
+			name: "I understand this can't be undone.",
 		} );
 	}
 
@@ -235,7 +253,7 @@ export default class ElementLocators {
 	 */
 	getRedditFinalDisconnectButton() {
 		return this.getRedditDisconnectModal().getByRole( 'button', {
-			name: 'Disconnect Reddit Account',
+			name: 'Disconnect Reddit account',
 		} );
 	}
 
@@ -258,7 +276,7 @@ export default class ElementLocators {
 	getShareDataToggle() {
 		return this.page
 			.locator( '.rfw-data-sharing' )
-			.getByLabel( 'Share data with Reddit' );
+			.getByRole( 'switch', { name: 'Share data with Reddit' } );
 	}
 
 	/**

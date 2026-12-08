@@ -31,9 +31,15 @@ jest.mock( '~/utils/tracks', () => ( {
 
 describe( 'DataSharing', () => {
 	function getShareToggle() {
-		return screen.getByRole( 'checkbox', {
+		return screen.getByRole( 'switch', {
 			name: 'Share data with Reddit',
 		} );
+	}
+
+	// The `@wordpress/ui` switch and radios are not form elements, so they are
+	// disabled through `aria-disabled` rather than the `disabled` attribute.
+	function isDisabled( element ) {
+		return element.getAttribute( 'aria-disabled' ) === 'true';
 	}
 
 	function queryRadio( name ) {
@@ -41,10 +47,7 @@ describe( 'DataSharing', () => {
 	}
 
 	function mockSettings( settings ) {
-		useSettings.mockReturnValue( {
-			hasFinishedResolution: true,
-			...settings,
-		} );
+		useSettings.mockReturnValue( settings );
 	}
 
 	beforeEach( () => {
@@ -136,9 +139,13 @@ describe( 'DataSharing', () => {
 
 		await userEvent.click( getShareToggle() );
 
-		await waitFor( () => {
-			expect( getShareToggle() ).toBeEnabled();
+		expect( mockUpdateSettings ).toHaveBeenCalledWith( {
+			trackConversions: false,
 		} );
+		await waitFor( () => {
+			expect( isDisabled( getShareToggle() ) ).toBe( false );
+		} );
+		expect( getShareToggle() ).toBeChecked();
 		expect( recordRfwEvent ).not.toHaveBeenCalled();
 		expect( mockCreateNotice ).not.toHaveBeenCalled();
 	} );
@@ -150,9 +157,13 @@ describe( 'DataSharing', () => {
 
 		await userEvent.click( queryRadio( 'Advanced Sharing' ) );
 
-		await waitFor( () => {
-			expect( getShareToggle() ).toBeEnabled();
+		expect( mockUpdateSettings ).toHaveBeenCalledWith( {
+			collectPii: true,
 		} );
+		await waitFor( () => {
+			expect( isDisabled( getShareToggle() ) ).toBe( false );
+		} );
+		expect( queryRadio( 'Standard Sharing' ) ).toBeChecked();
 		expect( recordRfwEvent ).not.toHaveBeenCalled();
 		expect( mockCreateNotice ).not.toHaveBeenCalled();
 	} );
@@ -167,8 +178,12 @@ describe( 'DataSharing', () => {
 
 		await userEvent.click( getShareToggle() );
 
-		expect( queryRadio( 'Advanced Sharing' ) ).toBeDisabled();
-		expect( queryRadio( 'Standard Sharing' ) ).toBeDisabled();
+		expect( isDisabled( queryRadio( 'Advanced Sharing' ) ) ).toBe( true );
+		expect( isDisabled( queryRadio( 'Standard Sharing' ) ) ).toBe( true );
+
+		await userEvent.click( queryRadio( 'Advanced Sharing' ) );
+
+		expect( mockUpdateSettings ).toHaveBeenCalledTimes( 1 );
 	} );
 
 	it( 'disables the toggle while a sharing option change is saving', async () => {
@@ -181,6 +196,10 @@ describe( 'DataSharing', () => {
 
 		await userEvent.click( queryRadio( 'Advanced Sharing' ) );
 
-		expect( getShareToggle() ).toBeDisabled();
+		expect( isDisabled( getShareToggle() ) ).toBe( true );
+
+		await userEvent.click( getShareToggle() );
+
+		expect( mockUpdateSettings ).toHaveBeenCalledTimes( 1 );
 	} );
 } );
