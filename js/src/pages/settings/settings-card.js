@@ -2,21 +2,34 @@
  * External dependencies
  */
 import classnames from 'classnames';
-import { Card, Text } from '@wordpress/ui';
+import { Card, Stack, Text } from '@wordpress/ui';
 
 /**
  * A Settings page card with its title inside the card.
  *
  * @param {Object} props React props.
  * @param {string} props.title Card title, rendered as a level 2 heading.
+ * @param {JSX.Element} [props.actions] Card-level actions, such as a button, shown at the end of the header.
  * @param {string} [props.className] Additional CSS class name to be appended.
  * @param {JSX.Element} [props.children] Card content.
  */
-const SettingsCard = ( { title, className, children } ) => {
+const SettingsCard = ( { title, actions, className, children } ) => {
 	return (
 		<Card.Root className={ classnames( 'rfw-settings-card', className ) }>
-			<Card.Header>
+			<Card.Header
+				className="rfw-settings-card__header"
+				render={
+					<Stack
+						direction="row"
+						align="center"
+						justify="space-between"
+						gap="md"
+						wrap="wrap"
+					/>
+				}
+			>
 				<Card.Title render={ <h2 /> }>{ title }</Card.Title>
+				{ actions }
 			</Card.Header>
 			<Card.Content className="rfw-settings-card__content">
 				{ children }
