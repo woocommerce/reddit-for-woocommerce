@@ -1,0 +1,187 @@
+.rfw-onboarding-modal {
+	--rfw-onboarding-modal-sidebar-width: 240px;
+
+	// The layout handles its own padding and scrolling, so the modal frame only clips.
+	.components-modal__content {
+		margin: 0;
+		overflow: hidden;
+		padding: 0;
+	}
+
+	&__layout {
+		display: flex;
+		block-size: 100%;
+	}
+
+	&__sidebar {
+		background-color: var(--wpds-color-background-surface-neutral-weak);
+		box-sizing: border-box;
+		flex: 0 0 var(--rfw-onboarding-modal-sidebar-width);
+		overflow-y: auto;
+		padding: var(--wpds-dimension-padding-2xl) var(--wpds-dimension-padding-lg);
+	}
+
+	&__sidebar-title {
+		font-size: 13px;
+		font-weight: var(--wpds-typography-font-weight-emphasis);
+		line-height: 1.5;
+		margin: 0 0 var(--wpds-dimension-gap-lg);
+		padding-inline: var(--wpds-dimension-padding-sm);
+	}
+
+	&__steps {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wpds-dimension-gap-xs);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+
+		li {
+			margin: 0;
+		}
+	}
+
+	&__step {
+		align-items: center;
+		background: none;
+		border: 0;
+		border-radius: 4px;
+		box-sizing: border-box;
+		color: var(--wpds-color-foreground-content-neutral);
+		display: flex;
+		font: inherit;
+		gap: var(--wpds-dimension-gap-sm);
+		inline-size: 100%;
+		padding: var(--wpds-dimension-padding-sm);
+		text-align: start;
+
+		&.is-current {
+			background-color: var(--wpds-color-background-interactive-neutral-weak-active);
+			font-weight: var(--wpds-typography-font-weight-emphasis);
+		}
+	}
+
+	button.rfw-onboarding-modal__step {
+		cursor: pointer;
+
+		&:hover {
+			background-color: var(--wpds-color-background-interactive-neutral-weak-active);
+		}
+
+		&:focus-visible {
+			outline: var(--wp-admin-border-width-focus, 2px) solid var(--wp-admin-theme-color, #3858e9);
+			outline-offset: -2px;
+		}
+	}
+
+	&__step-icon {
+		align-items: center;
+		border: 1px solid var(--wpds-color-stroke-interactive-neutral);
+		border-radius: 50%;
+		box-sizing: border-box;
+		display: inline-flex;
+		flex: 0 0 auto;
+		block-size: 16px;
+		inline-size: 16px;
+		justify-content: center;
+
+		.is-current & {
+			border-color: var(--wp-admin-theme-color, #3858e9);
+			border-width: 2px;
+		}
+
+		.is-completed & {
+			background-color: var(--wp-admin-theme-color, #3858e9);
+			border-color: var(--wp-admin-theme-color, #3858e9);
+
+			svg {
+				fill: #fff;
+			}
+		}
+	}
+
+	&__main {
+		background-color: var(--wpds-color-background-surface-neutral-strong);
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		min-inline-size: 0;
+	}
+
+	&__header {
+		align-items: center;
+		border-block-end: 1px solid var(--wpds-color-stroke-surface-neutral);
+		display: flex;
+		flex: 0 0 auto;
+		gap: var(--wpds-dimension-gap-lg);
+		justify-content: space-between;
+		padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-2xl);
+	}
+
+	&__logo {
+		display: block;
+		inline-size: auto;
+	}
+
+	&__header-actions {
+		align-items: center;
+		display: flex;
+		gap: var(--wpds-dimension-gap-sm);
+	}
+
+	&__content {
+		background-color: var(--wpds-color-background-surface-neutral);
+		flex: 1 1 auto;
+		overflow-y: auto;
+	}
+
+	&__content-inner {
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		gap: var(--wpds-dimension-gap-xl);
+		margin-inline: auto;
+		max-inline-size: 768px;
+		padding: var(--wpds-dimension-padding-2xl);
+	}
+
+	&__footer {
+		align-items: center;
+		border-block-start: 1px solid var(--wpds-color-stroke-surface-neutral);
+		display: flex;
+		flex: 0 0 auto;
+		flex-wrap: wrap;
+		gap: var(--wpds-dimension-gap-sm);
+		justify-content: flex-end;
+		padding: var(--wpds-dimension-padding-lg) var(--wpds-dimension-padding-2xl);
+	}
+
+	// Below the medium breakpoint the steps move above the content as a horizontal list.
+	@media (max-width: wpBreakpoints.$break-medium) {
+		&__layout {
+			flex-direction: column;
+		}
+
+		&__sidebar {
+			flex: 0 0 auto;
+			padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-lg);
+		}
+
+		&__sidebar-title {
+			margin-block-end: var(--wpds-dimension-gap-sm);
+		}
+
+		&__steps {
+			flex-flow: row wrap;
+		}
+
+		&__step {
+			inline-size: auto;
+		}
+
+		&__content-inner {
+			padding: var(--wpds-dimension-padding-lg);
+		}
+	}
+}

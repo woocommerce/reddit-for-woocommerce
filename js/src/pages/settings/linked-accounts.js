@@ -12,8 +12,10 @@ import { Badge, Text } from '@wordpress/ui';
  */
 import useRedditAccount from '~/hooks/useRedditAccount';
 import useRedditAccountConfig from '~/hooks/useRedditAccountConfig';
+import useAdminUrl from '~/hooks/useAdminUrl';
+import { getMarketingOverviewUrl } from '~/utils/urls';
 import redditLogoURL from '~/images/logo/reddit.svg';
-import SettingsCard from './settings-card';
+import TitledCard from '~/components/titled-card';
 import DisconnectModal from './disconnect-modal';
 import { recordRfwEvent } from '~/utils/tracks';
 
@@ -43,9 +45,13 @@ export default function LinkedAccounts() {
 	};
 	const dismissModal = () => setModalOpen( false );
 
+	const adminUrl = useAdminUrl();
+
+	// There is nothing to show for Reddit once it's disconnected, so go to
+	// Marketing > Overview, as closing onboarding before setup does. A full page
+	// load also refreshes the `rfwData` set by the static script.
 	const handleDisconnected = () => {
-		// Reload WC admin page to update the `rfwData` initiated from the static script.
-		window.location.reload();
+		window.location.href = adminUrl + getMarketingOverviewUrl();
 	};
 
 	const details = [
@@ -73,7 +79,7 @@ export default function LinkedAccounts() {
 	].filter( Boolean );
 
 	return (
-		<SettingsCard
+		<TitledCard
 			className="rfw-linked-accounts"
 			title={ __( 'Manage Reddit connection', 'reddit-for-woocommerce' ) }
 			actions={
@@ -108,12 +114,12 @@ export default function LinkedAccounts() {
 				/>
 			) }
 
-			<SettingsCard.Description>
+			<TitledCard.Description>
 				{ __(
 					'See your currently connected account or disconnect.',
 					'reddit-for-woocommerce'
 				) }
-			</SettingsCard.Description>
+			</TitledCard.Description>
 
 			<div className="rfw-linked-accounts__account">
 				<img
@@ -124,9 +130,9 @@ export default function LinkedAccounts() {
 					height="40"
 				/>
 				<div className="rfw-linked-accounts__details">
-					<SettingsCard.RowTitle>
+					<TitledCard.RowTitle>
 						{ __( 'Reddit', 'reddit-for-woocommerce' ) }
-					</SettingsCard.RowTitle>
+					</TitledCard.RowTitle>
 					{ details.map( ( detail ) => (
 						<Text render={ <p /> } key={ detail }>
 							{ detail }
@@ -137,6 +143,6 @@ export default function LinkedAccounts() {
 					{ __( 'Connected', 'reddit-for-woocommerce' ) }
 				</Badge>
 			</div>
-		</SettingsCard>
+		</TitledCard>
 	);
 }

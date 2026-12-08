@@ -8,6 +8,7 @@ export const pagePaths = {
 	onboarding: '/reddit/setup',
 	settings: '/reddit/settings',
 	dashboard: '/reddit/dashboard',
+	marketingOverview: '/marketing',
 };
 
 /**
@@ -54,4 +55,13 @@ export const getDashboardUrl = ( query = null ) => {
  */
 export const getSettingsUrl = () => {
 	return getNewPath( null, pagePaths.settings, null );
+};
+
+/**
+ * Returns the URL path for the WooCommerce Marketing > Overview page.
+ *
+ * @return {string} The constructed Marketing overview page URL.
+ */
+export const getMarketingOverviewUrl = () => {
+	return getNewPath( null, pagePaths.marketingOverview, null );
 };

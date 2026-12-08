@@ -14,24 +14,9 @@
       "count": 1
     }
   },
-  "js/src/components/connected-icon-label/index.js": {
-    "wpds/use-recommended-components": {
-      "count": 2
-    }
-  },
   "js/src/components/onboarding-success-modal/index.js": {
     "wpds/use-recommended-components": {
       "count": 2
-    }
-  },
-  "js/src/components/paid-ads/ads-campaign/paid-ads-features-section.js": {
-    "wpds/use-recommended-components": {
-      "count": 2
-    }
-  },
-  "js/src/components/paid-ads/budget-section/index.js": {
-    "wpds/use-recommended-components": {
-      "count": 1
     }
   },
   "js/src/components/paid-ads/budget-setup/budget-radio-control.js": {
@@ -47,26 +32,6 @@
   "js/src/components/paid-ads/budget-setup/low-budget-notice.js": {
     "wpds/use-recommended-components": {
       "count": 2
-    }
-  },
-  "js/src/components/section/card/body.js": {
-    "wpds/use-recommended-components": {
-      "count": 1
-    }
-  },
-  "js/src/components/section/card/footer.js": {
-    "wpds/use-recommended-components": {
-      "count": 1
-    }
-  },
-  "js/src/components/section/card/index.js": {
-    "wpds/use-recommended-components": {
-      "count": 1
-    }
-  },
-  "js/src/components/section/index.js": {
-    "wpds/use-recommended-components": {
-      "count": 1
     }
   },
   "js/src/meta-boxes/channel-visibility/channel-visibility-settings.js": {

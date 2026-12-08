@@ -62,10 +62,13 @@ const registerPluginAdminPages = () => {
 			{
 				breadcrumbs: [
 					...initialBreadcrumbs,
-					__( 'Setup Reddit', 'reddit-for-woocommerce' ),
+					__( 'Set up Reddit', 'reddit-for-woocommerce' ),
 				],
 				container: Onboarding,
 				path: '/reddit/setup',
+				// The onboarding page renders its own page header (`MainPageHeader`)
+				// behind the onboarding modal, so turn off the wc-admin one.
+				layout: { header: false },
 			},
 			{
 				breadcrumbs: [

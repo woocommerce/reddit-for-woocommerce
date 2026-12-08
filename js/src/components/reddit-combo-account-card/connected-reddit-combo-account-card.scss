@@ -1,18 +1,31 @@
 .rfw-reddit-combo-account-card-wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wpds-dimension-gap-lg);
 
-	.components-card + .components-card {
-		margin-block-start: var(--main-gap);
+	// The Business, Ads account and Pixel rows are nested under the Reddit row,
+	// lined up with its text after the 40px logo.
+	> .rfw-account-card + .rfw-account-card,
+	> .rfw-account-card ~ .rfw-reddit-catalog-role-notice {
+		margin-inline-start: calc(40px + var(--wpds-dimension-gap-lg));
+	}
+
+	> .rfw-account-card + .rfw-account-card {
+		border-block-start: 1px solid var(--wpds-color-stroke-surface-neutral);
+		padding-block-start: var(--wpds-dimension-gap-lg);
+	}
+
+	@media (max-width: wpBreakpoints.$break-small) {
+		> .rfw-account-card + .rfw-account-card,
+		> .rfw-account-card ~ .rfw-reddit-catalog-role-notice {
+			margin-inline-start: 0;
+		}
 	}
 }
 
 .rfw-reddit-combo-account-card--connected {
-
-	.rfw-account-card__description {
-		gap: 0;
-	}
-
 	.rfw-reddit-combo-account-card__description-actions {
 		display: flex;
-		gap: var(--large-gap);
+		gap: var(--wpds-dimension-gap-lg);
 	}
 }

@@ -5,7 +5,12 @@ import classnames from 'classnames';
 import { Card, Stack, Text } from '@wordpress/ui';
 
 /**
- * A Settings page card with its title inside the card.
+ * Internal dependencies
+ */
+import './index.scss';
+
+/**
+ * A card with its title inside the card, in the card header.
  *
  * @param {Object} props React props.
  * @param {string} props.title Card title, rendered as a level 2 heading.
@@ -13,11 +18,11 @@ import { Card, Stack, Text } from '@wordpress/ui';
  * @param {string} [props.className] Additional CSS class name to be appended.
  * @param {JSX.Element} [props.children] Card content.
  */
-const SettingsCard = ( { title, actions, className, children } ) => {
+const TitledCard = ( { title, actions, className, children } ) => {
 	return (
-		<Card.Root className={ classnames( 'rfw-settings-card', className ) }>
+		<Card.Root className={ classnames( 'rfw-titled-card', className ) }>
 			<Card.Header
-				className="rfw-settings-card__header"
+				className="rfw-titled-card__header"
 				render={
 					<Stack
 						direction="row"
@@ -31,7 +36,7 @@ const SettingsCard = ( { title, actions, className, children } ) => {
 				<Card.Title render={ <h2 /> }>{ title }</Card.Title>
 				{ actions }
 			</Card.Header>
-			<Card.Content className="rfw-settings-card__content">
+			<Card.Content className="rfw-titled-card__content">
 				{ children }
 			</Card.Content>
 		</Card.Root>
@@ -39,7 +44,7 @@ const SettingsCard = ( { title, actions, className, children } ) => {
 };
 
 /**
- * Secondary text in a Settings card, such as a description or status line.
+ * Secondary text in a titled card, such as a description or status line.
  *
  * @param {Object} props React props.
  * @param {JSX.Element} props.children Text content.
@@ -48,20 +53,20 @@ const SettingsCard = ( { title, actions, className, children } ) => {
 const Description = ( { children, className } ) => (
 	<Text
 		render={ <p /> }
-		className={ classnames( 'rfw-settings-card__description', className ) }
+		className={ classnames( 'rfw-titled-card__description', className ) }
 	>
 		{ children }
 	</Text>
 );
 
 /**
- * Bold line of text in a Settings card, such as the label above a description.
+ * Bold line of text in a titled card, such as the label above a description.
  *
  * @param {Object} props React props.
  * @param {JSX.Element} props.children Text content.
  */
 const RowTitle = ( { children } ) => (
-	<Text render={ <p /> } className="rfw-settings-card__row-title">
+	<Text render={ <p /> } className="rfw-titled-card__row-title">
 		{ children }
 	</Text>
 );
@@ -76,19 +81,19 @@ const RowTitle = ( { children } ) => (
  * @param {JSX.Element} [props.action] Content on the right side.
  */
 const Row = ( { title, description, action } ) => (
-	<div className="rfw-settings-card__row">
-		<div className="rfw-settings-card__row-text">
+	<div className="rfw-titled-card__row">
+		<div className="rfw-titled-card__row-text">
 			{ title && <RowTitle>{ title }</RowTitle> }
 			{ description && <Description>{ description }</Description> }
 		</div>
 		{ action && (
-			<div className="rfw-settings-card__row-action">{ action }</div>
+			<div className="rfw-titled-card__row-action">{ action }</div>
 		) }
 	</div>
 );
 
-SettingsCard.Description = Description;
-SettingsCard.Row = Row;
-SettingsCard.RowTitle = RowTitle;
+TitledCard.Description = Description;
+TitledCard.Row = Row;
+TitledCard.RowTitle = RowTitle;
 
-export default SettingsCard;
+export default TitledCard;

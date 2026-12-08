@@ -5,11 +5,6 @@ import { __ } from '@wordpress/i18n';
 import { createInterpolateElement } from '@wordpress/element';
 import { Link } from '@woocommerce/components';
 
-/**
- * Internal dependencies
- */
-import FaqsPanel from '~/components/faqs-panel';
-
 export const faqItems = [
 	{
 		trackId: 'how-should-i-set-budget-and-pacing-at-launch',
@@ -88,28 +83,3 @@ export const faqItems = [
 		),
 	},
 ];
-
-/**
- * Clicking on faq items to collapse or expand it in the Onboarding Flow or creating/editing a campaign
- *
- * @event rfw_setup_ads_faq
- * @property {string} id FAQ identifier
- * @property {string} action (`expand`|`collapse`)
- */
-
-/**
- * Renders a toggleable FAQs about Reddit Ads.
- *
- * @fires rfw_setup_ads_faq
- */
-const Faqs = () => {
-	return (
-		<FaqsPanel
-			trackName="rfw_setup_ads_faq"
-			context="setup-ads"
-			faqItems={ faqItems }
-		/>
-	);
-};
-
-export default Faqs;

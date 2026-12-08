@@ -4,9 +4,10 @@
 import { STEP_NAME_KEY_MAP } from './constants';
 import AppSpinner from '~/components/app-spinner';
 import AppNotice from '~/components/app-notice';
-import StepContent from '~/components/stepper/step-content';
+import OnboardingModal from '~/components/onboarding-modal';
 import UnsupportedCurrencyMessage from '~/components/unsupported-currency-message';
 import SavedSetupStepper from './saved-setup-stepper';
+import SetupModal from './setup-modal';
 import useSetup from '~/hooks/useSetup';
 
 const SetupStepper = () => {
@@ -26,11 +27,13 @@ const SetupStepper = () => {
 
 	if ( isCurrencySupported === false ) {
 		return (
-			<StepContent>
-				<AppNotice status="warning" isDismissible={ false }>
-					<UnsupportedCurrencyMessage />
-				</AppNotice>
-			</StepContent>
+			<SetupModal currentStep={ STEP_NAME_KEY_MAP.accounts }>
+				<OnboardingModal.Content>
+					<AppNotice status="warning" isDismissible={ false }>
+						<UnsupportedCurrencyMessage />
+					</AppNotice>
+				</OnboardingModal.Content>
+			</SetupModal>
 		);
 	}
 

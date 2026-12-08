@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 /**
  * Internal dependencies
@@ -19,29 +19,36 @@ const AccountDetails = () => {
 	} = useRedditAccountConfig();
 	const { email } = useRedditAccount();
 
+	// Same strings as the Manage Reddit connection card on the Settings page.
+	const details = [
+		email,
+		businessName &&
+			sprintf(
+				// translators: %s: Name of the connected Reddit business.
+				__( 'Business: %s', 'reddit-for-woocommerce' ),
+				businessName
+			),
+		adsAccountId &&
+			adsAccountName &&
+			sprintf(
+				// translators: 1: Name of the connected Reddit ads account. 2: Its ID.
+				__( 'Ads account: %1$s (%2$s)', 'reddit-for-woocommerce' ),
+				adsAccountName,
+				adsAccountId
+			),
+		pixelId &&
+			sprintf(
+				// translators: %s: ID of the connected Reddit pixel.
+				__( 'Pixel ID: %s', 'reddit-for-woocommerce' ),
+				pixelId
+			),
+	].filter( Boolean );
+
 	return (
 		<div className="rfw-reddit-account-details">
-			{ email && <p>{ email }</p> }
-
-			{ businessName && (
-				<p>
-					{ __( 'Business:', 'reddit-for-woocommerce' ) }{ ' ' }
-					{ businessName }
-				</p>
-			) }
-
-			{ adsAccountId && adsAccountName && (
-				<p>
-					{ __( 'Ads Account:', 'reddit-for-woocommerce' ) }{ ' ' }
-					{ adsAccountName } ({ adsAccountId })
-				</p>
-			) }
-
-			{ pixelId && (
-				<p>
-					{ __( 'Pixel ID:', 'reddit-for-woocommerce' ) } { pixelId }
-				</p>
-			) }
+			{ details.map( ( detail ) => (
+				<p key={ detail }>{ detail }</p>
+			) ) }
 		</div>
 	);
 };

@@ -8,7 +8,7 @@ import userEvent from '@testing-library/user-event';
 /**
  * Internal dependencies
  */
-import Faqs from './faqs';
+import FaqsCard from './index';
 import { recordRfwEvent } from '~/utils/tracks';
 
 jest.mock( '~/utils/tracks', () => ( {
@@ -17,13 +17,13 @@ jest.mock( '~/utils/tracks', () => ( {
 
 const QUESTION = 'How should I set budget and pacing at launch?';
 
-describe( 'Faqs', () => {
+describe( 'FaqsCard', () => {
 	beforeEach( () => {
 		jest.clearAllMocks();
 	} );
 
 	it( 'is collapsed by default', () => {
-		render( <Faqs /> );
+		render( <FaqsCard /> );
 
 		// The heading must wrap the toggle button: a heading inside a button is
 		// presentational to assistive tech, which jsdom does not model.
@@ -42,7 +42,7 @@ describe( 'Faqs', () => {
 
 	it( 'records the onboarding FAQ event when a question is expanded and collapsed', async () => {
 		const user = userEvent.setup();
-		render( <Faqs /> );
+		render( <FaqsCard /> );
 
 		await user.click(
 			screen.getByRole( 'button', {

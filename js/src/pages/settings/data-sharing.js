@@ -11,7 +11,7 @@ import { RadioGroupControl, SwitchControl } from '@wordpress/ui';
 import { useAppDispatch } from '~/data';
 import useSettings from '~/hooks/useSettings';
 import useDispatchCoreNotices from '~/hooks/useDispatchCoreNotices';
-import SettingsCard from './settings-card';
+import TitledCard from '~/components/titled-card';
 import { recordRfwEvent } from '~/utils/tracks';
 
 const SHARING_LEVEL = {
@@ -94,16 +94,16 @@ const DataSharing = () => {
 	};
 
 	return (
-		<SettingsCard
+		<TitledCard
 			className="rfw-data-sharing"
 			title={ __( 'Data sharing', 'reddit-for-woocommerce' ) }
 		>
-			<SettingsCard.Description>
+			<TitledCard.Description>
 				{ __(
 					'Manage what customer data is shared with Reddit to measure conversions.',
 					'reddit-for-woocommerce'
 				) }
-			</SettingsCard.Description>
+			</TitledCard.Description>
 
 			<SwitchControl
 				label={ __(
@@ -158,7 +158,7 @@ const DataSharing = () => {
 					onValueChange={ handleSharingLevelChange }
 				/>
 			) }
-		</SettingsCard>
+		</TitledCard>
 	);
 };
 
