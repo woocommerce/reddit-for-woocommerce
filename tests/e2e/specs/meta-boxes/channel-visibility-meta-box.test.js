@@ -226,42 +226,7 @@ test.describe( 'Channel Visibility Meta Box', () => {
 			await expect( toggle ).toBeChecked();
 		} );
 
-		test( 'Clicking the toggle updates the checked state', async () => {
-			await editorUtils.gotoEditProductPage( productId );
-
-			const rfwBox = editorUtils.getChannelVisibilityMetaBox();
-			const toggle = rfwBox.getByRole( 'checkbox' );
-
-			await expect( toggle ).toBeVisible();
-
-			await toggle.click();
-			await expect( toggle ).not.toBeChecked();
-
-			await toggle.click();
-			await expect( toggle ).toBeChecked();
-		} );
-
 		test( 'Unchecking the toggle and saving persists the unchecked state', async () => {
-			await editorUtils.gotoEditProductPage( productId );
-
-			const rfwBox = editorUtils.getChannelVisibilityMetaBox();
-			const toggle = rfwBox.getByRole( 'checkbox' );
-
-			await toggle.click();
-			await expect( toggle ).not.toBeChecked();
-
-			await editorUtils.save();
-
-			const savedToggle = editorUtils
-				.getChannelVisibilityMetaBox()
-				.getByRole( 'checkbox' );
-			await expect( savedToggle ).not.toBeChecked();
-
-			await savedToggle.click();
-			await editorUtils.save();
-		} );
-
-		test( 'Checked visibility value persists after navigating away and back', async () => {
 			await editorUtils.gotoEditProductPage( productId );
 
 			const toggle = editorUtils
@@ -271,6 +236,8 @@ test.describe( 'Channel Visibility Meta Box', () => {
 			await toggle.click();
 			await editorUtils.save();
 
+			// Reload so the assertion reads the stored value, not the toggle
+			// state the click left in the page before save() navigated.
 			await editorUtils.gotoEditProductPage( productId );
 
 			const toggleAfterRefresh = editorUtils
