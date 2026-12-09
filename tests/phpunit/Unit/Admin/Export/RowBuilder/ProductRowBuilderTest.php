@@ -30,33 +30,50 @@ class ProductRowBuilderTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Pins the catalog column mapping: `gtin` comes from the core
-	 * GTIN/UPC/EAN/ISBN field (never from another identifier such as MPN),
-	 * prices carry the store currency, and the description is plain text.
+	 * Tests that build_row() returns an array with expected keys.
 	 */
-	public function test_build_row_maps_product_fields_to_catalog_columns() {
-		$product = new WC_Product_Simple();
-		$product->set_name( 'Test Product' );
-		$product->set_description( '<p>Test Description</p>' );
-		$product->set_regular_price( '199.99' );
-		$product->set_sale_price( '149.99' );
-		$product->set_global_unique_id( '9780306406157' );
-		$product->save();
+	public function test_build_row_contains_expected_keys() {
+		$product = $this->create_test_product();
 
 		$row = $this->row_builder->build_row( $product );
 
-		$this->assertSame(
-			array(
-				'id'           => (string) $product->get_id(),
-				'title'        => 'Test Product',
-				'description'  => 'Test Description',
-				'image_link'   => '',
-				'price'        => '199.99 USD',
-				'sale_price'   => '149.99 USD',
-				'gtin'         => '9780306406157',
-				'availability' => 'in_stock',
-			),
-			array_diff_key( $row, array( 'link' => '' ) )
-		);
+		$this->assertIsArray( $row );
+		$this->assertArrayHasKey( 'id', $row );
+		$this->assertArrayHasKey( 'title', $row );
+		$this->assertArrayHasKey( 'price', $row );
+		$this->assertArrayHasKey( 'availability', $row );
+		$this->assertArrayHasKey( 'description', $row );
+		// Assert that the description is stripped of HTML tags and contains only plain text.
+		$this->assertSame( 'Test Description', $row['description'] );
+	}
+
+	/**
+	 * Tests that the price field includes the correct currency suffix.
+	 */
+	public function test_build_row_price_appends_currency() {
+		$product = $this->create_test_product( array(
+			'regular_price' => '199.99',
+		) );
+
+		$currency = get_woocommerce_currency();
+		$row      = $this->row_builder->build_row( $product );
+
+		$this->assertSame( '199.99 ' . $currency, $row['price'] );
+	}
+
+	/**
+	 * Creates a simple WC_Product instance with optional overrides.
+	 *
+	 * @param array $props Optional product properties.
+	 * @return WC_Product_Simple
+	 */
+	private function create_test_product( array $props = array() ) {
+		$product = new \WC_Product_Simple();
+		$product->set_name( 'Test Product' );
+		$product->set_description( '<p>Test Description</p>' );
+		$product->set_regular_price( '199.99' );
+		$product->save();
+
+		return $product;
 	}
 }

@@ -52,13 +52,8 @@ export function getClassicProductEditorUtils( page ) {
 				);
 			} );
 
-			// The page being left already has an active tab, so wait for the
-			// reloaded document before checking it.
-			const loaded = page.waitForEvent( 'load' );
-
 			await this.clickSave();
 			await observer;
-			await loaded;
 			await this.waitForInteractionReady();
 		},
 	};
