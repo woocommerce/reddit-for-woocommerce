@@ -53,6 +53,41 @@ export function onLoopAddToCartClick( callback ) {
 }
 
 /**
+ * Returns the quantity a catalog Add to Cart button adds to the cart.
+ *
+ * Catalog buttons can add more than one unit: WooCommerce 11.4 and later add
+ * the product's minimum purchase quantity, and filters can change it on any
+ * version. Classic loop buttons add their `data-quantity`. The Product Button
+ * block has no such attribute and adds the `quantityToAdd` from its
+ * Interactivity API context, which is WooCommerce's internal markup, so any
+ * value that can't be read falls back to 1.
+ *
+ * @since n.e.x.t
+ *
+ * @param {HTMLElement} button The clicked Add to Cart button.
+ * @return {number} The quantity the button adds, at least 1.
+ */
+export function getLoopAddToCartQuantity( button ) {
+	let quantity = button.dataset.quantity;
+
+	const context = button.closest(
+		'[data-wp-interactive="woocommerce/product-button"]'
+	)?.dataset.wpContext;
+
+	if ( context ) {
+		try {
+			quantity = JSON.parse( context ).quantityToAdd ?? quantity;
+		} catch {
+			// Keep the attribute value, or fall back to 1 below.
+		}
+	}
+
+	quantity = parseInt( quantity, 10 );
+
+	return quantity > 0 ? quantity : 1;
+}
+
+/**
  * Registers a callback for Add to Cart button clicks on single product pages.
  *
  * These are typically buttons with the `.single_add_to_cart_button` class.
