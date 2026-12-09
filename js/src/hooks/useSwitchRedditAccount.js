@@ -10,6 +10,7 @@ import { useState } from '@wordpress/element';
 import { useAppDispatch } from '~/data';
 import useRedditAuthorization from '~/hooks/useRedditAuthorization';
 import useDispatchCoreNotices from '~/hooks/useDispatchCoreNotices';
+import isRedditConnectUrl from '~/utils/isRedditConnectUrl';
 
 /**
  * Custom React hook to handle switching Reddit accounts within the WooCommerce plugin.
@@ -29,7 +30,11 @@ const useSwitchRedditAccount = () => {
 
 	const [
 		fetchRedditConnect,
-		{ loading: loadingRedditConnect, data: dataRedditConnect },
+		{
+			loading: loadingRedditConnect,
+			data: dataRedditConnect,
+			reset: resetRedditConnect,
+		},
 	] = useRedditAuthorization( 'setup-reddit' );
 
 	const handleSwitch = async () => {
@@ -45,10 +50,12 @@ const useSwitchRedditAccount = () => {
 		try {
 			await disconnectRedditAccount();
 			const { url } = await fetchRedditConnect();
-			if ( url ) {
-				window.location.href = url;
+			if ( ! isRedditConnectUrl( url ) ) {
+				throw new Error( 'Unexpected Reddit connect URL.' );
 			}
+			window.location.href = url;
 		} catch {
+			resetRedditConnect();
 			removeNotice( notice.id );
 			createNotice(
 				'error',

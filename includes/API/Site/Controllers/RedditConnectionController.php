@@ -205,6 +205,19 @@ class RedditConnectionController extends RESTBaseController {
 			);
 		}
 
+		if ( ! $this->is_reddit_authorize_url( $data['oauth_url'] ) ) {
+			wc_get_logger()->alert(
+				'Rejected unexpected OAuth URL from WCS: ' . $this->describe_url_without_query( $data['oauth_url'] )
+			);
+
+			return rest_ensure_response(
+				array(
+					'status'  => 'error',
+					'message' => __( 'Invalid response from WCS. OAuth URL is not a Reddit authorization URL.', 'reddit-for-woocommerce' ),
+				)
+			);
+		}
+
 		$oauth_url_encoded = rawurlencode( $data['oauth_url'] );
 
 		/**
@@ -223,6 +236,66 @@ class RedditConnectionController extends RESTBaseController {
 
 		return rest_ensure_response(
 			array( 'url' => esc_url_raw( $connect_url ) )
+		);
+	}
+
+	/**
+	 * Checks that a URL is Reddit's OAuth authorization endpoint.
+	 *
+	 * The OAuth URL comes from WCS and becomes the page Reddit sends the merchant to
+	 * after login, so only the exact endpoint WCS is known to use is accepted.
+	 *
+	 * @param mixed $url URL returned by WCS.
+	 *
+	 * @return bool Whether the URL is `https://www.reddit.com/api/v1/authorize`, with any query string.
+	 */
+	private function is_reddit_authorize_url( $url ): bool {
+		if ( ! is_string( $url ) ) {
+			return false;
+		}
+
+		// Checked on the raw string because PHP 7.4 does not report an empty fragment.
+		if ( false !== strpos( $url, '#' ) ) {
+			return false;
+		}
+
+		$parts = wp_parse_url( $url );
+
+		if ( ! is_array( $parts ) ) {
+			return false;
+		}
+
+		if ( isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['port'] ) ) {
+			return false;
+		}
+
+		return 'https' === strtolower( $parts['scheme'] ?? '' )
+			&& 'www.reddit.com' === strtolower( $parts['host'] ?? '' )
+			&& '/api/v1/authorize' === ( $parts['path'] ?? '' );
+	}
+
+	/**
+	 * Describes a URL for logging without its query string or fragment.
+	 *
+	 * The OAuth query string carries the `state` value, which should not end up in logs.
+	 *
+	 * @param mixed $url URL to describe.
+	 *
+	 * @return string Scheme, host, port and path, or a note that the value is not a URL.
+	 */
+	private function describe_url_without_query( $url ): string {
+		$parts = is_string( $url ) ? wp_parse_url( $url ) : false;
+
+		if ( ! is_array( $parts ) ) {
+			return sprintf( '(unparseable %s value)', gettype( $url ) );
+		}
+
+		return sprintf(
+			'scheme=%s host=%s port=%s path=%s',
+			$parts['scheme'] ?? '',
+			$parts['host'] ?? '',
+			$parts['port'] ?? '',
+			$parts['path'] ?? ''
 		);
 	}
 

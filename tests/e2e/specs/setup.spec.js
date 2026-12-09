@@ -65,15 +65,40 @@ test.describe( 'Merchant Onboarding', () => {
 		await expect( locator.getRedditConnectButton() ).toBeEnabled();
 	} );
 
-	test( 'Reddit connection flow', async ( { baseURL } ) => {
+	test( 'Reddit connection flow does not leave for a non-Reddit URL', async ( {
+		baseURL,
+	} ) => {
 		await setupPage.mockJetpackConnected();
 		await setupPage.mockRedditConnect( `${ baseURL }/reddit_auth_url` );
 		await setupPage.goto();
+		const setupUrl = page.url();
 
 		await locator.getRedditConnectButton().click();
-		await page.waitForLoadState( 'domcontentloaded' );
-		await page.waitForURL( `${ baseURL }/reddit_auth_url` );
-		expect( page.url() ).toMatch( `${ baseURL }/reddit_auth_url` );
+
+		await expect(
+			page
+				.getByText(
+					'Unable to connect your Reddit account. Please try again later.'
+				)
+				.first()
+		).toBeVisible();
+		await expect( locator.getRedditConnectButton() ).toBeEnabled();
+		expect( page.url() ).toBe( setupUrl );
+	} );
+
+	test( 'Reddit connection flow', async () => {
+		const connectUrl =
+			'https://ads.reddit.com/register/?utm_source=partnership&dest-ext=https%3A%2F%2Fwww.reddit.com%2Fapi%2Fv1%2Fauthorize';
+		await page.route( 'https://ads.reddit.com/**', ( route ) =>
+			route.fulfill( { status: 200, body: 'Reddit Ads' } )
+		);
+		await setupPage.mockJetpackConnected();
+		await setupPage.mockRedditConnect( connectUrl );
+		await setupPage.goto();
+
+		await locator.getRedditConnectButton().click();
+		await page.waitForURL( connectUrl );
+		expect( page.url() ).toBe( connectUrl );
 	} );
 
 	test( 'Reddit display button to create business', async () => {
