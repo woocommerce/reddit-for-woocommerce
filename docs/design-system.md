@@ -2,6 +2,16 @@
 
 Reddit for WooCommerce lints and builds its UI code against the [WordPress Design System](https://wordpress.github.io/gutenberg/?path=/docs/design-system-introduction--docs) (WPDS): the components in `@wordpress/ui` and the `--wpds-*` design tokens in `@wordpress/theme`.
 
+This page covers how the repository is set up. For how to build UI with the design system, such as choosing and composing components, migrating from `@wordpress/components` and picking tokens, use the agent skills in `.ai/skills/` (also reachable through the `.claude/skills` symlink):
+
+- [`wp-package-ui`](../.ai/skills/wp-package-ui/SKILL.md), with its [migration guide](../.ai/skills/wp-package-ui/references/migration.md).
+- [`wp-package-theme`](../.ai/skills/wp-package-theme/SKILL.md), with its [token reference](../.ai/skills/wp-package-theme/references/tokens.md).
+
+They are temporary copies of the skills planned to ship with `@wordpress/ui` and `@wordpress/theme`. Keep them unchanged so they can be swapped for the packaged ones, and note these differences in this repository:
+
+- The skills name the ESLint rule `@wordpress/use-recommended-components`. Here it runs as `wpds/use-recommended-components` (see below), so look for that `ruleId` in probes and inventories.
+- The repository already has a suppressions baseline, so skip the skills' steps for creating one.
+
 ## Components: `wpds/use-recommended-components`
 
 The ESLint rule [`use-recommended-components`](https://github.com/WordPress/gutenberg/blob/trunk/packages/eslint-plugin/docs/rules/use-recommended-components.md) flags imports of components that WordPress no longer recommends, such as `Card`, `Flex` or `Notice` from `@wordpress/components`, and names the replacement. It also flags `@wordpress/ui` components that are not yet marked as ready to use.
@@ -10,6 +20,7 @@ The ESLint rule [`use-recommended-components`](https://github.com/WordPress/gute
 - Existing uses are recorded in `eslint-suppressions.json` ([ESLint bulk suppressions](https://eslint.org/docs/latest/use/suppressions)) as a count per file. Lint fails when a file has more uses than its count, so a file with no entry fails on its first use. Within a file that already has an entry, swapping one flagged component for another keeps the count the same and passes, so check the imports you add by hand.
 - After you migrate a file, run `npm run lint:js:prune-suppressions` and commit the updated `eslint-suppressions.json`. Lint fails while the file still lists uses that no longer exist.
 - Do not add new entries to the suppressions file to get a change through. Use the recommended component, or discuss the exception in the pull request.
+- Which component replaces a flagged one, and how to migrate it, is covered by the `wp-package-ui` skill.
 
 ## Design tokens
 
@@ -34,6 +45,8 @@ Update these development dependencies in the same change, so the lint rules, the
 - `@wordpress/eslint-plugin`
 - `@wordpress/stylelint-config`
 - `@wordpress/theme-build-tools`
+
+Also copy `packages/theme/docs/tokens.md` from the Gutenberg commit that the new `@wordpress/theme` was published from (its `gitHead` in `npm view @wordpress/theme@<version> gitHead`) to `.ai/skills/wp-package-theme/references/tokens.md`, unchanged. The npm package doesn't ship that file, and the skill's token list has to match the bundled release. The current copy is from `7f19202f61aeba8f4bdce892a1a0df485ad76e2b`, the commit published as `@wordpress/theme` 5.1.0.
 
 After an update, run `npm run lint:js`, `npm run lint:css`, `npm run lint:js:prune-suppressions` and `npm run test:js`.
 
