@@ -46,7 +46,7 @@ Update these development dependencies in the same change, so the lint rules, the
 - `@wordpress/stylelint-config`
 - `@wordpress/theme-build-tools`
 
-Also copy `packages/theme/docs/tokens.md` from the Gutenberg commit that the new `@wordpress/theme` was published from (its `gitHead` in `npm view @wordpress/theme@<version> gitHead`) to `.ai/skills/wp-package-theme/references/tokens.md`, and update the source note at the top. The npm package doesn't ship that file, and the skill's token list has to match the bundled release.
+Also copy `packages/theme/docs/tokens.md` from the Gutenberg commit that the new `@wordpress/theme` was published from (its `gitHead` in `npm view @wordpress/theme@<version> gitHead`) to `.ai/skills/wp-package-theme/references/tokens.md`, unchanged. The npm package doesn't ship that file, and the skill's token list has to match the bundled release. The current copy is from `7f19202f61aeba8f4bdce892a1a0df485ad76e2b`, the commit published as `@wordpress/theme` 5.1.0.
 
 After an update, run `npm run lint:js`, `npm run lint:css`, `npm run lint:js:prune-suppressions` and `npm run test:js`.
 

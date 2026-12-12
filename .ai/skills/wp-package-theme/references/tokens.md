@@ -1,8 +1,3 @@
-<!--
-Copied from packages/theme/docs/tokens.md in WordPress/gutenberg at the commit published as @wordpress/theme 5.1.0 (7f19202f61aeba8f4bdce892a1a0df485ad76e2b).
-Its token list matches the installed @wordpress/theme. Do not edit directly; copy it again when @wordpress/theme is updated.
--->
-
 # Design System Tokens reference
 
 This consumer-facing guide explains how to choose semantic WordPress Design System tokens. For token source-file maintenance, see the [Design Tokens Maintainer's Guide](https://github.com/WordPress/gutenberg/blob/trunk/packages/theme/tokens/README.md).
