@@ -24,8 +24,9 @@ use RedditForWooCommerce\Utils\Helper;
  *
  * Implements {@see ExportRowBuilderInterface} to define how a WooCommerce product
  * should be exported into a format suitable for Reddit’s product feed.
- * Handles common fields such as title, price, and availability, and attempts
- * to extract optional fields like brand, GTIN, and MPN from product attributes or meta.
+ * Handles common fields such as title, price, availability, and the GTIN from
+ * the product's core GTIN/UPC/EAN/ISBN field. Other fields, such as the product
+ * category, come from the additional data providers.
  *
  * This class is intended to be reused across batch exporters or file writers.
  *
@@ -64,7 +65,8 @@ class ProductRowBuilder implements ExportRowBuilderInterface {
 	 * The resulting row includes:
 	 * - Core attributes like ID, title, description, image, and price
 	 * - Inventory status
-	 * - Optional metadata: brand, GTIN, and MPN
+	 * - GTIN, from the product's core GTIN/UPC/EAN/ISBN field
+	 * - Any fields the additional data providers contribute
 	 *
 	 * @since 0.1.0
 	 *
