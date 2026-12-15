@@ -189,6 +189,10 @@ npm run doc:tracking    # Generate tracking documentation
 - **i18n:** All user-facing strings must use `reddit-for-woocommerce` text domain.
 - **Security:** Nonce verification, sanitization (`wc_clean()`), escaping (`esc_html()`, `esc_attr()`).
 
+### Docblocks
+
+- **Version placeholders.** In PHP and JS docblocks, write `@since x.x.x` for code that has not been released yet, and `@deprecated x.x.x` when deprecating something, instead of guessing the next version. Pass `'x.x.x'` as the version to runtime deprecation calls too, e.g. `wc_deprecated_function( __METHOD__, 'x.x.x' )`, so the notice matches the docblock. Never change the `@since` of a symbol that has already shipped: it records the version that introduced it. During release prep, the Bump Versions workflow (`.github/workflows/bump-versions.yml`) replaces these placeholders in `includes/`, `js/src/`, and `reddit-for-woocommerce.php` with the release version, in the same commit as the version bump. Only an exact `x.x.x` directly after one of those tags, or an exact quoted `'x.x.x'` string, is replaced. The older `n.e.x.t` spelling is still replaced for now, but use `x.x.x` in new code. This is a convention, not a lint rule: a guessed version is not blocked, it just is not updated automatically.
+
 ### GitHub Actions
 
 - **Pin every third-party action to a full commit SHA, not a version tag.** Use `owner/repo@<40-char-sha> # vX.Y.Z` instead of `owner/repo@v6`. A mutable tag can be repointed to a compromised or breaking release without any change in this repo; pinning to a SHA prevents that. Resolve the SHA for a tag with `gh api repos/{owner}/{repo}/commits/{tag} --jq '.sha'`, and find the matching version comment with `gh api repos/{owner}/{repo}/tags --jq '.[] | select(.commit.sha=="<sha>") | .name'`. This applies to every `uses:` line under `.github/workflows/` except references to files inside this repo (`./.github/actions/...`, `./.github/workflows/...`), which aren't third-party actions. See [WPCS: unpinned uses](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/github-actions/#unpinned-uses).

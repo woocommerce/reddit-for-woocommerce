@@ -447,7 +447,7 @@ class ProductExportService {
 	/**
 	 * Whether the store has at least one product the export would include.
 	 *
-	 * @since n.e.x.t
+	 * @since x.x.x
 	 *
 	 * @return bool
 	 */
@@ -723,7 +723,7 @@ class ProductExportService {
 	 *
 	 * {@see https://business.reddithelp.com/s/article/dynamic-product-ads}
 	 *
-	 * @deprecated n.e.x.t Products are filtered when the product ID cache is built, see
+	 * @deprecated x.x.x Products are filtered when the product ID cache is built, see
 	 *             ProductIdCacheBuilder::handle_batch(). This method is no longer hooked.
 	 *
 	 * @param array      $row     Row of a CSV describing product properties.
@@ -732,7 +732,7 @@ class ProductExportService {
 	 * @return array
 	 */
 	public function allow_only_physical_products( $row, $product ) {
-		wc_deprecated_function( __METHOD__, 'n.e.x.t' );
+		wc_deprecated_function( __METHOD__, 'x.x.x' );
 
 		if ( ! $product instanceof WC_Product ) {
 			return null;

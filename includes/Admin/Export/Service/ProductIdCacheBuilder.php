@@ -200,7 +200,7 @@ class ProductIdCacheBuilder implements CacheBuilderInterface {
 	 * catalog, not hidden or password-protected, and physical (not virtual and not
 	 * downloadable).
 	 *
-	 * @since n.e.x.t
+	 * @since x.x.x
 	 *
 	 * @return bool
 	 */
@@ -262,7 +262,7 @@ class ProductIdCacheBuilder implements CacheBuilderInterface {
 	 * only when it has both. "Shop only" and "Search results only" products have one
 	 * of the terms and are still listed publicly, so they stay in.
 	 *
-	 * @since n.e.x.t
+	 * @since 1.1.1
 	 *
 	 * @param array $query      WP_Query args built by the WooCommerce product data store.
 	 * @param array $query_vars WooCommerce product query vars.
