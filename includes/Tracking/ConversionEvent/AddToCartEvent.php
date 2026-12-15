@@ -165,7 +165,7 @@ final class AddToCartEvent extends AbstractEventPayloadBase implements Conversio
 	 * Shared by `get_value()` and `get_products()` so the event value always
 	 * agrees exactly with `item_price` × `quantity` in the payload.
 	 *
-	 * @since n.e.x.t
+	 * @since x.x.x
 	 *
 	 * @return float Rounded unit price.
 	 */
