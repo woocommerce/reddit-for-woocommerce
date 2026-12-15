@@ -54,6 +54,11 @@
 	&__actions {
 		grid-area: 3/2/auto/span 2;
 		margin-block-start: var(--wpds-dimension-gap-sm);
+
+		// Line up the text buttons with the account details above them.
+		.components-button.is-tertiary {
+			padding-inline: 0;
+		}
 	}
 
 	&__title {
