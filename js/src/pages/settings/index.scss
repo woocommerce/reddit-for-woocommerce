@@ -14,6 +14,12 @@
 		padding-block: var(--wpds-dimension-padding-3xl);
 	}
 
+	// Line up the sharing options with the label of the toggle they depend on.
+	// `SwitchControl` draws the switch twice as wide as it is high, then a small gap.
+	.rfw-data-sharing__options {
+		margin-inline-start: calc(var(--wpds-dimension-size-2xs) * 2 + var(--wpds-dimension-gap-sm));
+	}
+
 	.rfw-linked-accounts__account {
 		align-items: flex-start;
 		display: flex;

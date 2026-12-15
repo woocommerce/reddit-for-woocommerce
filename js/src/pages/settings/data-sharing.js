@@ -121,6 +121,7 @@ const DataSharing = () => {
 
 			{ isCapiEnabled && (
 				<RadioGroupControl
+					className="rfw-data-sharing__options"
 					label={ __(
 						'Choose what to share',
 						'reddit-for-woocommerce'
