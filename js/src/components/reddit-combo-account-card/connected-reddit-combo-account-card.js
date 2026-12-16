@@ -162,7 +162,7 @@ const ConnectedRedditComboAccountCard = () => {
 			<AccountCard
 				appearance={ APPEARANCE.REDDIT }
 				alignIcon="top"
-				className="rfw-reddit-combo-account-card rfw-reddit-combo-account-card--connected rfw-reddit-combo-service-account-card--reddit"
+				className="rfw-reddit-combo-account-card rfw-reddit-combo-service-account-card--reddit"
 				description={ description }
 				actions={
 					<Stack direction="column" gap="lg">

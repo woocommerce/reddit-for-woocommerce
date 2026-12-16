@@ -28,7 +28,6 @@ const CreateBusinessAccountNotice = () => {
 	return (
 		<AppNotice
 			intent="warning"
-			className="rfw-reddit-create-business-account-notice"
 			actions={ <CreateBusinessAccountButton variant="primary" /> }
 		>
 			{ createInterpolateElement(
