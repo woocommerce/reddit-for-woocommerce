@@ -2,7 +2,6 @@
  * External dependencies
  */
 import { Button } from '@wordpress/components';
-import { Spinner } from '@wordpress/ui';
 import classnames from 'classnames';
 
 /**
@@ -14,7 +13,7 @@ import './index.scss';
 /**
  * Renders a Button component with extra props.
  *
- * Set `loading` to `true` and it will render a disabled Button that shows only a loading spinner in place of its content.
+ * Set `loading` to `true` and it will render a disabled Button in its busy state, with the label still visible.
  *
  * Set `eventName` and upon `onClick` it will call `recordRfwEvent` with provided `eventName` and `eventProps`.
  *
@@ -27,7 +26,7 @@ import './index.scss';
  * ```
  *
  * @param {*} props Props to be forwarded to {@link Button}.
- * @param {boolean} [props.loading] If true, the button will be disabled and its content replaced by a loading spinner, keeping the button's size.
+ * @param {boolean} [props.loading] If true, the button will be disabled and show the busy state of {@link Button}.
  */
 const AppButton = ( props ) => {
 	const {
@@ -37,7 +36,6 @@ const AppButton = ( props ) => {
 		eventName,
 		eventProps,
 		text: passedInText,
-		children,
 		onClick = () => {},
 		...rest
 	} = props;
@@ -51,11 +49,7 @@ const AppButton = ( props ) => {
 	};
 
 	const disabledButton = disabled || loading;
-	const classes = [
-		'rfw-app-button',
-		className,
-		loading && 'rfw-app-button--loading',
-	];
+	const classes = [ 'rfw-app-button', className ];
 
 	if ( passedInText ) {
 		if ( rest.icon ) {
@@ -71,19 +65,11 @@ const AppButton = ( props ) => {
 			className={ classnames( ...classes ) }
 			disabled={ disabledButton }
 			aria-disabled={ disabledButton }
+			isBusy={ Boolean( loading ) }
 			text={ passedInText }
 			onClick={ handleClick }
 			{ ...rest }
-		>
-			{ loading ? (
-				<>
-					{ children }
-					<Spinner className="rfw-app-button__spinner" />
-				</>
-			) : (
-				children
-			) }
-		</Button>
+		/>
 	);
 };
 
