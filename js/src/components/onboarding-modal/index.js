@@ -6,6 +6,7 @@ import classnames from 'classnames';
 import { Button, Modal } from '@wordpress/components';
 import { useInstanceId } from '@wordpress/compose';
 import { check, close, Icon } from '@wordpress/icons';
+import { Stack, Text, VisuallyHidden } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -35,33 +36,33 @@ const SidebarStep = ( { step, isCurrent } ) => {
 		'is-completed': isCompleted,
 	} );
 
-	const content = (
-		<>
-			<span className="rfw-onboarding-modal__step-icon" aria-hidden>
-				{ isCompleted && <Icon icon={ check } size={ 16 } /> }
-			</span>
-			<span className="rfw-onboarding-modal__step-label">{ label }</span>
-			{ isCompleted && (
-				<span className="screen-reader-text">
-					{ __( '(completed)', 'reddit-for-woocommerce' ) }
-				</span>
-			) }
-		</>
-	);
-
 	return (
 		<li aria-current={ isCurrent ? 'step' : undefined }>
-			{ onClick ? (
-				<button
-					type="button"
-					className={ className }
-					onClick={ () => onClick( key ) }
-				>
-					{ content }
-				</button>
-			) : (
-				<div className={ className }>{ content }</div>
-			) }
+			<Stack
+				className={ className }
+				align="center"
+				gap="sm"
+				render={
+					onClick ? (
+						<button
+							type="button"
+							onClick={ () => onClick( key ) }
+						/>
+					) : undefined
+				}
+			>
+				<span className="rfw-onboarding-modal__step-icon" aria-hidden>
+					{ isCompleted && <Icon icon={ check } size={ 16 } /> }
+				</span>
+				<span className="rfw-onboarding-modal__step-label">
+					{ label }
+				</span>
+				{ isCompleted && (
+					<VisuallyHidden render={ <span /> }>
+						{ __( '(completed)', 'reddit-for-woocommerce' ) }
+					</VisuallyHidden>
+				) }
+			</Stack>
 		</li>
 	);
 };
@@ -111,16 +112,21 @@ const OnboardingModal = ( {
 			aria={ { labelledby: titleId } }
 		>
 			<div className="rfw-onboarding-modal__layout">
-				<nav
+				<Stack
 					className="rfw-onboarding-modal__sidebar"
+					direction="column"
+					gap="lg"
+					render={ <nav /> }
 					aria-labelledby={ titleId }
 				>
-					<h1
+					<Text
 						id={ titleId }
 						className="rfw-onboarding-modal__sidebar-title"
+						variant="heading-md"
+						render={ <h1 /> }
 					>
 						{ title }
-					</h1>
+					</Text>
 					<ol className="rfw-onboarding-modal__steps">
 						{ steps.map( ( step ) => (
 							<SidebarStep
@@ -130,17 +136,26 @@ const OnboardingModal = ( {
 							/>
 						) ) }
 					</ol>
-				</nav>
+				</Stack>
 
-				<div className="rfw-onboarding-modal__main">
-					<header className="rfw-onboarding-modal__header">
+				<Stack
+					className="rfw-onboarding-modal__main"
+					direction="column"
+				>
+					<Stack
+						className="rfw-onboarding-modal__header"
+						align="center"
+						justify="space-between"
+						gap="lg"
+						render={ <header /> }
+					>
 						<img
 							className="rfw-onboarding-modal__logo"
 							src={ redditLogoURL }
 							alt={ __( 'Reddit', 'reddit-for-woocommerce' ) }
 							height="24"
 						/>
-						<div className="rfw-onboarding-modal__header-actions">
+						<Stack align="center" gap="sm">
 							{ headerActions }
 							<Button
 								icon={ close }
@@ -150,10 +165,10 @@ const OnboardingModal = ( {
 								) }
 								onClick={ onRequestClose }
 							/>
-						</div>
-					</header>
+						</Stack>
+					</Stack>
 					{ children }
-				</div>
+				</Stack>
 			</div>
 		</Modal>
 	);
@@ -167,7 +182,13 @@ const OnboardingModal = ( {
  */
 const Content = ( { children } ) => (
 	<div className="rfw-onboarding-modal__content">
-		<div className="rfw-onboarding-modal__content-inner">{ children }</div>
+		<Stack
+			className="rfw-onboarding-modal__content-inner"
+			direction="column"
+			gap="xl"
+		>
+			{ children }
+		</Stack>
 	</div>
 );
 
@@ -178,7 +199,16 @@ const Content = ( { children } ) => (
  * @param {JSX.Element} props.children Buttons.
  */
 const Footer = ( { children } ) => (
-	<footer className="rfw-onboarding-modal__footer">{ children }</footer>
+	<Stack
+		className="rfw-onboarding-modal__footer"
+		align="center"
+		justify="flex-end"
+		gap="sm"
+		wrap="wrap"
+		render={ <footer /> }
+	>
+		{ children }
+	</Stack>
 );
 
 OnboardingModal.Content = Content;

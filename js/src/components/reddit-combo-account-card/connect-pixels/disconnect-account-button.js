@@ -41,7 +41,7 @@ const DisconnectPixelIdButton = ( { onDisconnected = noop } ) => {
 
 	return (
 		<AppButton
-			isTertiary
+			variant="link"
 			loading={ isDisconnecting }
 			text={ __(
 				'Or, connect to a different Pixel ID',

@@ -1,8 +1,4 @@
 .rfw-reddit-combo-account-card-wrapper {
-	display: flex;
-	flex-direction: column;
-	gap: var(--wpds-dimension-gap-lg);
-
 	// The Business, Ads account and Pixel rows are nested under the Reddit row,
 	// lined up with its text after the 40px logo.
 	> .rfw-account-card + .rfw-account-card,
@@ -20,12 +16,5 @@
 		> .rfw-account-card ~ .rfw-reddit-catalog-role-notice {
 			margin-inline-start: 0;
 		}
-	}
-}
-
-.rfw-reddit-combo-account-card--connected {
-	.rfw-reddit-combo-account-card__description-actions {
-		display: flex;
-		gap: var(--wpds-dimension-gap-lg);
 	}
 }

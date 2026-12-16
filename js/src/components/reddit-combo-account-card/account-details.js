@@ -2,6 +2,7 @@
  * External dependencies
  */
 import { __, sprintf } from '@wordpress/i18n';
+import { Text } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -47,7 +48,9 @@ const AccountDetails = () => {
 	return (
 		<div className="rfw-reddit-account-details">
 			{ details.map( ( detail ) => (
-				<p key={ detail }>{ detail }</p>
+				<Text key={ detail } render={ <p /> }>
+					{ detail }
+				</Text>
 			) ) }
 		</div>
 	);

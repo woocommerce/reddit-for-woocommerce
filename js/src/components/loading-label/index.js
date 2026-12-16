@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { Spinner } from '@woocommerce/components';
+import { Spinner, Stack } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -16,9 +16,9 @@ import './index.scss';
  */
 export default function LoadingLabel( { text } ) {
 	return (
-		<div className="rfw-loading-label">
-			<Spinner />
+		<Stack className="rfw-loading-label" align="center" gap="sm">
+			<Spinner color="currentColor" />
 			{ text }
-		</div>
+		</Stack>
 	);
 }

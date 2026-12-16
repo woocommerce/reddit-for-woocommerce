@@ -3,6 +3,7 @@
  */
 import { __ } from '@wordpress/i18n';
 import { useState, useEffect } from '@wordpress/element';
+import { Stack } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -106,7 +107,7 @@ const ConnectedRedditComboAccountCard = () => {
 		return <AppSpinner />;
 	}
 
-	const switchAccountButton = <SwitchAccountButton isTertiary />;
+	const switchAccountButton = <SwitchAccountButton />;
 
 	const getCardActions = () => {
 		if (
@@ -119,30 +120,30 @@ const ConnectedRedditComboAccountCard = () => {
 
 		if ( editMode ) {
 			return (
-				<div className="rfw-reddit-combo-account-card__description-actions">
+				<Stack gap="lg">
 					{ switchAccountButton }
-					<AppButton isTertiary onClick={ handleCancelClick }>
+					<AppButton variant="link" onClick={ handleCancelClick }>
 						{ __( 'Cancel', 'reddit-for-woocommerce' ) }
 					</AppButton>
-				</div>
+				</Stack>
 			);
 		}
 
 		// When not in edit mode, only show the edit button if clicking the
 		// button would change the visibility of the ConnectAds or ConnectBusiness cards.
 		return (
-			<div className="rfw-reddit-combo-account-card__description-actions">
+			<Stack gap="lg">
 				{ ( showConnectAds || ! canShowConnectAds ) &&
 				( showConnectBusiness || ! canShowConnectBusiness ) ? (
 					switchAccountButton
 				) : (
 					<AppButton
-						isTertiary
+						variant="link"
 						text={ __( 'Edit', 'reddit-for-woocommerce' ) }
 						onClick={ handleEditClick }
 					/>
 				) }
-			</div>
+			</Stack>
 		);
 	};
 
@@ -153,7 +154,11 @@ const ConnectedRedditComboAccountCard = () => {
 	const description = text || <AccountDetails />;
 
 	return (
-		<div className="rfw-reddit-combo-account-card-wrapper">
+		<Stack
+			className="rfw-reddit-combo-account-card-wrapper"
+			direction="column"
+			gap="lg"
+		>
 			<AccountCard
 				appearance={ APPEARANCE.REDDIT }
 				alignIcon="top"
@@ -173,7 +178,7 @@ const ConnectedRedditComboAccountCard = () => {
 			{ showConnectBusiness && <ConnectBusiness /> }
 			{ showConnectAds && <ConnectAds /> }
 			{ showCatalogRoleNotice && <CatalogRoleNotice /> }
-		</div>
+		</Stack>
 	);
 };
 

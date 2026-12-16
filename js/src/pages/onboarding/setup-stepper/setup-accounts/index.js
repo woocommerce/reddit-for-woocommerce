@@ -5,6 +5,7 @@ import { __ } from '@wordpress/i18n';
 import { noop } from 'lodash';
 import { getQuery } from '@woocommerce/navigation';
 import { useEffect, useState } from '@wordpress/element';
+import { Stack } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -22,7 +23,6 @@ import useRedditBusinessAccount from '~/hooks/useRedditBusinessAccount';
 import useRedditPixelId from '~/hooks/useRedditPixelId';
 import { useAppDispatch } from '~/data';
 import useRedditAccountConfig from '~/hooks/useRedditAccountConfig';
-import './index.scss';
 
 /**
  * Clicking on the "Continue" button to complete the onboarding process.
@@ -113,12 +113,12 @@ const SetupAccounts = ( props ) => {
 							'reddit-for-woocommerce'
 						) }
 					</TitledCard.Description>
-					<div className="rfw-setup-accounts__list">
+					<Stack direction="column" gap="xl">
 						<WPComAccountCard jetpack={ jetpack } />
 						<RedditComboAccountCard
 							disabled={ ! isJetpackActive }
 						/>
-					</div>
+					</Stack>
 				</TitledCard>
 			</OnboardingModal.Content>
 

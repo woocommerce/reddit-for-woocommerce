@@ -2,14 +2,13 @@
  * External dependencies
  */
 import { __ } from '@wordpress/i18n';
-import { Notice } from '@wordpress/ui';
+import { Notice, Stack } from '@wordpress/ui';
 
 /**
  * Internal dependencies
  */
 import TitledCard from '~/components/titled-card';
 import BudgetSetup from '../budget-setup';
-import './index.scss';
 
 /**
  * Renders a card for setting up the campaign budget.
@@ -20,7 +19,7 @@ const BudgetSection = () => {
 			className="rfw-budget-section"
 			title={ __( 'Set your budget', 'reddit-for-woocommerce' ) }
 		>
-			<div className="rfw-budget-section__intro">
+			<Stack direction="column" gap="xs">
 				<TitledCard.RowTitle>
 					{ __( 'Average daily budget', 'reddit-for-woocommerce' ) }
 				</TitledCard.RowTitle>
@@ -30,7 +29,7 @@ const BudgetSection = () => {
 						'reddit-for-woocommerce'
 					) }
 				</TitledCard.Description>
-			</div>
+			</Stack>
 
 			<BudgetSetup />
 

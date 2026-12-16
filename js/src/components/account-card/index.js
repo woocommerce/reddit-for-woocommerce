@@ -3,6 +3,7 @@
  */
 import { __ } from '@wordpress/i18n';
 import classnames from 'classnames';
+import { Stack, Text } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -111,21 +112,38 @@ export default function AccountCard( {
 		<div className={ cardClassName } { ...restProps }>
 			<div className="rfw-account-card__body-layout">
 				{ icon && <div className={ iconClassName }>{ icon }</div> }
-				<div className="rfw-account-card__subject">
+				<Stack
+					className="rfw-account-card__subject"
+					direction="column"
+					gap="xs"
+				>
 					{ title && (
-						<h3 className="rfw-account-card__title">{ title }</h3>
+						<Text
+							className="rfw-account-card__title"
+							variant="heading-md"
+							render={ <h3 /> }
+						>
+							{ title }
+						</Text>
 					) }
 					{ description && (
-						<div className="rfw-account-card__description">
+						<Text
+							className="rfw-account-card__description"
+							render={ <div /> }
+						>
 							{ description }
-						</div>
+						</Text>
 					) }
 					{ helper && (
-						<div className="rfw-account-card__helper">
+						<Text
+							className="rfw-account-card__helper"
+							variant="body-sm"
+							render={ <div /> }
+						>
 							{ helper }
-						</div>
+						</Text>
 					) }
-				</div>
+				</Stack>
 				{ detail && (
 					<div className="rfw-account-card__detail">{ detail }</div>
 				) }

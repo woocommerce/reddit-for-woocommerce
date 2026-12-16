@@ -3,6 +3,7 @@
  */
 import { __ } from '@wordpress/i18n';
 import { megaphone, tag, Icon } from '@wordpress/icons';
+import { Stack } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -42,11 +43,19 @@ function FeatureList() {
 
 	return (
 		<div className="rfw-paid-ads-features-section__feature-info">
-			<ul className="rfw-paid-ads-feature-list">
+			<Stack
+				className="rfw-paid-ads-feature-list"
+				direction="column"
+				gap="lg"
+				render={ <ul /> }
+			>
 				{ options.map( ( option ) => (
-					<li
+					<Stack
 						key={ option.title }
 						className="rfw-paid-ads-feature-list-item"
+						align="flex-start"
+						gap="md"
+						render={ <li /> }
 					>
 						<Icon
 							className="rfw-paid-ads-feature-list-icon"
@@ -61,9 +70,9 @@ function FeatureList() {
 								{ option.description }
 							</TitledCard.Description>
 						</div>
-					</li>
+					</Stack>
 				) ) }
-			</ul>
+			</Stack>
 			<img
 				className="rfw-paid-ads-feature-mobile-view-image"
 				src={ mobileViewUrl }
@@ -92,7 +101,7 @@ export default function PaidAdsFeaturesSection() {
 				) }
 			</TitledCard.Description>
 
-			<div className="rfw-paid-ads-features-section__intro">
+			<Stack direction="column" gap="xs">
 				<TitledCard.RowTitle>
 					{ __(
 						'Use Dynamic Ads to promote products',
@@ -105,7 +114,7 @@ export default function PaidAdsFeaturesSection() {
 						'reddit-for-woocommerce'
 					) }
 				</TitledCard.Description>
-			</div>
+			</Stack>
 
 			<FeatureList />
 			<FreeAdCredit />

@@ -41,7 +41,7 @@ const DisconnectAccountButton = ( { onDisconnected = noop } ) => {
 
 	return (
 		<AppButton
-			isTertiary
+			variant="link"
 			loading={ isDisconnecting }
 			text={ __(
 				'Or, connect to a different Ads account',

@@ -54,38 +54,15 @@
 	&__actions {
 		grid-area: 3/2/auto/span 2;
 		margin-block-start: var(--wpds-dimension-gap-sm);
-
-		// Line up the text buttons with the account details above them.
-		.components-button.is-tertiary {
-			padding-inline: 0;
-		}
 	}
 
-	&__title {
-		color: var(--wpds-color-foreground-content-neutral);
-		font-size: var(--wpds-typography-font-size-md);
-		font-weight: var(--wpds-typography-font-weight-emphasis);
-		line-height: var(--wpds-typography-line-height-md);
-		margin: 0;
-	}
-
-	&__description {
-		align-items: flex-start;
+	&__description,
+	&__helper {
 		color: var(--wpds-color-foreground-content-neutral-weak);
-		display: flex;
-		flex-direction: column;
-		gap: var(--wpds-dimension-gap-xs);
-
-		> p {
-			margin: 0;
-		}
 	}
 
 	&__helper {
-		color: var(--wpds-color-foreground-content-neutral-weak);
-		font-size: wpVariables.$helptext-font-size;
 		font-style: italic;
-		margin-block-start: var(--wpds-dimension-gap-xs);
 	}
 
 	.components-notice.is-error {
