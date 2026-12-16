@@ -1,16 +1,11 @@
 .rfw-settings {
 	.rfw-settings__cards {
-		display: flex;
-		flex-direction: column;
-		gap: var(--wpds-dimension-gap-xl);
 		margin-block: var(--wpds-dimension-gap-xl);
 		margin-inline: auto;
 		max-inline-size: 720px;
 	}
 
 	.rfw-settings__loading {
-		display: flex;
-		justify-content: center;
 		padding-block: var(--wpds-dimension-padding-3xl);
 	}
 
@@ -20,21 +15,12 @@
 		margin-inline-start: calc(var(--wpds-dimension-size-2xs) * 2 + var(--wpds-dimension-gap-sm));
 	}
 
-	.rfw-linked-accounts__account {
-		align-items: flex-start;
-		display: flex;
-		gap: var(--wpds-dimension-gap-lg);
-	}
-
 	.rfw-linked-accounts__logo {
 		flex-shrink: 0;
 	}
 
 	.rfw-linked-accounts__details {
-		display: flex;
 		flex: 1;
-		flex-direction: column;
-		gap: var(--wpds-dimension-gap-xs);
 		min-inline-size: 0;
 	}
 }

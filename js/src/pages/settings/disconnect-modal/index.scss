@@ -2,9 +2,4 @@
 	@include wpMixins.break-small {
 		max-inline-size: variables.$rfw-width-large;
 	}
-
-	.components-base-control {
-		margin-block: var(--main-gap) var(--large-gap);
-		margin-inline: 0;
-	}
 }

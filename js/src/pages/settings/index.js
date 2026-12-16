@@ -4,7 +4,7 @@
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef } from '@wordpress/element';
 import { getHistory, getQuery } from '@woocommerce/navigation';
-import { Spinner } from '@wordpress/ui';
+import { Spinner, Stack } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -78,21 +78,26 @@ const Settings = () => {
 			{ isOnboardingSuccessModalOpen && <OnboardingSuccessModal /> }
 
 			{ isReady ? (
-				<div className="rfw-settings__cards">
+				<Stack
+					className="rfw-settings__cards"
+					direction="column"
+					gap="xl"
+				>
 					<ProductCatalog />
 					<RedditAds />
 					<DataSharing />
 					<LinkedAccounts />
 					<FaqsCard />
-				</div>
+				</Stack>
 			) : (
-				<div
+				<Stack
 					className="rfw-settings__loading"
+					justify="center"
 					role="status"
 					aria-label={ __( 'Loading…', 'reddit-for-woocommerce' ) }
 				>
 					<Spinner />
-				</div>
+				</Stack>
 			) }
 		</div>
 	);

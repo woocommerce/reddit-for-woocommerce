@@ -3,7 +3,7 @@
  */
 import { __ } from '@wordpress/i18n';
 import { createInterpolateElement } from '@wordpress/element';
-import { Link } from '@woocommerce/components';
+import { Link } from '@wordpress/ui';
 
 export const faqItems = [
 	{
@@ -71,14 +71,7 @@ export const faqItems = [
 			),
 			{
 				strong: <strong />,
-				adsLink: (
-					<Link
-						href="https://ads.reddit.com/"
-						target="_blank"
-						rel="noopener noreferrer"
-						external
-					/>
-				),
+				adsLink: <Link href="https://ads.reddit.com/" openInNewTab />,
 			}
 		),
 	},
