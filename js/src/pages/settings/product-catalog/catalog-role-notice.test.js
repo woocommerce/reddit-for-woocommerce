@@ -73,6 +73,33 @@ describe( 'CatalogRoleNotice', () => {
 		).not.toBeInTheDocument();
 	} );
 
+	it( 'links to the Reddit members page when the account lacks the catalog role', () => {
+		useRedditAccountConfig.mockReturnValue( {
+			...baseAccountConfig,
+			catalog_error: 'PERMISSION_ERROR',
+		} );
+
+		render( <CatalogRoleNotice /> );
+
+		expect( screen.getByRole( 'link', { name: /here/ } ) ).toHaveAttribute(
+			'href',
+			'https://ads.reddit.com/business/biz_123/members'
+		);
+	} );
+
+	it( 'warns that replacing the existing catalog can not be undone', () => {
+		useRedditAccountConfig.mockReturnValue( {
+			...baseAccountConfig,
+			catalog_error: 'CATALOG_ALREADY_EXISTS',
+		} );
+
+		const { container } = render( <CatalogRoleNotice /> );
+
+		expect(
+			within( container ).getByText( /this can not be undone/i )
+		).toBeInTheDocument();
+	} );
+
 	it.each( [
 		[ 'the currency is unsupported', false, false ],
 		[ 'the catalog is being created', true, true ],
