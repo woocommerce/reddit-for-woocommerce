@@ -31,7 +31,10 @@ const SettingsCard = ( { title, actions, className, children } ) => {
 				<Card.Title render={ <h2 /> }>{ title }</Card.Title>
 				{ actions }
 			</Card.Header>
-			<Card.Content className="rfw-settings-card__content">
+			<Card.Content
+				className="rfw-settings-card__content"
+				render={ <Stack direction="column" gap="lg" /> }
+			>
 				{ children }
 			</Card.Content>
 		</Card.Root>
@@ -61,7 +64,7 @@ const Description = ( { children, className } ) => (
  * @param {JSX.Element} props.children Text content.
  */
 const RowTitle = ( { children } ) => (
-	<Text render={ <p /> } className="rfw-settings-card__row-title">
+	<Text variant="heading-md" render={ <p /> }>
 		{ children }
 	</Text>
 );
@@ -76,15 +79,21 @@ const RowTitle = ( { children } ) => (
  * @param {JSX.Element} [props.action] Content on the right side.
  */
 const Row = ( { title, description, action } ) => (
-	<div className="rfw-settings-card__row">
-		<div className="rfw-settings-card__row-text">
+	<Stack align="center" gap="lg" wrap="wrap">
+		<Stack
+			className="rfw-settings-card__row-text"
+			direction="column"
+			gap="xs"
+		>
 			{ title && <RowTitle>{ title }</RowTitle> }
 			{ description && <Description>{ description }</Description> }
-		</div>
+		</Stack>
 		{ action && (
-			<div className="rfw-settings-card__row-action">{ action }</div>
+			<Stack gap="sm" wrap="wrap">
+				{ action }
+			</Stack>
 		) }
-	</div>
+	</Stack>
 );
 
 SettingsCard.Description = Description;

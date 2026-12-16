@@ -2,8 +2,8 @@
  * External dependencies
  */
 import { __ } from '@wordpress/i18n';
-import { CheckboxControl } from '@wordpress/components';
 import { useState } from '@wordpress/element';
+import { CheckboxControl, Stack, Text } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -93,21 +93,23 @@ export default function ConfirmModal( {
 			] }
 			onRequestClose={ handleRequestClose }
 		>
-			<p>
-				{ __(
-					"Your product catalog will be deleted from Reddit, and campaigns created from WooCommerce will be archived. Your store stops sending conversion data to Reddit. This can't be undone.",
-					'reddit-for-woocommerce'
-				) }
-			</p>
-			<CheckboxControl
-				label={ __(
-					"I understand this can't be undone.",
-					'reddit-for-woocommerce'
-				) }
-				checked={ isAgreed }
-				disabled={ isDisconnecting }
-				onChange={ setAgreed }
-			/>
+			<Stack direction="column" gap="xl">
+				<Text render={ <p /> }>
+					{ __(
+						"Your product catalog will be deleted from Reddit, and campaigns created from WooCommerce will be archived. Your store stops sending conversion data to Reddit. This can't be undone.",
+						'reddit-for-woocommerce'
+					) }
+				</Text>
+				<CheckboxControl
+					label={ __(
+						"I understand this can't be undone.",
+						'reddit-for-woocommerce'
+					) }
+					checked={ isAgreed }
+					disabled={ isDisconnecting }
+					onCheckedChange={ setAgreed }
+				/>
+			</Stack>
 		</AppModal>
 	);
 }

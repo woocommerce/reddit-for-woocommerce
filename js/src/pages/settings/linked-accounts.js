@@ -5,7 +5,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import { DropdownMenu, MenuGroup, MenuItem } from '@wordpress/components';
 import { moreVertical } from '@wordpress/icons';
-import { Badge, Text } from '@wordpress/ui';
+import { Badge, Stack, Text } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -115,7 +115,7 @@ export default function LinkedAccounts() {
 				) }
 			</SettingsCard.Description>
 
-			<div className="rfw-linked-accounts__account">
+			<Stack align="flex-start" gap="lg">
 				<img
 					className="rfw-linked-accounts__logo"
 					src={ redditLogoURL }
@@ -123,7 +123,11 @@ export default function LinkedAccounts() {
 					width="40"
 					height="40"
 				/>
-				<div className="rfw-linked-accounts__details">
+				<Stack
+					className="rfw-linked-accounts__details"
+					direction="column"
+					gap="xs"
+				>
 					<SettingsCard.RowTitle>
 						{ __( 'Reddit', 'reddit-for-woocommerce' ) }
 					</SettingsCard.RowTitle>
@@ -132,11 +136,11 @@ export default function LinkedAccounts() {
 							{ detail }
 						</Text>
 					) ) }
-				</div>
+				</Stack>
 				<Badge intent="stable">
 					{ __( 'Connected', 'reddit-for-woocommerce' ) }
 				</Badge>
-			</div>
+			</Stack>
 		</SettingsCard>
 	);
 }

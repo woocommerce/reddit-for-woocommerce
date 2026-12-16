@@ -2,7 +2,7 @@
  * External dependencies
  */
 import { __ } from '@wordpress/i18n';
-import { Card, Collapsible, CollapsibleCard } from '@wordpress/ui';
+import { Card, Collapsible, CollapsibleCard, Text } from '@wordpress/ui';
 import { chevronDown, Icon } from '@wordpress/icons';
 
 /**
@@ -53,12 +53,12 @@ const Faqs = () => {
 								} );
 							} }
 						>
-							<h3 className="rfw-settings-faqs__heading">
+							<Text variant="heading-md" render={ <h3 /> }>
 								<Collapsible.Trigger className="rfw-settings-faqs__question">
 									<span>{ question }</span>
 									<Icon icon={ chevronDown } size={ 24 } />
 								</Collapsible.Trigger>
-							</h3>
+							</Text>
 							<Collapsible.Panel className="rfw-settings-faqs__answer">
 								{ answer }
 							</Collapsible.Panel>

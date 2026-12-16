@@ -98,10 +98,5 @@
     "wpds/use-recommended-components": {
       "count": 2
     }
-  },
-  "js/src/pages/settings/disconnect-modal/confirm-modal.js": {
-    "wpds/use-recommended-components": {
-      "count": 1
-    }
   }
 }

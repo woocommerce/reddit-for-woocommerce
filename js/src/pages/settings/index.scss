@@ -1,33 +1,15 @@
 .rfw-settings {
 	.rfw-settings__cards {
-		display: flex;
-		flex-direction: column;
-		gap: var(--wpds-dimension-gap-xl);
 		margin-block: var(--wpds-dimension-gap-xl);
 		margin-inline: auto;
 		max-inline-size: 720px;
 	}
 
 	.rfw-settings__loading {
-		display: flex;
-		justify-content: center;
 		padding-block: var(--wpds-dimension-padding-3xl);
 	}
 
-	.rfw-settings-card {
-		h2 {
-			margin: 0;
-		}
-
-		p {
-			margin: 0;
-		}
-	}
-
 	.rfw-settings-card__content {
-		display: flex;
-		flex-direction: column;
-		gap: var(--wpds-dimension-gap-lg);
 		overflow-wrap: anywhere;
 	}
 
@@ -35,28 +17,8 @@
 		color: var(--wpds-color-foreground-content-neutral-weak);
 	}
 
-	.rfw-settings-card__row {
-		align-items: center;
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--wpds-dimension-gap-lg);
-	}
-
 	.rfw-settings-card__row-text {
-		display: flex;
 		flex: 1 1 320px;
-		flex-direction: column;
-		gap: var(--wpds-dimension-gap-xs);
-	}
-
-	.rfw-settings-card__row-title {
-		font-weight: var(--wpds-typography-font-weight-emphasis);
-	}
-
-	.rfw-settings-card__row-action {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--wpds-dimension-gap-sm);
 	}
 
 	// Line up the sharing options with the label of the toggle they depend on.
@@ -65,21 +27,12 @@
 		margin-inline-start: calc(var(--wpds-dimension-size-2xs) * 2 + var(--wpds-dimension-gap-sm));
 	}
 
-	.rfw-linked-accounts__account {
-		align-items: flex-start;
-		display: flex;
-		gap: var(--wpds-dimension-gap-lg);
-	}
-
 	.rfw-linked-accounts__logo {
 		flex-shrink: 0;
 	}
 
 	.rfw-linked-accounts__details {
-		display: flex;
 		flex: 1;
-		flex-direction: column;
-		gap: var(--wpds-dimension-gap-xs);
 		min-inline-size: 0;
 	}
 
@@ -95,11 +48,6 @@
 		}
 	}
 
-	.rfw-settings-faqs__heading {
-		font-size: inherit;
-		margin: 0;
-	}
-
 	.rfw-settings-faqs__question {
 		align-items: center;
 		background: none;
@@ -108,7 +56,6 @@
 		cursor: pointer;
 		display: flex;
 		font: inherit;
-		font-weight: var(--wpds-typography-font-weight-emphasis);
 		gap: var(--wpds-dimension-gap-sm);
 		inline-size: 100%;
 		justify-content: space-between;
@@ -119,7 +66,7 @@
 		svg {
 			fill: currentcolor;
 			flex-shrink: 0;
-			transition: transform 0.2s ease-out;
+			transition: transform var(--wpds-motion-duration-md) var(--wpds-motion-easing-subtle);
 		}
 
 		&[data-panel-open] svg {
