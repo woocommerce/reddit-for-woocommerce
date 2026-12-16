@@ -65,11 +65,6 @@
 		font-style: italic;
 	}
 
-	.components-notice.is-error {
-		background-color: #f8ebea;
-		margin: 0;
-	}
-
 	@media (max-width: wpBreakpoints.$break-small) {
 		&__body-layout {
 			align-items: flex-start;

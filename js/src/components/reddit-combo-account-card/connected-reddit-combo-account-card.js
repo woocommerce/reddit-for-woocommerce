@@ -165,10 +165,10 @@ const ConnectedRedditComboAccountCard = () => {
 				className="rfw-reddit-combo-account-card rfw-reddit-combo-account-card--connected rfw-reddit-combo-service-account-card--reddit"
 				description={ description }
 				actions={
-					<>
+					<Stack direction="column" gap="lg">
 						{ getCardActions() }
 						<CreateBusinessAccountNotice />
-					</>
+					</Stack>
 				}
 				helper={ subText }
 				indicator={ <Indicator showSpinner={ showSpinner } /> }

@@ -3,6 +3,7 @@
  */
 import { __, sprintf } from '@wordpress/i18n';
 import { createInterpolateElement } from '@wordpress/element';
+import { Link, Text } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -21,7 +22,7 @@ const UnsupportedCurrencyMessage = () => {
 	const supportedCurrencies = rfwData?.supportedCurrencies || [];
 
 	return (
-		<p>
+		<Text render={ <p /> }>
 			{ createInterpolateElement(
 				sprintf(
 					/* translators: %s: comma-separated list of supported currency codes */
@@ -33,14 +34,14 @@ const UnsupportedCurrencyMessage = () => {
 				),
 				{
 					link: (
-						// eslint-disable-next-line jsx-a11y/anchor-has-content
-						<a
+						<Link
+							tone="neutral"
 							href={ `${ adminUrl }admin.php?page=wc-settings&tab=general` }
 						/>
 					),
 				}
 			) }
-		</p>
+		</Text>
 	);
 };
 

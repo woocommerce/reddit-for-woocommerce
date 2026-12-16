@@ -4,11 +4,6 @@
       "count": 1
     }
   },
-  "js/src/components/app-notice/index.js": {
-    "wpds/use-recommended-components": {
-      "count": 1
-    }
-  },
   "js/src/components/app-select-control/index.js": {
     "wpds/use-recommended-components": {
       "count": 1

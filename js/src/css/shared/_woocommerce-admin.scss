@@ -1,15 +1,3 @@
-// additionalData in webpack.config.js is for entry points only. Partials still need to import the use manually.
-@use "@wordpress/base-styles/variables" as wpVariables;
-
-// rfw-admin-page is for scoping particular styles to WP/WC core components in a SFW admin page.
-// If a style is expected to apply to a WC core component as its base style across SFW admin pages,
-// it's preferred to add them here.
-.rfw-admin-page {
-	.components-notice:not(.app-notice) {
-		margin-block-end: wpVariables.$grid-unit-15;
-	}
-}
-
 // compatibility-code "WC >= 7.3" -- adding margin in the first question label.
 .wp-admin .woocommerce-customer-effort-score__intro {
 	margin-block-end: 1em;

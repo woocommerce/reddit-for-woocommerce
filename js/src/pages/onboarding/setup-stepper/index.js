@@ -29,7 +29,7 @@ const SetupStepper = () => {
 		return (
 			<SetupModal currentStep={ STEP_NAME_KEY_MAP.accounts }>
 				<OnboardingModal.Content>
-					<AppNotice status="warning" isDismissible={ false }>
+					<AppNotice intent="warning">
 						<UnsupportedCurrencyMessage />
 					</AppNotice>
 				</OnboardingModal.Content>

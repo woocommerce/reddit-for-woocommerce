@@ -10,7 +10,6 @@ import { createInterpolateElement } from '@wordpress/element';
 import AppNotice from '~/components/app-notice';
 import CreateBusinessAccountButton from '~/components/create-business-account-button';
 import useExistingBusinessAccounts from '~/hooks/useExistingBusinessAccounts';
-import './create-business-account-notice.scss';
 
 /**
  * React component that displays a warning notice and a button to create a Reddit Business Account
@@ -28,22 +27,19 @@ const CreateBusinessAccountNotice = () => {
 
 	return (
 		<AppNotice
-			status="warning"
-			isDismissible={ false }
+			intent="warning"
 			className="rfw-reddit-create-business-account-notice"
+			actions={ <CreateBusinessAccountButton variant="primary" /> }
 		>
-			<p>
-				{ createInterpolateElement(
-					__(
-						"We couldn't find a Reddit Business Account. Create one, then come back and click <strong>Connect to a different Reddit account</strong> to link it.",
-						'reddit-for-woocommerce'
-					),
-					{
-						strong: <strong />,
-					}
-				) }
-			</p>
-			<CreateBusinessAccountButton isPrimary />
+			{ createInterpolateElement(
+				__(
+					"We couldn't find a Reddit Business Account. Create one, then come back and click <strong>Connect to a different Reddit account</strong> to link it.",
+					'reddit-for-woocommerce'
+				),
+				{
+					strong: <strong />,
+				}
+			) }
 		</AppNotice>
 	);
 };
