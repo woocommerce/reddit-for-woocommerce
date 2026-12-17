@@ -36,7 +36,7 @@ class JetpackAuthenticator {
 	 * Initializes the Jetpack connection manager used to retrieve access tokens.
 	 */
 	public function __construct() {
-		$this->manager = new Manager( Config::PLUGIN_SLUG );
+		$this->manager = new Manager( Config::JETPACK_CONNECTION_SLUG );
 	}
 
 	/**

@@ -112,7 +112,7 @@ add_action(
 		( new JetpackConfig() )->ensure(
 			'connection',
 			array(
-				'slug' => Config::PLUGIN_SLUG,
+				'slug' => Config::JETPACK_CONNECTION_SLUG,
 				// Cannot use __() here, it would load translations too early.
 				'name' => 'Reddit for WooCommerce',
 			)
@@ -129,7 +129,7 @@ add_action(
 			return;
 		}
 
-		$plugin = ( new JetpackConnectionManager( Config::PLUGIN_SLUG ) )->get_plugin();
+		$plugin = ( new JetpackConnectionManager( Config::JETPACK_CONNECTION_SLUG ) )->get_plugin();
 
 		if ( $plugin ) {
 			$plugin->add( __( 'Reddit for WooCommerce', 'reddit-for-woocommerce' ) );
