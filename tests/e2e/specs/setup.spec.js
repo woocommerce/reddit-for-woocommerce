@@ -8,6 +8,7 @@ import { test, expect } from '@playwright/test';
  */
 import SetupPage from '../utils/pages/setup.js';
 import ElementLocators from '../utils/element-locators.js';
+import { businesses, connectedConfigPayload } from '../utils/mockPayloads.js';
 
 /**
  * @type {import('../utils/pages/setup.js').default} setupPage
@@ -94,6 +95,42 @@ test.describe( 'Merchant Onboarding', () => {
 		const newPage = await newPagePromise;
 		await newPage.waitForLoadState();
 		await expect( newPage.title() ).resolves.toContain( 'Reddit Ads' );
+	} );
+
+	test( 'Shows a busy button alongside the email while connecting a Reddit business', async () => {
+		const email = 'merchant@example.com';
+		await setupPage.mockJetpackConnected();
+		await setupPage.mockRedditConnection( { status: 'connected', email } );
+		await setupPage.mockOnboardingSetup( {
+			status: 'incomplete',
+			step: 'accounts',
+		} );
+		await setupPage.mockRedditAccount( {} );
+		await setupPage.mockRedditBusiness( businesses.slice( 0, 1 ) );
+		await setupPage.mockRedditAdAccounts( [] );
+		await setupPage.mockRedditPixels( [] );
+		const connection = setupPage.withFulfillDeferred();
+		await connection.fulfillRequest(
+			/\/wc\/rfw\/reddit\/config\b/,
+			connectedConfigPayload,
+			200,
+			[ 'POST' ]
+		);
+
+		try {
+			await setupPage.goto();
+			const redditCard = locator.getRedditAccountCard();
+			await expect(
+				redditCard.getByRole( 'button', { name: 'Connecting' } )
+			).toBeDisabled();
+			await expect( redditCard.getByText( email ) ).toBeVisible();
+			await expect(
+				redditCard.getByText( 'Connecting business account…' )
+			).toHaveCount( 0 );
+		} finally {
+			connection.continueFulfill();
+		}
+		await expect( locator.getRedditConnectedLabel() ).toBeVisible();
 	} );
 
 	test( 'Reddit connected card state', async () => {

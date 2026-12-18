@@ -6,11 +6,7 @@ import { __ } from '@wordpress/i18n';
 /**
  * Internal dependencies
  */
-import {
-	CONNECTING_ADS_ACCOUNT,
-	CONNECTING_BUSINESS_ACCOUNT,
-	CONNECTING_PIXEL_ID,
-} from '~/constants';
+import { CONNECTING_ADS_ACCOUNT, CONNECTING_PIXEL_ID } from '~/constants';
 
 /**
  * Account connection in progress description.
@@ -24,14 +20,6 @@ const getAccountConnectionTexts = ( connectingWhich ) => {
 	switch ( connectingWhich ) {
 		case CONNECTING_ADS_ACCOUNT:
 			text = __( 'Connecting ads account…', 'reddit-for-woocommerce' );
-			subText = '';
-			break;
-
-		case CONNECTING_BUSINESS_ACCOUNT:
-			text = __(
-				'Connecting business account…',
-				'reddit-for-woocommerce'
-			);
 			subText = '';
 			break;
 
