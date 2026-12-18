@@ -3,12 +3,13 @@
  */
 import { __ } from '@wordpress/i18n';
 import { createInterpolateElement } from '@wordpress/element';
+import { Notice } from '@wordpress/ui';
 
 /**
  * Internal dependencies
  */
 import AppNotice from '~/components/app-notice';
-import CreateBusinessAccountButton from '~/components/create-business-account-button';
+import { REDDIT_BUSINESS_REGISTRATION_URL } from '~/constants';
 import useExistingBusinessAccounts from '~/hooks/useExistingBusinessAccounts';
 
 /**
@@ -28,7 +29,19 @@ const CreateBusinessAccountNotice = () => {
 	return (
 		<AppNotice
 			intent="warning"
-			actions={ <CreateBusinessAccountButton variant="primary" /> }
+			actions={
+				<Notice.ActionButtonLink
+					variant="solid"
+					href={ REDDIT_BUSINESS_REGISTRATION_URL }
+					openInNewTab
+					rel="noopener noreferrer"
+				>
+					{ __(
+						'Create Business Account',
+						'reddit-for-woocommerce'
+					) }
+				</Notice.ActionButtonLink>
+			}
 		>
 			{ createInterpolateElement(
 				__(

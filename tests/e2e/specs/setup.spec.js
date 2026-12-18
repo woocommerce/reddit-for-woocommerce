@@ -77,7 +77,15 @@ test.describe( 'Merchant Onboarding', () => {
 		expect( page.url() ).toMatch( `${ baseURL }/reddit_auth_url` );
 	} );
 
-	test( 'Reddit display button to create business', async () => {
+	test( 'Opens Reddit registration from the no-business notice', async () => {
+		const registrationUrl = 'https://accounts.reddit.com/adsregister';
+		await page
+			.context()
+			.route(
+				registrationUrl,
+				( route ) => route.fulfill( { body: 'Reddit registration' } ),
+				{ times: 1 }
+			);
 		await setupPage.mockJetpackConnected();
 		await setupPage.mockRedditConnection( { status: 'connected' } );
 		await setupPage.mockRedditAccount( {} );
@@ -85,16 +93,17 @@ test.describe( 'Merchant Onboarding', () => {
 		await setupPage.mockRedditAdAccounts( [] );
 		await setupPage.mockRedditPixels( [] );
 		await setupPage.goto();
-		await expect( locator.getCreateBusinessButton() ).toBeVisible();
-		await expect( locator.getCreateBusinessButton() ).toContainText(
-			'Create Business Account'
-		);
 
+		const createBusinessLink = locator.getCreateBusinessLink();
+		await expect( createBusinessLink ).toHaveAttribute(
+			'href',
+			registrationUrl
+		);
 		const newPagePromise = page.waitForEvent( 'popup' );
-		await locator.getCreateBusinessButton().click();
+		await createBusinessLink.click();
 		const newPage = await newPagePromise;
-		await newPage.waitForLoadState();
-		await expect( newPage.title() ).resolves.toContain( 'Reddit Ads' );
+		await expect( newPage ).toHaveURL( registrationUrl );
+		await newPage.close();
 	} );
 
 	test( 'Shows a busy button alongside the email while connecting a Reddit business', async () => {
