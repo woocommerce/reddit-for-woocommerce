@@ -25,6 +25,7 @@
 		"@woocommerce/navigation": "^9.0.0",
 		"@woocommerce/number": "^2.6.0",
 		"@woocommerce/tracks": "^1.5.1",
+		"@wordpress/a11y": "^4.33.1",
 		"@wordpress/admin-ui": "3.3.0",
 		"@wordpress/api-fetch": "^7.33.1",
 		"@wordpress/base-styles": "^6.9.1",

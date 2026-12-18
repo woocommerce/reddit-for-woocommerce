@@ -13,6 +13,9 @@ export const REDDIT_ACCOUNT_STATUS = {
 	DISCONNECTED: 'disconnected',
 };
 
+export const REDDIT_BUSINESS_REGISTRATION_URL =
+	'https://accounts.reddit.com/adsregister';
+
 export const SETUP_STATUS = {
 	CONNECTED: 'connected',
 	DISCONNECTED: 'disconnected',

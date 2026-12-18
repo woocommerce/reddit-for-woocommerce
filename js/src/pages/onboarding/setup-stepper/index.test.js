@@ -16,6 +16,10 @@ jest.mock( './saved-setup-stepper', () => () => (
 	<div data-testid="saved-setup-stepper" />
 ) );
 
+jest.mock( './setup-modal', () => ( { children } ) => (
+	<div data-testid="setup-modal">{ children }</div>
+) );
+
 describe( 'SetupStepper', () => {
 	it( 'renders a blocking notice instead of the stepper when the currency is unsupported', () => {
 		useSetup.mockReturnValue( {

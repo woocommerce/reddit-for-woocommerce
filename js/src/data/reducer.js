@@ -127,7 +127,18 @@ const reducer = ( state, action ) => {
 		}
 
 		case TYPES.DISCONNECT_ACCOUNTS_REDDIT: {
-			return setIn( state, 'accounts.reddit', null );
+			// Disconnecting deletes the onboarding status and step on the server, so reset
+			// them to the server defaults here too. Otherwise the onboarding page, which
+			// Settings redirects to as soon as the account is gone, would open on the
+			// stale step before the page reloads.
+			return chainState( state )
+				.setIn( 'accounts.reddit', null )
+				.setIn( 'setup', {
+					...state.setup,
+					status: 'incomplete',
+					step: 'accounts',
+				} )
+				.end();
 		}
 
 		case TYPES.RECEIVE_EXISTING_ADS_ACCOUNTS: {

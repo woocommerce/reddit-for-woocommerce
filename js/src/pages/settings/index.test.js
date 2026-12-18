@@ -44,7 +44,7 @@ jest.mock( './product-catalog', () => {
 jest.mock( './reddit-ads', () => () => <div>Reddit Ads card</div> );
 jest.mock( './data-sharing', () => () => <div>Data sharing card</div> );
 jest.mock( './linked-accounts', () => () => <div>Connection card</div> );
-jest.mock( './faqs', () => () => <div>FAQ card</div> );
+jest.mock( '~/components/faqs-card', () => () => <div>FAQ card</div> );
 
 const CARDS = [
 	'Product catalog card',
@@ -138,6 +138,17 @@ describe( 'Settings', () => {
 		mockResolution( { isConnected: false } );
 		rerender( <Settings /> );
 		expect( getHistory().replace ).toHaveBeenCalledTimes( 1 );
+	} );
+
+	it( 'does not redirect to onboarding when the account is disconnected from this page', () => {
+		// Disconnecting sends the merchant to Marketing > Overview instead, and an
+		// onboarding redirect here would flash the setup modal before that page loads.
+		mockResolution();
+		const { rerender } = render( <Settings /> );
+
+		mockResolution( { isConnected: false } );
+		rerender( <Settings /> );
+		expect( getHistory().replace ).not.toHaveBeenCalled();
 	} );
 
 	it( 'opens the onboarding success modal with `onboarding=success`', () => {

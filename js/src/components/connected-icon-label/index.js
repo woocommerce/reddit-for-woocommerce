@@ -3,28 +3,22 @@
  */
 import classnames from 'classnames';
 import { __ } from '@wordpress/i18n';
-import { Flex, FlexItem } from '@wordpress/components';
-import GridiconCheckmarkCircle from 'gridicons/dist/checkmark-circle';
+import { Badge } from '@wordpress/ui';
 
 /**
- * Internal dependencies
+ * Renders a "Connected" badge for a connected account.
+ *
+ * @param {Object} props React props.
+ * @param {string} [props.className] Additional CSS class name to be appended.
  */
-import './index.scss';
-
-const ConnectedIconLabel = ( props ) => {
-	const { className } = props;
-
+const ConnectedIconLabel = ( { className } ) => {
 	return (
-		<Flex
+		<Badge
+			intent="stable"
 			className={ classnames( 'rfw-connected-icon-label', className ) }
-			align="center"
-			gap={ 1 }
 		>
-			<FlexItem>
-				<GridiconCheckmarkCircle />
-			</FlexItem>
-			<FlexItem>{ __( 'Connected', 'reddit-for-woocommerce' ) }</FlexItem>
-		</Flex>
+			{ __( 'Connected', 'reddit-for-woocommerce' ) }
+		</Badge>
 	);
 };
 

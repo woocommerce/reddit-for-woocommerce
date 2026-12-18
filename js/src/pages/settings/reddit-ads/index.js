@@ -10,7 +10,7 @@ import useAdminUrl from '~/hooks/useAdminUrl';
 import { getOnboardingUrl } from '~/utils/urls';
 import useSettings from '~/hooks/useSettings';
 import AppButton from '~/components/app-button';
-import SettingsCard from '../settings-card';
+import TitledCard from '~/components/titled-card';
 
 /**
  * Clicking on the button to create a campaign on the Reddit Ads manager.
@@ -114,15 +114,15 @@ const RedditAds = () => {
 	};
 
 	return (
-		<SettingsCard
+		<TitledCard
 			className="rfw-reddit-ads"
 			title={ __( 'Reddit Ads', 'reddit-for-woocommerce' ) }
 		>
-			<SettingsCard.Row
+			<TitledCard.Row
 				description={ getDescription() }
 				action={ getAction() }
 			/>
-		</SettingsCard>
+		</TitledCard>
 	);
 };
 

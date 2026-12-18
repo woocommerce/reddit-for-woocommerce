@@ -146,10 +146,6 @@ export default function SetupPaidAds() {
 			onSubmit={ handleSubmit }
 		>
 			<AdsCampaign
-				headerTitle={ __(
-					'Create a Reddit campaign to promote your products',
-					'reddit-for-woocommerce'
-				) }
 				continueButton={ createContinueButton }
 				skipButton={ createSkipButton }
 			/>

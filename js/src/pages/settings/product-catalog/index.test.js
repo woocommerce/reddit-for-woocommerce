@@ -73,8 +73,14 @@ describe( 'ProductCatalog', () => {
 
 		const notice = catalog
 			.getByText( missingFileMessage )
-			.closest( '.components-notice' );
-		expect( notice ).toHaveClass( 'is-error' );
+			.closest( '.rfw-app-notice' );
+		expect( notice ).toHaveClass(
+			'rfw-product-catalog__missing-file-notice'
+		);
+		expect( notice ).toHaveAttribute(
+			'data-wp-ui-notice-politeness',
+			'polite'
+		);
 		expect(
 			within( notice ).queryByRole( 'button' )
 		).not.toBeInTheDocument();

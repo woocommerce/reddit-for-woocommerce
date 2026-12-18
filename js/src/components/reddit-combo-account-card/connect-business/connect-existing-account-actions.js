@@ -39,7 +39,7 @@ const ConnectExistingAccountActions = ( {
 	const disabledButton = disabled || ! existingAccounts?.length;
 	return (
 		<AppButton
-			isTertiary
+			variant="link"
 			onClick={ onCreateNewClick }
 			disabled={ disabledButton }
 			{ ...restProps }

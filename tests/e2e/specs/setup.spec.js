@@ -8,6 +8,7 @@ import { test, expect } from '@playwright/test';
  */
 import SetupPage from '../utils/pages/setup.js';
 import ElementLocators from '../utils/element-locators.js';
+import { businesses, connectedConfigPayload } from '../utils/mockPayloads.js';
 
 /**
  * @type {import('../utils/pages/setup.js').default} setupPage
@@ -76,7 +77,15 @@ test.describe( 'Merchant Onboarding', () => {
 		expect( page.url() ).toMatch( `${ baseURL }/reddit_auth_url` );
 	} );
 
-	test( 'Reddit display button to create business', async () => {
+	test( 'Opens Reddit registration from the no-business notice', async () => {
+		const registrationUrl = 'https://accounts.reddit.com/adsregister';
+		await page
+			.context()
+			.route(
+				registrationUrl,
+				( route ) => route.fulfill( { body: 'Reddit registration' } ),
+				{ times: 1 }
+			);
 		await setupPage.mockJetpackConnected();
 		await setupPage.mockRedditConnection( { status: 'connected' } );
 		await setupPage.mockRedditAccount( {} );
@@ -84,16 +93,53 @@ test.describe( 'Merchant Onboarding', () => {
 		await setupPage.mockRedditAdAccounts( [] );
 		await setupPage.mockRedditPixels( [] );
 		await setupPage.goto();
-		await expect( locator.getCreateBusinessButton() ).toBeVisible();
-		await expect( locator.getCreateBusinessButton() ).toContainText(
-			'Create Business Account'
+
+		const createBusinessLink = locator.getCreateBusinessLink();
+		await expect( createBusinessLink ).toHaveAttribute(
+			'href',
+			registrationUrl
+		);
+		const newPagePromise = page.waitForEvent( 'popup' );
+		await createBusinessLink.click();
+		const newPage = await newPagePromise;
+		await expect( newPage ).toHaveURL( registrationUrl );
+		await newPage.close();
+	} );
+
+	test( 'Shows a busy button alongside the email while connecting a Reddit business', async () => {
+		const email = 'merchant@example.com';
+		await setupPage.mockJetpackConnected();
+		await setupPage.mockRedditConnection( { status: 'connected', email } );
+		await setupPage.mockOnboardingSetup( {
+			status: 'incomplete',
+			step: 'accounts',
+		} );
+		await setupPage.mockRedditAccount( {} );
+		await setupPage.mockRedditBusiness( businesses.slice( 0, 1 ) );
+		await setupPage.mockRedditAdAccounts( [] );
+		await setupPage.mockRedditPixels( [] );
+		const connection = setupPage.withFulfillDeferred();
+		await connection.fulfillRequest(
+			/\/wc\/rfw\/reddit\/config\b/,
+			connectedConfigPayload,
+			200,
+			[ 'POST' ]
 		);
 
-		const newPagePromise = page.waitForEvent( 'popup' );
-		await locator.getCreateBusinessButton().click();
-		const newPage = await newPagePromise;
-		await newPage.waitForLoadState();
-		await expect( newPage.title() ).resolves.toContain( 'Reddit Ads' );
+		try {
+			await setupPage.goto();
+			const redditCard = locator.getRedditAccountCard();
+			await expect(
+				redditCard.getByRole( 'button', { name: 'Connecting' } )
+			).toBeDisabled();
+			await expect( redditCard.getByText( email ) ).toBeVisible();
+			await expect(
+				redditCard.getByText( 'Connecting business account…' )
+			).toHaveCount( 0 );
+		} finally {
+			connection.continueFulfill();
+		}
+		await expect( locator.getRedditConnectedLabel() ).toBeVisible();
 	} );
 
 	test( 'Reddit connected card state', async () => {
@@ -129,7 +175,7 @@ test.describe( 'Merchant Onboarding', () => {
 			'Business: R4W Business'
 		);
 		await expect( locator.getRedditAccountCard() ).toContainText(
-			'Ads Account: R4W Ad Account (ad-account-def123)'
+			'Ads account: R4W Ad Account (ad-account-def123)'
 		);
 		await expect( locator.getRedditAccountCard() ).toContainText(
 			'Pixel ID: pixel-def123'
@@ -137,7 +183,8 @@ test.describe( 'Merchant Onboarding', () => {
 		await expect( locator.getRedditConnectedLabel() ).toBeVisible();
 	} );
 
-	test( 'Reddit card edit state', async () => {
+	test( 'Reddit card edit state on a narrow screen', async () => {
+		await page.setViewportSize( { width: 320, height: 720 } );
 		await setupPage.mockJetpackConnected();
 		await setupPage.mockRedditBusiness();
 		await setupPage.mockRedditAdAccounts();
@@ -154,7 +201,14 @@ test.describe( 'Merchant Onboarding', () => {
 		await expect(
 			locator.getConnectToDifferentBusinessButton()
 		).toBeVisible();
-		await expect( locator.getRedditCardCancelButton() ).toBeVisible();
+		await expect( locator.getRedditCardCancelButton() ).toBeInViewport( {
+			ratio: 1,
+		} );
+		await expect(
+			page.getByRole( 'button', {
+				name: 'Or, connect to a different Reddit account',
+			} )
+		).toBeInViewport( { ratio: 1 } );
 		await expect( locator.getRedditCardEditButton() ).not.toBeVisible();
 		await expect( locator.getRedditBusinessCard() ).toBeVisible();
 		await expect( locator.getRedditAdsAccountCard() ).toBeVisible();

@@ -3,12 +3,11 @@
  */
 import { __ } from '@wordpress/i18n';
 import classnames from 'classnames';
+import { Stack, Text } from '@wordpress/ui';
 
 /**
  * Internal dependencies
  */
-import Section from '~/components/section';
-import Subsection from '~/components/subsection';
 import redditLogoURL from '~/images/logo/reddit.svg';
 import wpLogoURL from '~/images/logo/wp.svg';
 import './index.scss';
@@ -24,23 +23,10 @@ export const APPEARANCE = {
 	REDDIT: 'reddit',
 };
 
-const redditLogo = (
-	<img
-		src={ redditLogoURL }
-		alt={ __( 'Reddit Logo', 'reddit-for-woocommerce' ) }
-		width="40"
-		height="40"
-	/>
-);
+// The logos are decorative, since the account title next to them names the service.
+const redditLogo = <img src={ redditLogoURL } alt="" width="40" height="40" />;
 
-const wpLogo = (
-	<img
-		src={ wpLogoURL }
-		alt={ __( 'WordPress.com Logo', 'reddit-for-woocommerce' ) }
-		width="40"
-		height="40"
-	/>
-);
+const wpLogo = <img src={ wpLogoURL } alt="" width="40" height="40" />;
 
 const appearanceDict = {
 	[ APPEARANCE.EMPTY ]: {},
@@ -66,7 +52,7 @@ const indicatorAlignStyleName = {
 };
 
 /**
- * Renders a Card component with account info and status.
+ * Renders a row with account info and status, meant to be listed inside a card.
  *
  * @param {Object} props React props.
  * @param {string} [props.className] Additional CSS class name to be appended.
@@ -86,7 +72,7 @@ const indicatorAlignStyleName = {
  * @param {boolean} [props.expandedDetail=false] Whether to expand the detail content.
  * @param {JSX.Element} [props.actions] Actions content below the card detail.
  * @param {Array<JSX.Element>} [props.children] Children to be rendered if needs more content within the card.
- * @param {Object} [props.restProps] Props to be forwarded to Section.Card.
+ * @param {Object} [props.restProps] Props to be forwarded to the row element.
  */
 export default function AccountCard( {
 	className,
@@ -123,45 +109,52 @@ export default function AccountCard( {
 	);
 
 	return (
-		<Section.Card className={ cardClassName } { ...restProps }>
-			<Section.Card.Body>
-				<div className="rfw-account-card__body-layout">
-					{ icon && <div className={ iconClassName }>{ icon }</div> }
-					<div className="rfw-account-card__subject">
-						{ title && (
-							<Subsection.Title className="rfw-account-card__title">
-								{ title }
-							</Subsection.Title>
-						) }
-						{ description && (
-							<div className="rfw-account-card__description">
-								{ description }
-							</div>
-						) }
-						{ helper && (
-							<div className="rfw-account-card__helper">
-								{ helper }
-							</div>
-						) }
-					</div>
-					{ detail && (
-						<div className="rfw-account-card__detail">
-							{ detail }
-						</div>
+		<div className={ cardClassName } { ...restProps }>
+			<div className="rfw-account-card__body-layout">
+				{ icon && <div className={ iconClassName }>{ icon }</div> }
+				<Stack
+					className="rfw-account-card__subject"
+					direction="column"
+					gap="xs"
+				>
+					{ title && (
+						<Text
+							className="rfw-account-card__title"
+							variant="heading-md"
+							render={ <h3 /> }
+						>
+							{ title }
+						</Text>
 					) }
-					{ indicator && (
-						<div className={ indicatorClassName }>
-							{ indicator }
-						</div>
+					{ description && (
+						<Text
+							className="rfw-account-card__description"
+							render={ <div /> }
+						>
+							{ description }
+						</Text>
 					) }
-					{ actions && (
-						<div className="rfw-account-card__actions">
-							{ actions }
-						</div>
+					{ helper && (
+						<Text
+							className="rfw-account-card__helper"
+							variant="body-sm"
+							render={ <div /> }
+						>
+							{ helper }
+						</Text>
 					) }
-				</div>
-			</Section.Card.Body>
+				</Stack>
+				{ detail && (
+					<div className="rfw-account-card__detail">{ detail }</div>
+				) }
+				{ indicator && (
+					<div className={ indicatorClassName }>{ indicator }</div>
+				) }
+				{ actions && (
+					<div className="rfw-account-card__actions">{ actions }</div>
+				) }
+			</div>
 			{ children }
-		</Section.Card>
+		</div>
 	);
 }

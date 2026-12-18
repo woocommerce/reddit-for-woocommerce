@@ -292,13 +292,13 @@ export default class ElementLocators {
 	}
 
 	/**
-	 * Get the Create Business Account button.
+	 * Get the Create Business Account link in the Reddit account card.
 	 *
-	 * @return {import('@playwright/test').Locator} The Create Business Account button.
+	 * @return {import('@playwright/test').Locator} The Create Business Account link.
 	 */
-	getCreateBusinessButton() {
-		return this.page.getByRole( 'button', {
-			name: 'Create Business Account',
-		} );
+	getCreateBusinessLink() {
+		return this.getRedditAccountCard()
+			.locator( '.rfw-app-notice' )
+			.getByRole( 'link', { name: /^Create Business Account/ } );
 	}
 }

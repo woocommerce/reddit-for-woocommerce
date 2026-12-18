@@ -9,6 +9,7 @@ import { useCallback } from '@wordpress/element';
  * Internal dependencies
  */
 import AppButton from '~/components/app-button';
+import { REDDIT_BUSINESS_REGISTRATION_URL } from '~/constants';
 
 /**
  * Renders a button that opens the Reddit Business Account registration page in a new tab.
@@ -25,7 +26,7 @@ const CreateBusinessAccountButton = ( {
 } ) => {
 	const handleOnClick = useCallback( () => {
 		window.open(
-			'https://accounts.reddit.com/adsregister',
+			REDDIT_BUSINESS_REGISTRATION_URL,
 			'_blank',
 			'noopener,noreferrer'
 		);

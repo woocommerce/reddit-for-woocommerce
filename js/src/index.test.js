@@ -16,11 +16,13 @@ describe( 'Admin page registration', () => {
 			( page ) => page.path === path
 		);
 
-	it( 'turns off the wc-admin header only on the Settings page, which renders its own', () => {
+	it( 'turns off the wc-admin header only on the Settings and onboarding pages, which render their own', () => {
 		expect( getPage( '/reddit/settings' ).layout ).toEqual( {
 			header: false,
 		} );
-		expect( getPage( '/reddit/setup' ).layout ).toBeUndefined();
+		expect( getPage( '/reddit/setup' ).layout ).toEqual( {
+			header: false,
+		} );
 		expect( getPage( '/reddit/start' ).layout ).toBeUndefined();
 	} );
 } );

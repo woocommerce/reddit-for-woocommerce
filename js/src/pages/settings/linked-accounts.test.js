@@ -68,7 +68,7 @@ describe( 'LinkedAccounts', () => {
 
 		const header = screen
 			.getByRole( 'heading', { name: 'Manage Reddit connection' } )
-			.closest( '.rfw-settings-card__header' );
+			.closest( '.rfw-titled-card__header' );
 
 		expect( header ).toContainElement(
 			screen.getByRole( 'button', { name: 'Reddit connection actions' } )

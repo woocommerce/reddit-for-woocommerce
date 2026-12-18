@@ -1,0 +1,180 @@
+.rfw-onboarding-modal {
+	--rfw-onboarding-modal-sidebar-width: 240px;
+
+	// The layout handles its own padding and scrolling, so the modal frame only clips.
+	.components-modal__content {
+		margin: 0;
+		overflow: hidden;
+		padding: 0;
+	}
+
+	// The layout is a frame: the steps sit directly on it, and the panel with the
+	// current step is inset from its top, bottom and end edges.
+	&__layout {
+		background-color: var(--wpds-color-background-surface-neutral-weak);
+		box-sizing: border-box;
+		display: flex;
+		block-size: 100%;
+		padding-block: var(--wpds-dimension-padding-lg);
+		padding-inline-end: var(--wpds-dimension-padding-lg);
+	}
+
+	&__sidebar {
+		box-sizing: border-box;
+		flex: 0 0 var(--rfw-onboarding-modal-sidebar-width);
+		overflow-y: auto;
+		padding: var(--wpds-dimension-padding-2xl) var(--wpds-dimension-padding-lg);
+	}
+
+	&__sidebar-title {
+		padding-inline: var(--wpds-dimension-padding-sm);
+	}
+
+	&__steps {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wpds-dimension-gap-xs);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+
+		li {
+			margin: 0;
+		}
+	}
+
+	&__step {
+		background: none;
+		border: 0;
+		border-radius: var(--wpds-border-radius-sm);
+		box-sizing: border-box;
+		color: var(--wpds-color-foreground-content-neutral);
+		font: inherit;
+		inline-size: 100%;
+		padding: var(--wpds-dimension-padding-sm);
+		text-align: start;
+
+		&.is-current {
+			background-color: var(--wpds-color-background-interactive-neutral-weak-active);
+			font-weight: var(--wpds-typography-font-weight-emphasis);
+		}
+	}
+
+	button.rfw-onboarding-modal__step {
+		cursor: pointer;
+
+		&:hover {
+			background-color: var(--wpds-color-background-interactive-neutral-weak-active);
+		}
+
+		&:focus-visible {
+			outline: var(--wpds-border-width-focus) solid var(--wpds-color-stroke-focus);
+			outline-offset: calc(-1 * var(--wpds-border-width-focus));
+		}
+	}
+
+	&__step-icon {
+		align-items: center;
+		box-sizing: border-box;
+		color: var(--wpds-color-foreground-content-neutral-weak);
+		display: inline-flex;
+		flex: 0 0 auto;
+		block-size: var(--wpds-dimension-size-sm);
+		inline-size: var(--wpds-dimension-size-sm);
+		justify-content: center;
+
+		svg {
+			fill: currentcolor;
+		}
+
+		// The filled circle is smaller than the dashed one, so the margin keeps
+		// the labels of completed and pending steps lined up.
+		.is-completed & {
+			background-color: var(--wpds-color-background-interactive-brand-strong);
+			border-radius: 50%;
+			block-size: var(--wpds-dimension-size-2xs);
+			inline-size: var(--wpds-dimension-size-2xs);
+			margin: var(--wpds-dimension-padding-xs);
+
+			svg {
+				fill: var(--wpds-color-foreground-interactive-brand-strong);
+			}
+		}
+	}
+
+	&__main {
+		background-color: var(--wpds-color-background-surface-neutral-strong);
+		border-radius: var(--wpds-border-radius-lg);
+		flex: 1 1 auto;
+		min-inline-size: 0;
+		overflow: hidden;
+	}
+
+	&__header {
+		border-block-end: 1px solid var(--wpds-color-stroke-surface-neutral);
+		flex: 0 0 auto;
+		padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-2xl);
+	}
+
+	&__logo {
+		display: block;
+		inline-size: auto;
+	}
+
+	&__content {
+		flex: 1 1 auto;
+		overflow-y: auto;
+	}
+
+	&__content-inner {
+		box-sizing: border-box;
+		margin-inline: auto;
+		max-inline-size: 768px;
+		padding: var(--wpds-dimension-padding-2xl);
+		padding-block-start: calc(var(--wpds-dimension-padding-3xl) + var(--wpds-dimension-padding-2xl));
+	}
+
+	&__intro {
+		text-align: center;
+	}
+
+	&__intro-description {
+		color: var(--wpds-color-foreground-content-neutral-weak);
+	}
+
+	&__footer {
+		border-block-start: 1px solid var(--wpds-color-stroke-surface-neutral);
+		flex: 0 0 auto;
+		padding: var(--wpds-dimension-padding-lg) var(--wpds-dimension-padding-2xl);
+	}
+
+	// Below the medium breakpoint the steps move above the content as a horizontal list,
+	// and the panel fills the modal to leave the space to the step.
+	@media (max-width: wpBreakpoints.$break-medium) {
+		&__layout {
+			flex-direction: column;
+			padding: 0;
+		}
+
+		&__sidebar {
+			flex: 0 0 auto;
+			padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-lg);
+		}
+
+		&__main {
+			border-radius: 0;
+		}
+
+		&__steps {
+			flex-flow: row wrap;
+		}
+
+		&__step {
+			inline-size: auto;
+		}
+
+		&__content-inner {
+			padding: var(--wpds-dimension-padding-lg);
+		}
+	}
+}

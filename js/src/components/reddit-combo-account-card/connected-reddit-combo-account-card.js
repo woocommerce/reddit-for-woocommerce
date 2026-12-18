@@ -3,6 +3,7 @@
  */
 import { __ } from '@wordpress/i18n';
 import { useState, useEffect } from '@wordpress/element';
+import { Stack } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -21,7 +22,7 @@ import ConnectBusiness from './connect-business';
 import SwitchAccountButton from './switch-account-button';
 import getAccountConnectionTexts from './getAccountConnectionTexts';
 import Indicator from './indicator';
-import SpinnerCard from '~/components/spinner-card';
+import AppSpinner from '~/components/app-spinner';
 import CreateBusinessAccountNotice from './create-business-account-notice';
 import './connected-reddit-combo-account-card.scss';
 import CatalogRoleNotice from '~/pages/settings/product-catalog/catalog-role-notice';
@@ -103,10 +104,10 @@ const ConnectedRedditComboAccountCard = () => {
 	] );
 
 	if ( ! hasDetermined ) {
-		return <SpinnerCard />;
+		return <AppSpinner />;
 	}
 
-	const switchAccountButton = <SwitchAccountButton isTertiary />;
+	const switchAccountButton = <SwitchAccountButton />;
 
 	const getCardActions = () => {
 		if (
@@ -119,61 +120,69 @@ const ConnectedRedditComboAccountCard = () => {
 
 		if ( editMode ) {
 			return (
-				<div className="rfw-reddit-combo-account-card__description-actions">
+				<Stack
+					className="rfw-reddit-combo-account-card__edit-actions"
+					gap="lg"
+					wrap="wrap"
+				>
 					{ switchAccountButton }
-					<AppButton isTertiary onClick={ handleCancelClick }>
+					<AppButton variant="link" onClick={ handleCancelClick }>
 						{ __( 'Cancel', 'reddit-for-woocommerce' ) }
 					</AppButton>
-				</div>
+				</Stack>
 			);
 		}
 
 		// When not in edit mode, only show the edit button if clicking the
 		// button would change the visibility of the ConnectAds or ConnectBusiness cards.
 		return (
-			<div className="rfw-reddit-combo-account-card__description-actions">
+			<Stack gap="lg">
 				{ ( showConnectAds || ! canShowConnectAds ) &&
 				( showConnectBusiness || ! canShowConnectBusiness ) ? (
 					switchAccountButton
 				) : (
 					<AppButton
-						isTertiary
+						variant="link"
 						text={ __( 'Edit', 'reddit-for-woocommerce' ) }
 						onClick={ handleEditClick }
 					/>
 				) }
-			</div>
+			</Stack>
 		);
 	};
 
-	const showSpinner =
+	const isConnecting =
 		Boolean( connectingWhich ) ||
 		isConnectingAdsAccount ||
 		( ! hasResolvedExistingAdsAccounts && ! hasAdsConnection );
 	const description = text || <AccountDetails />;
 
 	return (
-		<div className="rfw-reddit-combo-account-card-wrapper">
+		<Stack
+			className="rfw-reddit-combo-account-card-wrapper"
+			direction="column"
+			gap="lg"
+		>
 			<AccountCard
 				appearance={ APPEARANCE.REDDIT }
 				alignIcon="top"
-				className="rfw-reddit-combo-account-card rfw-reddit-combo-account-card--connected rfw-reddit-combo-service-account-card--reddit"
+				className="rfw-reddit-combo-account-card rfw-reddit-combo-service-account-card--reddit"
 				description={ description }
 				actions={
-					<>
+					<Stack direction="column" gap="lg">
 						{ getCardActions() }
 						<CreateBusinessAccountNotice />
-					</>
+					</Stack>
 				}
 				helper={ subText }
-				indicator={ <Indicator showSpinner={ showSpinner } /> }
+				indicator={ <Indicator isConnecting={ isConnecting } /> }
 				expandedDetail
 			/>
 
 			{ showConnectBusiness && <ConnectBusiness /> }
 			{ showConnectAds && <ConnectAds /> }
 			{ showCatalogRoleNotice && <CatalogRoleNotice /> }
-		</div>
+		</Stack>
 	);
 };
 

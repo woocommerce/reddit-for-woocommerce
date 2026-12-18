@@ -5,21 +5,18 @@ import { __ } from '@wordpress/i18n';
 import { noop } from 'lodash';
 import { getQuery } from '@woocommerce/navigation';
 import { useEffect, useState } from '@wordpress/element';
+import { Card, Stack } from '@wordpress/ui';
 
 /**
  * Internal dependencies
  */
-import Section from '~/components/section';
 import AppButton from '~/components/app-button';
 import AppSpinner from '~/components/app-spinner';
+import OnboardingModal from '~/components/onboarding-modal';
 import useJetpackAccount from '~/hooks/useJetpackAccount';
 import useRedditAccount from '~/hooks/useRedditAccount';
-import StepContent from '~/components/stepper/step-content';
 import WPComAccountCard from '~/components/wpcom-account-card';
 import RedditComboAccountCard from '~/components/reddit-combo-account-card';
-import StepContentHeader from '~/components/stepper/step-content-header';
-import StepContentFooter from '~/components/stepper/step-content-footer';
-import StepContentActions from '~/components/stepper/step-content-actions';
 import useRedditAdsAccount from '~/hooks/useRedditAdsAccount';
 import useRedditBusinessAccount from '~/hooks/useRedditBusinessAccount';
 import useRedditPixelId from '~/hooks/useRedditPixelId';
@@ -84,8 +81,23 @@ const SetupAccounts = ( props ) => {
 		} )();
 	}, [ productsTokenParam, updateSettings ] );
 
+	const intro = (
+		<OnboardingModal.Intro
+			title={ __( 'Set up your accounts', 'reddit-for-woocommerce' ) }
+			description={ __(
+				'Connect the accounts required to use Reddit for WooCommerce.',
+				'reddit-for-woocommerce'
+			) }
+		/>
+	);
+
 	if ( isLoadingJetpack || ! hasResolvedRedditAccount ) {
-		return <AppSpinner />;
+		return (
+			<OnboardingModal.Content>
+				{ intro }
+				<AppSpinner />
+			</OnboardingModal.Content>
+		);
 	}
 
 	const handleOnClick = async () => {
@@ -100,39 +112,32 @@ const SetupAccounts = ( props ) => {
 	};
 
 	return (
-		<StepContent>
-			<StepContentHeader
-				title={ __( 'Set up your accounts', 'reddit-for-woocommerce' ) }
-				description={ __(
-					'Connect the accounts required to use Reddit integration.',
-					'reddit-for-woocommerce'
-				) }
-			/>
-			<Section
-				className="rfw-wp-reddit-accounts-section"
-				title={ __( 'Connect accounts', 'reddit-for-woocommerce' ) }
-				description={ __(
-					'The following accounts are required to use the Reddit plugin.',
-					'reddit-for-woocommerce'
-				) }
-			>
-				<WPComAccountCard jetpack={ jetpack } />
-				<RedditComboAccountCard disabled={ ! isJetpackActive } />
-			</Section>
+		<>
+			<OnboardingModal.Content>
+				{ intro }
+				<Card.Root className="rfw-setup-accounts">
+					<Card.Content
+						render={ <Stack direction="column" gap="xl" /> }
+					>
+						<WPComAccountCard jetpack={ jetpack } />
+						<RedditComboAccountCard
+							disabled={ ! isJetpackActive }
+						/>
+					</Card.Content>
+				</Card.Root>
+			</OnboardingModal.Content>
 
-			<StepContentFooter>
-				<StepContentActions>
-					<AppButton
-						isPrimary
-						disabled={ isContinueButtonDisabled }
-						loading={ isSubmitting }
-						text={ __( 'Continue', 'reddit-for-woocommerce' ) }
-						eventName="rfw_onboarding_completed"
-						onClick={ handleOnClick }
-					/>
-				</StepContentActions>
-			</StepContentFooter>
-		</StepContent>
+			<OnboardingModal.Footer>
+				<AppButton
+					isPrimary
+					disabled={ isContinueButtonDisabled }
+					loading={ isSubmitting }
+					text={ __( 'Continue', 'reddit-for-woocommerce' ) }
+					eventName="rfw_onboarding_completed"
+					onClick={ handleOnClick }
+				/>
+			</OnboardingModal.Footer>
+		</>
 	);
 };
 
