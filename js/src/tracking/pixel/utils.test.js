@@ -153,3 +153,33 @@ describe( 'singleAddToCartClick with pixel data', () => {
 		} );
 	} );
 } );
+
+describe( 'addToCartClick with pixel data', () => {
+	afterEach( () => {
+		delete window.rdt;
+	} );
+
+	test( 'Sends AddToCart with the quantity it is given', () => {
+		setTrackingData( {
+			currency: 'EUR',
+			pixel_data: {
+				currency_minor_unit: 2,
+				products: { 10: { name: 'Hoodie', price: 25 } },
+			},
+		} );
+		window.rdt = jest.fn();
+		const event = {
+			currentTarget: { dataset: { product_id: '10', quantity: '5' } },
+		};
+
+		addToCartClick( event, 'event-id', 2 );
+
+		expect( window.rdt ).toHaveBeenCalledWith( 'track', 'AddToCart', {
+			itemCount: 2,
+			value: 50,
+			currency: 'EUR',
+			products: [ { id: '10', name: 'Hoodie' } ],
+			conversionId: 'event-id',
+		} );
+	} );
+} );
