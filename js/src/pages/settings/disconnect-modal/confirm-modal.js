@@ -70,6 +70,7 @@ export default function ConfirmModal( {
 			buttons={ [
 				<AppButton
 					key="1"
+					__next40pxDefaultSize
 					isSecondary
 					disabled={ isDisconnecting }
 					onClick={ handleRequestClose }
@@ -78,6 +79,7 @@ export default function ConfirmModal( {
 				</AppButton>,
 				<AppButton
 					key="2"
+					__next40pxDefaultSize
 					isPrimary
 					isDestructive
 					loading={ isDisconnecting }

@@ -21,6 +21,10 @@
 		flex: 1 1 320px;
 	}
 
+	.rfw-product-catalog__missing-file-notice.components-notice {
+		margin: 0;
+	}
+
 	// Line up the sharing options with the label of the toggle they depend on.
 	// `SwitchControl` draws the switch twice as wide as it is high, then a small gap.
 	.rfw-data-sharing__options {

@@ -9,6 +9,7 @@ import { useState, useEffect, useCallback } from '@wordpress/element';
  */
 import { rfwData } from '~/constants';
 import AppButton from '~/components/app-button';
+import AppNotice from '~/components/app-notice';
 import SettingsCard from '../settings-card';
 import useSettings from '~/hooks/useSettings';
 import useExportPoller from './useExportPoller';
@@ -59,6 +60,11 @@ const ProductCatalog = () => {
 		rfwData.lastTimestamp || null
 	);
 	const hasExport = fileUrl && lastExported;
+	const showMissingFileNotice =
+		lastExported &&
+		! fileUrl &&
+		! exportInProgress &&
+		! shouldTriggerExport;
 
 	// Trigger a heartbeat connection as soon as we get a successfull response from the server
 	// when the user clicks on the "Regenerate CSV" button.
@@ -190,13 +196,18 @@ const ProductCatalog = () => {
 				description={ getDescription() }
 				action={ getAction() }
 			/>
-			{ lastExported && ! fileUrl && (
-				<SettingsCard.Description>
+			{ showMissingFileNotice && (
+				<AppNotice
+					className="rfw-product-catalog__missing-file-notice"
+					status="error"
+					isDismissible={ false }
+					politeness="polite"
+				>
 					{ __(
 						'The CSV file may have been deleted and could not be found. Click "Generate CSV" to regenerate a new one.',
 						'reddit-for-woocommerce'
 					) }
-				</SettingsCard.Description>
+				</AppNotice>
 			) }
 			<CatalogRoleNotice />
 		</SettingsCard>
