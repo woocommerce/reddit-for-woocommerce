@@ -94,13 +94,6 @@ export default function PaidAdsFeaturesSection() {
 			className="rfw-paid-ads-features-section"
 			title={ __( 'Ad campaign', 'reddit-for-woocommerce' ) }
 		>
-			<TitledCard.Description>
-				{ __(
-					"You're ready to launch a Reddit Ads campaign to reach your target audience across Reddit communities. Once your product catalog is synced and approved, ads will be generated and shown to relevant Reddit users.",
-					'reddit-for-woocommerce'
-				) }
-			</TitledCard.Description>
-
 			<Stack direction="column" gap="xs">
 				<TitledCard.RowTitle>
 					{ __(

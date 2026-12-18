@@ -41,7 +41,7 @@ const SetupModal = ( { currentStep, onStepClick, children } ) => {
 		},
 		{
 			key: STEP_NAME_KEY_MAP.paid_ads,
-			label: __( 'Create your campaign', 'reddit-for-woocommerce' ),
+			label: __( 'Create a campaign', 'reddit-for-woocommerce' ),
 		},
 	].map( ( step ) => {
 		const isPrevious = Number( step.key ) < Number( currentStep );

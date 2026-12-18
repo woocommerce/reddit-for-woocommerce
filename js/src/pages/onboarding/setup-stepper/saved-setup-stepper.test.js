@@ -31,7 +31,7 @@ describe( 'SavedSetupStepper', () => {
 			screen.getByRole( 'button', { name: 'Accounts step' } )
 		).toBeInTheDocument();
 		expect( getStepButton( 'Set up your accounts' ) ).toBeNull();
-		expect( getStepButton( 'Create your campaign' ) ).toBeNull();
+		expect( getStepButton( 'Create a campaign' ) ).toBeNull();
 	} );
 
 	it( 'moves to the campaign step when the accounts step continues', async () => {
@@ -48,13 +48,13 @@ describe( 'SavedSetupStepper', () => {
 		render( <SavedSetupStepper savedStep="2" /> );
 
 		expect( screen.getByText( 'Campaign step' ) ).toBeInTheDocument();
-		expect( getStepButton( 'Create your campaign' ) ).toBeNull();
+		expect( getStepButton( 'Create a campaign' ) ).toBeNull();
 
 		await userEvent.click( getStepButton( 'Set up your accounts' ) );
 
 		expect(
 			screen.getByRole( 'button', { name: 'Accounts step' } )
 		).toBeInTheDocument();
-		expect( getStepButton( 'Create your campaign' ) ).toBeNull();
+		expect( getStepButton( 'Create a campaign' ) ).toBeNull();
 	} );
 } );

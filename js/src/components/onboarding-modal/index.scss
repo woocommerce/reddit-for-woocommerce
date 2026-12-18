@@ -8,13 +8,18 @@
 		padding: 0;
 	}
 
+	// The layout is a frame: the steps sit directly on it, and the panel with the
+	// current step is inset from its top, bottom and end edges.
 	&__layout {
+		background-color: var(--wpds-color-background-surface-neutral-weak);
+		box-sizing: border-box;
 		display: flex;
 		block-size: 100%;
+		padding-block: var(--wpds-dimension-padding-lg);
+		padding-inline-end: var(--wpds-dimension-padding-lg);
 	}
 
 	&__sidebar {
-		background-color: var(--wpds-color-background-surface-neutral-weak);
 		box-sizing: border-box;
 		flex: 0 0 var(--rfw-onboarding-modal-sidebar-width);
 		overflow-y: auto;
@@ -70,23 +75,26 @@
 
 	&__step-icon {
 		align-items: center;
-		border: 1px solid var(--wpds-color-stroke-interactive-neutral);
-		border-radius: 50%;
 		box-sizing: border-box;
+		color: var(--wpds-color-foreground-content-neutral-weak);
 		display: inline-flex;
 		flex: 0 0 auto;
-		block-size: var(--wpds-dimension-size-2xs);
-		inline-size: var(--wpds-dimension-size-2xs);
+		block-size: var(--wpds-dimension-size-sm);
+		inline-size: var(--wpds-dimension-size-sm);
 		justify-content: center;
 
-		.is-current & {
-			border-color: var(--wpds-color-stroke-interactive-brand);
-			border-width: 2px;
+		svg {
+			fill: currentcolor;
 		}
 
+		// The filled circle is smaller than the dashed one, so the margin keeps
+		// the labels of completed and pending steps lined up.
 		.is-completed & {
 			background-color: var(--wpds-color-background-interactive-brand-strong);
-			border-color: var(--wpds-color-background-interactive-brand-strong);
+			border-radius: 50%;
+			block-size: var(--wpds-dimension-size-2xs);
+			inline-size: var(--wpds-dimension-size-2xs);
+			margin: var(--wpds-dimension-padding-xs);
 
 			svg {
 				fill: var(--wpds-color-foreground-interactive-brand-strong);
@@ -96,8 +104,10 @@
 
 	&__main {
 		background-color: var(--wpds-color-background-surface-neutral-strong);
+		border-radius: var(--wpds-border-radius-lg);
 		flex: 1 1 auto;
 		min-inline-size: 0;
+		overflow: hidden;
 	}
 
 	&__header {
@@ -112,7 +122,6 @@
 	}
 
 	&__content {
-		background-color: var(--wpds-color-background-surface-neutral);
 		flex: 1 1 auto;
 		overflow-y: auto;
 	}
@@ -122,6 +131,15 @@
 		margin-inline: auto;
 		max-inline-size: 768px;
 		padding: var(--wpds-dimension-padding-2xl);
+		padding-block-start: calc(var(--wpds-dimension-padding-3xl) + var(--wpds-dimension-padding-2xl));
+	}
+
+	&__intro {
+		text-align: center;
+	}
+
+	&__intro-description {
+		color: var(--wpds-color-foreground-content-neutral-weak);
 	}
 
 	&__footer {
@@ -130,15 +148,21 @@
 		padding: var(--wpds-dimension-padding-lg) var(--wpds-dimension-padding-2xl);
 	}
 
-	// Below the medium breakpoint the steps move above the content as a horizontal list.
+	// Below the medium breakpoint the steps move above the content as a horizontal list,
+	// and the panel fills the modal to leave the space to the step.
 	@media (max-width: wpBreakpoints.$break-medium) {
 		&__layout {
 			flex-direction: column;
+			padding: 0;
 		}
 
 		&__sidebar {
 			flex: 0 0 auto;
 			padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-lg);
+		}
+
+		&__main {
+			border-radius: 0;
 		}
 
 		&__steps {

@@ -23,7 +23,7 @@ const renderModal = ( props = {} ) =>
 					isCompleted: true,
 					onClick: jest.fn(),
 				},
-				{ key: '2', label: 'Create your campaign' },
+				{ key: '2', label: 'Create a campaign' },
 			] }
 			{ ...props }
 		>
@@ -70,12 +70,12 @@ describe( 'OnboardingModal', () => {
 					isCompleted: true,
 					onClick,
 				},
-				{ key: '2', label: 'Create your campaign' },
+				{ key: '2', label: 'Create a campaign' },
 			],
 		} );
 
 		expect(
-			screen.queryByRole( 'button', { name: /Create your campaign/ } )
+			screen.queryByRole( 'button', { name: /Create a campaign/ } )
 		).not.toBeInTheDocument();
 
 		await userEvent.click(
@@ -83,6 +83,34 @@ describe( 'OnboardingModal', () => {
 		);
 
 		expect( onClick ).toHaveBeenCalledWith( '1' );
+	} );
+
+	it( 'opens a step with a level 2 heading and its description', () => {
+		render(
+			<OnboardingModal
+				title="Set up Reddit"
+				currentStep="1"
+				onRequestClose={ jest.fn() }
+				steps={ [ { key: '1', label: 'Set up your accounts' } ] }
+			>
+				<OnboardingModal.Content>
+					<OnboardingModal.Intro
+						title="Set up your accounts"
+						description="Connect the accounts required."
+					/>
+				</OnboardingModal.Content>
+			</OnboardingModal>
+		);
+
+		expect(
+			screen.getByRole( 'heading', {
+				level: 2,
+				name: 'Set up your accounts',
+			} )
+		).toBeInTheDocument();
+		expect(
+			screen.getByText( 'Connect the accounts required.' )
+		).toBeInTheDocument();
 	} );
 
 	it( 'calls onRequestClose from the close button', async () => {

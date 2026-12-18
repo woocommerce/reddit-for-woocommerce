@@ -1,0 +1,5 @@
+// Once connected, the line under the title is the account's detail, not a hint
+// about what to do, so it reads as regular content like the Reddit details do.
+.rfw-connected-wpcom-account-card .rfw-account-card__description {
+	color: var(--wpds-color-foreground-content-neutral);
+}

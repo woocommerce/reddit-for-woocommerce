@@ -147,7 +147,7 @@ const ConnectedRedditComboAccountCard = () => {
 		);
 	};
 
-	const showSpinner =
+	const isConnecting =
 		Boolean( connectingWhich ) ||
 		isConnectingAdsAccount ||
 		( ! hasResolvedExistingAdsAccounts && ! hasAdsConnection );
@@ -171,7 +171,7 @@ const ConnectedRedditComboAccountCard = () => {
 					</Stack>
 				}
 				helper={ subText }
-				indicator={ <Indicator showSpinner={ showSpinner } /> }
+				indicator={ <Indicator isConnecting={ isConnecting } /> }
 				expandedDetail
 			/>
 

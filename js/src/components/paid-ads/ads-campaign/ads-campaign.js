@@ -1,4 +1,9 @@
 /**
+ * External dependencies
+ */
+import { __ } from '@wordpress/i18n';
+
+/**
  * Internal dependencies
  */
 import { useAdaptiveFormContext } from '~/components/adaptive-form';
@@ -14,8 +19,8 @@ import useRedditAccountConfig from '~/hooks/useRedditAccountConfig';
  */
 
 /**
- * Renders the campaign step of the onboarding modal: the ad campaign and budget cards,
- * the FAQs, and the step's buttons in the modal footer.
+ * Renders the campaign step of the onboarding modal: the step's intro, the ad campaign
+ * and budget cards, the FAQs, and the step's buttons in the modal footer.
  *
  * Please note that this component relies on a CampaignAssetsForm's context and custom adapter,
  * so it expects a `CampaignAssetsForm` to exist in its parents.
@@ -32,6 +37,16 @@ export default function AdsCampaign( { skipButton, continueButton } ) {
 	return (
 		<>
 			<OnboardingModal.Content>
+				<OnboardingModal.Intro
+					title={ __(
+						'Create a campaign to advertise your products',
+						'reddit-for-woocommerce'
+					) }
+					description={ __(
+						"You're ready to launch a Reddit Ads campaign to reach your target audience across Reddit communities. Once your product catalog is synced and approved, ads will be generated and shown to relevant Reddit users.",
+						'reddit-for-woocommerce'
+					) }
+				/>
 				<PaidAdsFeaturesSection />
 				<BudgetSection />
 				{ hasFinishedResolution && ! catalogId && (

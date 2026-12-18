@@ -1,0 +1,5 @@
+// Emails and account names have no spaces to wrap at, so let them break
+// instead of overflowing the card on narrow screens.
+.rfw-setup-accounts {
+	overflow-wrap: anywhere;
+}

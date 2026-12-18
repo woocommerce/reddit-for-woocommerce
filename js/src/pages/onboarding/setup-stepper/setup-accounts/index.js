@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n';
 import { noop } from 'lodash';
 import { getQuery } from '@woocommerce/navigation';
 import { useEffect, useState } from '@wordpress/element';
-import { Stack } from '@wordpress/ui';
+import { Card, Stack } from '@wordpress/ui';
 
 /**
  * Internal dependencies
@@ -13,7 +13,6 @@ import { Stack } from '@wordpress/ui';
 import AppButton from '~/components/app-button';
 import AppSpinner from '~/components/app-spinner';
 import OnboardingModal from '~/components/onboarding-modal';
-import TitledCard from '~/components/titled-card';
 import useJetpackAccount from '~/hooks/useJetpackAccount';
 import useRedditAccount from '~/hooks/useRedditAccount';
 import WPComAccountCard from '~/components/wpcom-account-card';
@@ -23,6 +22,7 @@ import useRedditBusinessAccount from '~/hooks/useRedditBusinessAccount';
 import useRedditPixelId from '~/hooks/useRedditPixelId';
 import { useAppDispatch } from '~/data';
 import useRedditAccountConfig from '~/hooks/useRedditAccountConfig';
+import './index.scss';
 
 /**
  * Clicking on the "Continue" button to complete the onboarding process.
@@ -81,9 +81,20 @@ const SetupAccounts = ( props ) => {
 		} )();
 	}, [ productsTokenParam, updateSettings ] );
 
+	const intro = (
+		<OnboardingModal.Intro
+			title={ __( 'Set up your accounts', 'reddit-for-woocommerce' ) }
+			description={ __(
+				'Connect the accounts required to use Reddit for WooCommerce.',
+				'reddit-for-woocommerce'
+			) }
+		/>
+	);
+
 	if ( isLoadingJetpack || ! hasResolvedRedditAccount ) {
 		return (
 			<OnboardingModal.Content>
+				{ intro }
 				<AppSpinner />
 			</OnboardingModal.Content>
 		);
@@ -103,23 +114,17 @@ const SetupAccounts = ( props ) => {
 	return (
 		<>
 			<OnboardingModal.Content>
-				<TitledCard
-					className="rfw-setup-accounts"
-					title={ __( 'Connect accounts', 'reddit-for-woocommerce' ) }
-				>
-					<TitledCard.Description>
-						{ __(
-							'The following accounts are required to use the Reddit plugin.',
-							'reddit-for-woocommerce'
-						) }
-					</TitledCard.Description>
-					<Stack direction="column" gap="xl">
+				{ intro }
+				<Card.Root className="rfw-setup-accounts">
+					<Card.Content
+						render={ <Stack direction="column" gap="xl" /> }
+					>
 						<WPComAccountCard jetpack={ jetpack } />
 						<RedditComboAccountCard
 							disabled={ ! isJetpackActive }
 						/>
-					</Stack>
-				</TitledCard>
+					</Card.Content>
+				</Card.Root>
 			</OnboardingModal.Content>
 
 			<OnboardingModal.Footer>
