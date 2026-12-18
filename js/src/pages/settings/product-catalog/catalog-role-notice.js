@@ -139,8 +139,8 @@ const CatalogRoleNotice = () => {
 						? __( 'Replace Catalog', 'reddit-for-woocommerce' )
 						: __( 'Create Catalog', 'reddit-for-woocommerce' )
 				}
-				isBusy={ loading }
-				isDisabled={ loading || isUnsupportedCurrency }
+				loading={ loading }
+				disabled={ isUnsupportedCurrency }
 				onClick={ () => {
 					createCatalog(
 						catalogCreationError === 'CATALOG_ALREADY_EXISTS'

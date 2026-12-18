@@ -3,14 +3,14 @@
  */
 import { __ } from '@wordpress/i18n';
 import { createInterpolateElement } from '@wordpress/element';
-import { Link } from '@woocommerce/components';
+import { Link } from '@wordpress/ui';
 
 /**
  * Internal dependencies
  */
 import FaqsPanel from '~/components/faqs-panel';
 
-const faqItems = [
+export const faqItems = [
 	{
 		trackId: 'how-should-i-set-budget-and-pacing-at-launch',
 		question: __(
@@ -76,14 +76,7 @@ const faqItems = [
 			),
 			{
 				strong: <strong />,
-				adsLink: (
-					<Link
-						href="https://ads.reddit.com/"
-						target="_blank"
-						rel="noopener noreferrer"
-						external
-					/>
-				),
+				adsLink: <Link href="https://ads.reddit.com/" openInNewTab />,
 			}
 		),
 	},

@@ -50,33 +50,33 @@ Clicking on the button to disconnect the Business  account.
 #### Emitters
 - [`DisconnectAccountButton`](js/src/components/reddit-combo-account-card/connect-business/disconnect-account-button.js#L30) When the user clicks on the button to disconnect the Business account.
 
-### [`rfw_collect_pii_toggle`](js/src/pages/settings/data-sharing.js#L34)
+### [`rfw_collect_pii_toggle`](js/src/pages/settings/data-sharing.js#L29)
 Toggle the Collect Customer PII setting by choosing Advanced Sharing (`on`) or Standard Sharing (`off`).
 #### Properties
 | name | type | description |
 | ---- | ---- | ----------- |
 `status` | `string` | (`on`\|`off`) - indicates the status of the Collect Customer PII setting.
 #### Emitters
-- [`DataSharing`](js/src/pages/settings/data-sharing.js#L52) When the user picks Advanced Sharing or Standard Sharing.
+- [`DataSharing`](js/src/pages/settings/data-sharing.js#L47) When the user picks Advanced Sharing or Standard Sharing.
 
-### [`rfw_conversion_tracking_toggle`](js/src/pages/settings/data-sharing.js#L27)
+### [`rfw_conversion_tracking_toggle`](js/src/pages/settings/data-sharing.js#L22)
 Toggle the Conversions API tracking with the "Share data with Reddit" toggle.
 #### Properties
 | name | type | description |
 | ---- | ---- | ----------- |
 `status` | `string` | (`on`\|`off`) - indicates the status of the Conversions API tracking.
 #### Emitters
-- [`DataSharing`](js/src/pages/settings/data-sharing.js#L52) When the user toggles "Share data with Reddit".
+- [`DataSharing`](js/src/pages/settings/data-sharing.js#L47) When the user toggles "Share data with Reddit".
 
-### [`rfw_disconnect_reddit_account_button_click`](js/src/pages/settings/linked-accounts.js#L17)
-Clicking on the button to disconnect the Reddit account.
+### [`rfw_disconnect_reddit_account_button_click`](js/src/pages/settings/linked-accounts.js#L20)
+Clicking on Disconnect in the Reddit connection card's actions menu.
 #### Emitters
-- [`exports`](js/src/pages/settings/linked-accounts.js#L26) When the user clicks on the button to disconnect the Reddit account.
+- [`exports`](js/src/pages/settings/linked-accounts.js#L31) When the user clicks on Disconnect in the card's actions menu.
 
-### [`rfw_disconnect_reddit_account_confirm_modal_button_click`](js/src/pages/settings/disconnect-modal/confirm-modal.js#L65)
+### [`rfw_disconnect_reddit_account_confirm_modal_button_click`](js/src/pages/settings/disconnect-modal/confirm-modal.js#L15)
 Confirm the action to disconnect the Reddit account.
 #### Emitters
-- [`exports`](js/src/pages/settings/disconnect-modal/confirm-modal.js#L82) When the user confirms the action to disconnect the Reddit account.
+- [`exports`](js/src/pages/settings/disconnect-modal/confirm-modal.js#L31) When the user confirms the action to disconnect the Reddit account.
 
 ### [`rfw_documentation_link_click`](js/src/components/app-documentation-link/index.js#L6)
 When a documentation link is clicked.
@@ -99,10 +99,10 @@ Clicking on faq item to collapse or expand it.
 `action` | `string` | (`expand`\|`collapse`)
 `context` | `string` | Indicates which page / module the FAQ is in
 
-### [`rfw_generate_csv_button_click`](js/src/pages/settings/product-catalog/index.js#L26)
+### [`rfw_generate_csv_button_click`](js/src/pages/settings/product-catalog/index.js#L24)
 Clicking on the button to generate the product catalog CSV file.
 #### Emitters
-- [`ProductCatalog`](js/src/pages/settings/product-catalog/index.js#L48) When the user clicks on the button to generate the product catalog CSV file.
+- [`ProductCatalog`](js/src/pages/settings/product-catalog/index.js#L46) When the user clicks on the button to generate the product catalog CSV file.
 
 ### [`rfw_help_click`](js/src/components/help-icon-button/index.js#L13)
 "Help" button is clicked.
@@ -166,15 +166,15 @@ Clicking on the "connect to a different Reddit account" button.
 #### Emitters
 - [`SwitchAccountButton`](js/src/components/reddit-combo-account-card/switch-account-button.js#L25)
 
-### [`rfw_reddit_ads_create_campaign_button_click`](js/src/pages/settings/reddit-ads/index.js#L22)
+### [`rfw_reddit_ads_create_campaign_button_click`](js/src/pages/settings/reddit-ads/index.js#L21)
 Clicking on the button to create a campaign from the Onboarding flow.
 #### Emitters
-- [`RedditAds`](js/src/pages/settings/reddit-ads/index.js#L43) When the user clicks on the button to create a campaign from the Onboarding flow.
+- [`RedditAds`](js/src/pages/settings/reddit-ads/index.js#L42) When the user clicks on the button to create a campaign from the Onboarding flow.
 
-### [`rfw_reddit_ads_create_campaign_on_reddit_button_click`](js/src/pages/settings/reddit-ads/index.js#L16)
+### [`rfw_reddit_ads_create_campaign_on_reddit_button_click`](js/src/pages/settings/reddit-ads/index.js#L15)
 Clicking on the button to create a campaign on the Reddit Ads manager.
 #### Emitters
-- [`RedditAds`](js/src/pages/settings/reddit-ads/index.js#L43) When the user clicks on the button to create a campaign on the Reddit Ads manager.
+- [`RedditAds`](js/src/pages/settings/reddit-ads/index.js#L42) When the user clicks on the button to create a campaign on the Reddit Ads manager.
 
 ### [`rfw_reddit_ads_promo_create_campaign_click`](js/src/meta-boxes/order-attribution/reddit-ads-promo.js#L37)
 Reddit Ads Promo "Create campaign" button is clicked.
@@ -246,15 +246,15 @@ Reddit Ads Promo banner is shown.
 - [`RedditAdsPromo`](js/src/meta-boxes/channel-visibility/reddit-ads-promo.js#L46) with `{ context: 'channel-visibility-meta-box', has_onboarded: false, is_dismissed: false }` for the full promo, or `{ context: 'channel-visibility-meta-box', has_onboarded: false, is_dismissed: true }` for the compact layout after a dismiss.
 - [`RedditAdsPromo`](js/src/meta-boxes/order-attribution/reddit-ads-promo.js#L59) with `{ context: 'order-attribution-meta-box', has_onboarded: false }` for the "Get started" promo, or `{ context: 'order-attribution-meta-box', has_onboarded: true }` for the "Create campaign" promo.
 
-### [`rfw_reddit_go_to_dashboard_button_click`](js/src/pages/settings/reddit-ads/index.js#L28)
+### [`rfw_reddit_go_to_dashboard_button_click`](js/src/pages/settings/reddit-ads/index.js#L27)
 Clicking on the button to go to the Reddit Ads dashboard.
 #### Emitters
-- [`RedditAds`](js/src/pages/settings/reddit-ads/index.js#L43) When the user clicks on the button to go to the Reddit Ads dashboard.
+- [`RedditAds`](js/src/pages/settings/reddit-ads/index.js#L42) When the user clicks on the button to go to the Reddit Ads dashboard.
 
-### [`rfw_regenerate_csv_button_click`](js/src/pages/settings/product-catalog/index.js#L20)
+### [`rfw_regenerate_csv_button_click`](js/src/pages/settings/product-catalog/index.js#L18)
 Clicking on the button to regenerate the product catalog CSV file.
 #### Emitters
-- [`ProductCatalog`](js/src/pages/settings/product-catalog/index.js#L48) When the user clicks on the button to regenerate the product catalog CSV file.
+- [`ProductCatalog`](js/src/pages/settings/product-catalog/index.js#L46) When the user clicks on the button to regenerate the product catalog CSV file.
 
 ### [`rfw_setup_ads_faq`](js/src/components/paid-ads/ads-campaign/faqs.js#L92)
 Clicking on faq items to collapse or expand it in the Onboarding Flow or creating/editing a campaign
@@ -265,6 +265,19 @@ Clicking on faq items to collapse or expand it in the Onboarding Flow or creatin
 `action` | `string` | (`expand`\|`collapse`)
 #### Emitters
 - [`Faqs`](js/src/components/paid-ads/ads-campaign/faqs.js#L105)
+- [`Faqs`](js/src/pages/settings/faqs.js#L31) When the user expands or collapses an FAQ item.
+
+### [`rfw_setup_ads_faq`](js/src/pages/settings/faqs.js#L14)
+Clicking on faq items to collapse or expand it on the Settings page.
+#### Properties
+| name | type | description |
+| ---- | ---- | ----------- |
+`id` | `string` | FAQ identifier
+`action` | `string` | (`expand`\|`collapse`)
+`context` | `string` | Indicates which page / module the FAQ is in
+#### Emitters
+- [`Faqs`](js/src/components/paid-ads/ads-campaign/faqs.js#L105)
+- [`Faqs`](js/src/pages/settings/faqs.js#L31) When the user expands or collapses an FAQ item.
 
 ### [`rfw_skip_campaign_creation_survey`](js/src/pages/onboarding/setup-stepper/skip-paid-ads-confirmation-modal/survey-modal.js#L21)
 Send survey responses when the user skips the paid ads setup.

@@ -94,21 +94,17 @@ test.describe( 'Reddit Settings', () => {
 	test( 'Shows all sections', async () => {
 		settingPage.goto();
 
-		await expect(
-			page.locator( '.rfw-section__header', {
-				hasText: 'Product Catalog',
-			} )
-		).toBeVisible();
-		await expect(
-			page.locator( '.rfw-section__header', {
-				hasText: 'Data sharing',
-			} )
-		).toBeVisible();
-		await expect(
-			page.locator( '.rfw-section__header', {
-				hasText: 'Manage Reddit Connection',
-			} )
-		).toBeVisible();
+		for ( const name of [
+			'Product catalog',
+			'Reddit Ads',
+			'Data sharing',
+			'Manage Reddit connection',
+			'Frequently asked questions',
+		] ) {
+			await expect(
+				page.getByRole( 'heading', { level: 2, name } )
+			).toBeVisible();
+		}
 	} );
 
 	test( 'Toggle data sharing', async () => {
@@ -164,19 +160,19 @@ test.describe( 'Reddit Settings', () => {
 		await settingPage.mockRedditAccount( connectedConfigPayload );
 		settingPage.goto();
 
-		const redditAccountCard = locator.getRedditAccountCard().last();
+		const redditAccountCard = locator.getSettingsRedditConnectionCard();
 
 		await expect( redditAccountCard ).toContainText(
 			'Business: R4W Business'
 		);
 		await expect( redditAccountCard ).toContainText(
-			'Ads Account: R4W Ad Account (ad-account-def123)'
+			'Ads account: R4W Ad Account (ad-account-def123)'
 		);
 		await expect( redditAccountCard ).toContainText(
 			'Pixel ID: pixel-def123'
 		);
 		await expect(
-			redditAccountCard.locator( '.rfw-connected-icon-label' )
+			redditAccountCard.getByText( 'Connected', { exact: true } )
 		).toBeVisible();
 	} );
 
@@ -185,9 +181,10 @@ test.describe( 'Reddit Settings', () => {
 		await settingPage.mockRedditDisconnection();
 		settingPage.goto();
 
-		await locator.getRedditDisconnectButton().click();
+		await locator.getRedditConnectionActionsButton().click();
+		await locator.getRedditDisconnectMenuItem().click();
 
-		await expect( locator.getRedditAccountCard().last() ).toContainText(
+		await expect( locator.getSettingsRedditConnectionCard() ).toContainText(
 			'Business: R4W Business'
 		);
 
