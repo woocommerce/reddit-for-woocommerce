@@ -158,11 +158,13 @@ export const singleAddToCartClick = function ( event, eventId = '' ) {
  * Handles "Add to Cart" clicks from archive or loop pages.
  *
  * @since 0.1.0
+ * @since n.e.x.t Takes the quantity from the caller instead of the button's `data-quantity`.
  *
- * @param {Event} event DOM event triggered by the user.
+ * @param {Event}  event        DOM event triggered by the user.
  * @param {string} [eventId=''] Optional unique event ID.
+ * @param {number} [quantity=1] Quantity the button adds to the cart.
  */
-export const addToCartClick = function ( event, eventId = '' ) {
+export const addToCartClick = function ( event, eventId = '', quantity = 1 ) {
 	if ( ! TRACKING_DATA_VAR.pixel_data ) {
 		return;
 	}
@@ -170,7 +172,7 @@ export const addToCartClick = function ( event, eventId = '' ) {
 	const data = event.currentTarget.dataset;
 	const product = getProductObject( { id: data.product_id } );
 
-	trackAddToCartEvent( product, data.quantity || 1, eventId );
+	trackAddToCartEvent( product, quantity, eventId );
 };
 
 /**

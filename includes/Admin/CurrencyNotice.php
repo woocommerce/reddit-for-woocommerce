@@ -3,7 +3,7 @@
  * Displays a site-wide admin notice when the store currency is unsupported.
  *
  * @package RedditForWooCommerce\Admin
- * @since n.e.x.t
+ * @since 1.1.1
  */
 
 namespace RedditForWooCommerce\Admin;
@@ -14,14 +14,14 @@ use RedditForWooCommerce\Utils\CurrencyValidator;
  * Warns merchants on every wp-admin screen when their store currency
  * isn't one Reddit's Catalog API accepts, before they reach onboarding.
  *
- * @since n.e.x.t
+ * @since 1.1.1
  */
 class CurrencyNotice {
 
 	/**
 	 * Hooks the notice rendering into `admin_notices`.
 	 *
-	 * @since n.e.x.t
+	 * @since 1.1.1
 	 *
 	 * @return void
 	 */
@@ -32,7 +32,7 @@ class CurrencyNotice {
 	/**
 	 * Renders the unsupported currency notice.
 	 *
-	 * @since n.e.x.t
+	 * @since 1.1.1
 	 *
 	 * @return void
 	 */
