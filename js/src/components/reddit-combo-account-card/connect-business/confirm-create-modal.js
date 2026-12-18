@@ -8,9 +8,7 @@ import { __ } from '@wordpress/i18n';
  */
 import AppModal from '~/components/app-modal';
 import AppButton from '~/components/app-button';
-import WarningIcon from '~/components/warning-icon';
 import CreateBusinessAccountButton from '~/components/create-business-account-button';
-import './confirm-create-modal.scss';
 
 /**
  * Reddit Business account creation confirmation modal.
@@ -43,13 +41,10 @@ const ConfirmCreateModal = ( { onContinue, onRequestClose } ) => {
 			onRequestClose={ onRequestClose }
 		>
 			<p className="rfw-create-business-account-warning-modal__warning-text">
-				<WarningIcon />
-				<span>
-					{ __(
-						'Are you sure you want to create a new Business account?',
-						'reddit-for-woocommerce'
-					) }
-				</span>
+				{ __(
+					'Are you sure you want to create a new Business account?',
+					'reddit-for-woocommerce'
+				) }
 			</p>
 			<p>
 				{ __(
