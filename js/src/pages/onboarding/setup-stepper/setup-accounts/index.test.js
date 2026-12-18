@@ -54,9 +54,12 @@ describe( 'SetupAccounts', () => {
 				'Connect the accounts required to use Reddit for WooCommerce.'
 			)
 		).toBeInTheDocument();
-		expect( screen.getByText( 'WordPress.com row' ) ).toBeInTheDocument();
-		expect( screen.getByText( 'Reddit row' ) ).toBeInTheDocument();
-		// The step heading is the only one: the card around the rows has no title.
+		const accountsCard = screen
+			.getByText( 'WordPress.com row' )
+			.closest( '.rfw-setup-accounts' );
+		expect( accountsCard ).toContainElement(
+			screen.getByText( 'Reddit row' )
+		);
 		expect( screen.getAllByRole( 'heading' ) ).toHaveLength( 1 );
 	} );
 

@@ -137,7 +137,8 @@ test.describe( 'Merchant Onboarding', () => {
 		await expect( locator.getRedditConnectedLabel() ).toBeVisible();
 	} );
 
-	test( 'Reddit card edit state', async () => {
+	test( 'Reddit card edit state on a narrow screen', async () => {
+		await page.setViewportSize( { width: 320, height: 720 } );
 		await setupPage.mockJetpackConnected();
 		await setupPage.mockRedditBusiness();
 		await setupPage.mockRedditAdAccounts();
@@ -154,7 +155,14 @@ test.describe( 'Merchant Onboarding', () => {
 		await expect(
 			locator.getConnectToDifferentBusinessButton()
 		).toBeVisible();
-		await expect( locator.getRedditCardCancelButton() ).toBeVisible();
+		await expect( locator.getRedditCardCancelButton() ).toBeInViewport( {
+			ratio: 1,
+		} );
+		await expect(
+			page.getByRole( 'button', {
+				name: 'Or, connect to a different Reddit account',
+			} )
+		).toBeInViewport( { ratio: 1 } );
 		await expect( locator.getRedditCardEditButton() ).not.toBeVisible();
 		await expect( locator.getRedditBusinessCard() ).toBeVisible();
 		await expect( locator.getRedditAdsAccountCard() ).toBeVisible();

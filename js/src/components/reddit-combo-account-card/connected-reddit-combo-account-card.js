@@ -120,7 +120,11 @@ const ConnectedRedditComboAccountCard = () => {
 
 		if ( editMode ) {
 			return (
-				<Stack gap="lg">
+				<Stack
+					className="rfw-reddit-combo-account-card__edit-actions"
+					gap="lg"
+					wrap="wrap"
+				>
 					{ switchAccountButton }
 					<AppButton variant="link" onClick={ handleCancelClick }>
 						{ __( 'Cancel', 'reddit-for-woocommerce' ) }
