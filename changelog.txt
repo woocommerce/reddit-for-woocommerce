@@ -1,11 +1,9 @@
 *** Reddit for WooCommerce Changelog ***
 
 = 1.2.0 - 2026-12-21 =
-* Add - REDTWOO-166: Add product level quantity and item price to CAPI events.
 * Add - Register Reddit for WooCommerce as a Jetpack connection participant so it appears in Jetpack's connected plugins list.
-* Dev - Add WordPress Design System lint and token tooling.
-* Dev - Pin the bundled WordPress Design System packages and keep a single copy of `@wordpress/private-apis`.
-* Fix - Opening Marketing > Reddit from another WooCommerce admin page no longer shows "Sorry, you are not allowed to access this page.".
+* Add - Send product-level quantity and item price with Conversions API events.
+* Fix - Opening Marketing > Reddit from another WooCommerce admin page no longer shows "Sorry, you are not allowed to access this page."
 * Fix - Prevent fatal errors when WordPress.com token checks fail and preserve the shared connection during timeouts.
 * Fix - Send a synthetic purchase event during onboarding instead of data from the latest store order.
 * Fix - Send the quantity a shop or archive add-to-cart button adds with the Reddit AddToCart pixel and Conversions API events.
