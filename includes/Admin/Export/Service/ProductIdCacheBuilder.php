@@ -200,7 +200,7 @@ class ProductIdCacheBuilder implements CacheBuilderInterface {
 	 * catalog, not hidden or password-protected, and physical (not virtual and not
 	 * downloadable).
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @return bool
 	 */

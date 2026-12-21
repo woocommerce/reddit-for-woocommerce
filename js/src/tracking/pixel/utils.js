@@ -158,7 +158,7 @@ export const singleAddToCartClick = function ( event, eventId = '' ) {
  * Handles "Add to Cart" clicks from archive or loop pages.
  *
  * @since 0.1.0
- * @since n.e.x.t Takes the quantity from the caller instead of the button's `data-quantity`.
+ * @since 1.2.0 Takes the quantity from the caller instead of the button's `data-quantity`.
  *
  * @param {Event}  event        DOM event triggered by the user.
  * @param {string} [eventId=''] Optional unique event ID.

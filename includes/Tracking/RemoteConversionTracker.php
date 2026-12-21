@@ -256,7 +256,7 @@ class RemoteConversionTracker implements ConversionTrackerInterface {
 	 * event.
 	 *
 	 * @since 0.1.0
-	 * @since x.x.x Always sends synthetic data instead of the store's latest order.
+	 * @since 1.2.0 Always sends synthetic data instead of the store's latest order.
 	 *
 	 * @return void
 	 */

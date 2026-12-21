@@ -36,7 +36,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	 *
 	 * Payloads sent by the plugin's own tracking script are well under this.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @var int
 	 */
@@ -45,7 +45,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	/**
 	 * Length of a rate-limit window for the public AJAX tracking endpoints, in seconds.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @var int
 	 */
@@ -54,7 +54,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	/**
 	 * Requests one client can make to the public AJAX tracking endpoints per window.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @var int
 	 */
@@ -63,7 +63,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	/**
 	 * Requests the whole store accepts on the public AJAX tracking endpoints per window.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @var int
 	 */
@@ -72,7 +72,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	/**
 	 * Largest quantity accepted by the public AJAX AddToCart endpoint.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @var int
 	 */
@@ -344,7 +344,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	 * the payload doesn't match what the plugin's tracking script sends, or the
 	 * client or store is over its rate limit.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @param callable|null $is_valid_event Optional check of event-specific fields. It
 	 *                                      receives the decoded payload and runs before
@@ -398,7 +398,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	 * can race between simultaneous requests, which is acceptable because the
 	 * limits are approximate.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @return bool True when the request is within both limits; false otherwise.
 	 */
@@ -442,7 +442,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	/**
 	 * Returns the number of requests one client can make per window, after filtering.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @return int
 	 */
@@ -455,7 +455,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 		 * Raise it when visitors share an IP address, such as behind a proxy that
 		 * doesn't pass on the client's address.
 		 *
-		 * @since x.x.x
+		 * @since 1.2.0
 		 *
 		 * @param int $limit Requests per window. Default 30.
 		 */
@@ -467,7 +467,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	/**
 	 * Returns the number of requests the whole store accepts per window, after filtering.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @return int
 	 */
@@ -479,7 +479,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 		 * The limit is shared by the AddToCart, ViewContent and PageVisit endpoints.
 		 * Raise it for a high-traffic store.
 		 *
-		 * @since x.x.x
+		 * @since 1.2.0
 		 *
 		 * @param int $limit Requests per window. Default 1200.
 		 */
@@ -491,7 +491,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	/**
 	 * Returns a filtered rate limit, or the default when it isn't a positive integer.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @param mixed $limit    Value returned by the filter.
 	 * @param int   $fallback Limit to use when the filtered value is invalid.
@@ -506,7 +506,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	/**
 	 * Returns a rate-limit counter's count for the given window.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @param string $key    Transient name of the counter.
 	 * @param int    $window Current rate-limit window.
@@ -525,7 +525,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	/**
 	 * Returns the number of the current fixed rate-limit window.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @return int
 	 */
@@ -542,7 +542,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	 * one allowance rather than being rejected, and still count toward the
 	 * store-wide limit.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @return string
 	 */
@@ -555,7 +555,7 @@ class ConversionTrackingService implements ServiceStatusInterface {
 	/**
 	 * Ends a rejected public AJAX tracking request with a JSON error response.
 	 *
-	 * @since x.x.x
+	 * @since 1.2.0
 	 *
 	 * @param int $status_code HTTP status code to send.
 	 * @return void
