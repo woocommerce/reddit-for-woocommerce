@@ -2,17 +2,16 @@
  * External dependencies
  */
 import { __ } from '@wordpress/i18n';
-import { addQueryArgs } from '@wordpress/url';
 
 /**
  * Internal dependencies
  */
 import { rfwData } from '~/constants';
-import { API_NAMESPACE } from '~/data/constants';
 import AppButton from '~/components/app-button';
 import AccountCard, { APPEARANCE } from '~/components/account-card';
 import useDispatchCoreNotices from '~/hooks/useDispatchCoreNotices';
-import useApiFetchCallback from '~/hooks/useApiFetchCallback';
+import useRedditAuthorization from '~/hooks/useRedditAuthorization';
+import isRedditConnectUrl from '~/utils/isRedditConnectUrl';
 
 /**
  * Clicking on the button to connect a Reddit account.
@@ -27,17 +26,18 @@ import useApiFetchCallback from '~/hooks/useApiFetchCallback';
 const ConnectRedditComboAccountCard = ( { disabled } ) => {
 	const { createNotice } = useDispatchCoreNotices();
 	const nextPageName = rfwData?.setupComplete ? 'reconnect' : 'setup-reddit';
-	const query = { next_page_name: nextPageName };
-	const path = addQueryArgs( `${ API_NAMESPACE }/reddit/connect`, query );
-	const [ fetchRedditConnect, { loading, data } ] = useApiFetchCallback( {
-		path,
-	} );
+	const [ fetchRedditConnect, { loading, data, reset } ] =
+		useRedditAuthorization( nextPageName );
 
 	const handleConnectClick = async () => {
 		try {
-			const d = await fetchRedditConnect();
-			window.location.href = d.url;
+			const { url } = await fetchRedditConnect();
+			if ( ! isRedditConnectUrl( url ) ) {
+				throw new Error( 'Unexpected Reddit connect URL.' );
+			}
+			window.location.href = url;
 		} catch {
+			reset();
 			createNotice(
 				'error',
 				__(
