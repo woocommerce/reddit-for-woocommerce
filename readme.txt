@@ -55,6 +55,20 @@ Yes, it uses a [Jetpack](https://jetpack.com/) account to connect and communicat
 
 == Changelog ==
 
+= 1.2.0 - 2026-12-21 =
+* Add - REDTWOO-166: Add product level quantity and item price to CAPI events.
+* Add - Register Reddit for WooCommerce as a Jetpack connection participant so it appears in Jetpack's connected plugins list.
+* Dev - Add WordPress Design System lint and token tooling.
+* Dev - Pin the bundled WordPress Design System packages and keep a single copy of `@wordpress/private-apis`.
+* Fix - Opening Marketing > Reddit from another WooCommerce admin page no longer shows "Sorry, you are not allowed to access this page.".
+* Fix - Prevent fatal errors when WordPress.com token checks fail and preserve the shared connection during timeouts.
+* Fix - Send a synthetic purchase event during onboarding instead of data from the latest store order.
+* Fix - Send the quantity a shop or archive add-to-cart button adds with the Reddit AddToCart pixel and Conversions API events.
+* Fix - Stop sending Reddit "Add to cart" events as soon as a shopper withdraws marketing consent, without waiting for a page reload.
+* Fix - Validate and rate-limit requests to the public conversion tracking endpoints.
+* Tweak - Bump WooCommerce "tested up to" version to 11.4.
+* Update - Block creating a catalog file when onboarding with a store that has 0 products.
+
 = 1.1.1 - 2026-11-30 =
 * Add - Validate the store currency and block onboarding and catalog creation when it isn't supported by Reddit.
 * Fix - Conversions API events no longer fail on page-cached sites, and failed events are always logged.
@@ -66,13 +80,5 @@ Yes, it uses a [Jetpack](https://jetpack.com/) account to connect and communicat
 = 1.1.0 - 2026-11-25 =
 * Add - Send hashed customer match keys (email, phone number, external ID) with Reddit conversion events when Advanced Sharing is enabled.
 * Dev - Update dompurify to 3.4.18 to resolve Dependabot security alerts.
-
-= 1.0.8 - 2026-11-16 =
-* Dev - Tested with PHP 8.5.
-* Dev - Updates to local development files and dependencies to support Node 24.
-* Fix - Correct the Ad Partner base class namespace so optimized builds can load it.
-* Fix - Variation forms no longer stay stuck loading when Reddit tracking data is missing from the page.
-* Tweak - Bump WooCommerce "tested up to" version to 11.3.
-* Tweak - Update the WordPress.com logo on the account connection card.
 
 [See changelog for all versions](https://raw.githubusercontent.com/woocommerce/reddit-for-woocommerce/trunk/changelog.txt).
