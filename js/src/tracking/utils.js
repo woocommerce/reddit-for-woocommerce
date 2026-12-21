@@ -62,7 +62,7 @@ export function onLoopAddToCartClick( callback ) {
  * Interactivity API context, which is WooCommerce's internal markup, so any
  * value that can't be read falls back to 1.
  *
- * @since n.e.x.t
+ * @since 1.2.0
  *
  * @param {HTMLElement} button The clicked Add to Cart button.
  * @return {number} The quantity the button adds, at least 1.
