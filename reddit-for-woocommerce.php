@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Reddit for WooCommerce
  * Description: Seamlessly integrates your WooCommerce store with Reddit's powerful advertising platform, enabling you to reach millions of potential customers through engaging visual ads.
- * Version: 1.1.1
+ * Version: 1.2.0
  * Author: WooCommerce
  * Author URI: https://woocommerce.com/
  * Text Domain: reddit-for-woocommerce
@@ -11,9 +11,9 @@
  * Requires PHP: 7.4
  * PHP tested up to: 8.5
  * Requires at least: 7.0
- * Tested up to: 7.1
- * WC requires at least: 11.1
- * WC tested up to: 11.3
+ * Tested up to: 7.2
+ * WC requires at least: 11.2
+ * WC tested up to: 11.4
  * Woo:
  *
  * License: GNU General Public License v3.0
@@ -22,6 +22,9 @@
  * @package reddit-for-woocommerce
  */
 
+use Automattic\Jetpack\Config as JetpackConfig;
+use Automattic\Jetpack\Connection\Manager as JetpackConnectionManager;
+use RedditForWooCommerce\Config;
 use RedditForWooCommerce\Utils\Storage\Options;
 use RedditForWooCommerce\Utils\Storage\OptionDefaults;
 use RedditForWooCommerce\Utils\Helper;
@@ -31,7 +34,7 @@ use RedditForWooCommerce\ServiceKey;
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'REDDIT_FOR_WOOCOMMERCE_VERSION' ) ) {
-	define( 'REDDIT_FOR_WOOCOMMERCE_VERSION', '1.1.1' ); // WRCS: DEFINED_VERSION.
+	define( 'REDDIT_FOR_WOOCOMMERCE_VERSION', '1.2.0' ); // WRCS: DEFINED_VERSION.
 }
 
 if ( ! defined( 'REDDIT_FOR_WOOCOMMERCE_FILE' ) ) {
@@ -90,6 +93,47 @@ register_deactivation_hook(
 	function () use ( $export_service ) {
 		// Unschedule all tasks related to product catalog export.
 		$export_service->maybe_unschedule_export_jobs();
+	}
+);
+
+/*
+ * Register as a Jetpack connection participant so the plugin is listed alongside other
+ * connected plugins in Jetpack's connection tooling. This must run before Jetpack applies
+ * registrations at `plugins_loaded` priority 2, so it can't live inside a service, which
+ * only boots on `woocommerce_loaded`. The Jetpack packages are provided by WooCommerce.
+ */
+add_action(
+	'plugins_loaded',
+	function () {
+		if ( ! class_exists( JetpackConfig::class ) ) {
+			return;
+		}
+
+		( new JetpackConfig() )->ensure(
+			'connection',
+			array(
+				'slug' => Config::JETPACK_CONNECTION_SLUG,
+				// Cannot use __() here, it would load translations too early.
+				'name' => 'Reddit for WooCommerce',
+			)
+		);
+	},
+	1
+);
+
+// Replace the hardcoded connection name with a translated one once translations can load.
+add_action(
+	'init',
+	function () {
+		if ( ! class_exists( JetpackConnectionManager::class ) ) {
+			return;
+		}
+
+		$plugin = ( new JetpackConnectionManager( Config::JETPACK_CONNECTION_SLUG ) )->get_plugin();
+
+		if ( $plugin ) {
+			$plugin->add( __( 'Reddit for WooCommerce', 'reddit-for-woocommerce' ) );
+		}
 	}
 );
 

@@ -45,7 +45,7 @@ class SetupService {
 	 */
 	public function register_routes(): void {
 		$wcs_client     = ServiceContainer::get( ServiceKey::WCS_CLIENT );
-		$manager        = new Manager( Config::PLUGIN_SLUG );
+		$manager        = new Manager( Config::JETPACK_CONNECTION_SLUG );
 		$ad_partner_api = AdPartnerApi::get_instance( $wcs_client );
 
 		( new Controllers\JetpackAccountController( $wcs_client, $manager ) )->register_routes();

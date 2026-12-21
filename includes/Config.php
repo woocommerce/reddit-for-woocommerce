@@ -31,6 +31,16 @@ final class Config {
 	const PLUGIN_SLUG = 'reddit_for_woocommerce';
 
 	/**
+	 * Slug used to register the plugin with the Jetpack connection.
+	 *
+	 * Matches the plugin's text domain, so Jetpack's debugger can match the
+	 * connected plugin to the installed one and show its version.
+	 *
+	 * @since 1.1.2
+	 */
+	const JETPACK_CONNECTION_SLUG = 'reddit-for-woocommerce';
+
+	/**
 	 * The namespace used for all REST API endpoints exposed by this plugin.
 	 *
 	 * This value is appended to `/wp-json/` to form the full route base.

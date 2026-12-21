@@ -12,6 +12,7 @@ import {
 	onSingleProductPageVisit,
 	onPageVisit,
 	onFoundVariation,
+	getLoopAddToCartQuantity,
 } from './utils';
 import { singleAddToCartClick, addToCartClick } from './pixel/utils';
 import { sendCapiEvent } from './conversions/utils';
@@ -34,7 +35,13 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		return;
 	}
 
+	// Consent can be withdrawn after the page loads, and not every consent
+	// plugin reloads the page when it is, so check again on every click.
 	onSingleAddToCartClick( ( event ) => {
+		if ( ! hasUserConsent() ) {
+			return;
+		}
+
 		const eventId = document.querySelector(
 			`[name=${ TRACKING_DATA_VAR.event_id_el_name }]`
 		)?.value;
@@ -45,10 +52,15 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	} );
 
 	onLoopAddToCartClick( ( event ) => {
+		if ( ! hasUserConsent() ) {
+			return;
+		}
+
 		const eventId = window.crypto.randomUUID();
+		const quantity = getLoopAddToCartQuantity( event.currentTarget );
 
 		if ( isPixelEnabled ) {
-			addToCartClick( event, eventId );
+			addToCartClick( event, eventId, quantity );
 		}
 
 		const data = event.currentTarget.dataset;
@@ -57,7 +69,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			sendCapiEvent( RedditEvent.ADD_TO_CART, {
 				conversionId: eventId,
 				productId: data.product_id,
-				quantity: 1,
+				quantity,
 			} );
 		}
 	} );

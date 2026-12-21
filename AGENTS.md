@@ -6,7 +6,7 @@ Guidelines for AI coding agents working in this repository. This file contains i
 
 Reddit for WooCommerce is a WooCommerce extension that integrates a store with Reddit's advertising platform — enabling pixel tracking, server-side conversion events (CAPI), product catalog export, and campaign creation through Reddit Ads.
 
-- **Tech stack:** PHP 7.4+, WordPress 6.9+, WooCommerce 10.9+, Node 24 (npm 11), React, SCSS
+- **Tech stack:** PHP 7.4+, WordPress 7.0+, WooCommerce 11.2+, Node 24 (npm 11), React, SCSS
 - **Repository:** `woocommerce/reddit-for-woocommerce`, text domain: `reddit-for-woocommerce`
 - **External dependencies:** Jetpack (auth/connection), WooCommerce Connect Server (proxy to Reddit APIs)
 
@@ -103,6 +103,7 @@ npm run lint            # Run all linters (PHP + JS + CSS)
 npm run lint:php        # PHPCS
 npm run lint:js         # ESLint
 npm run lint:js:fix     # ESLint auto-fix
+npm run lint:js:prune-suppressions  # Drop stale WPDS suppressions after migrating a file
 npm run lint:css        # Stylelint
 ```
 
@@ -187,6 +188,10 @@ npm run doc:tracking    # Generate tracking documentation
 - **Formatting:** `wp-prettier`.
 - **i18n:** All user-facing strings must use `reddit-for-woocommerce` text domain.
 - **Security:** Nonce verification, sanitization (`wc_clean()`), escaping (`esc_html()`, `esc_attr()`).
+
+### Docblocks
+
+- **Version placeholders.** In PHP and JS docblocks, write `@since x.x.x` for code that has not been released yet, and `@deprecated x.x.x` when deprecating something, instead of guessing the next version. Pass `'x.x.x'` as the version to runtime deprecation calls too, e.g. `wc_deprecated_function( __METHOD__, 'x.x.x' )`, so the notice matches the docblock. Never change the `@since` of a symbol that has already shipped: it records the version that introduced it. During release prep, the Bump Versions workflow (`.github/workflows/bump-versions.yml`) replaces these placeholders in `includes/`, `js/src/`, and `reddit-for-woocommerce.php` with the release version, in the same commit as the version bump. Only an exact `x.x.x` directly after one of those tags, or an exact quoted `'x.x.x'` string, is replaced. The older `n.e.x.t` spelling is still replaced for now, but use `x.x.x` in new code. This is a convention, not a lint rule: a guessed version is not blocked, it just is not updated automatically.
 
 ### GitHub Actions
 
@@ -300,6 +305,9 @@ The build extends `@wordpress/scripts` webpack config with `WooCommerceDependenc
 - **Never edit `Tracking.md` below the `<woocommerce-grow-tracking-jsdoc>` marker.** It is generated from JSDoc `@event` / `@fires` annotations by `npm run doc:tracking`. Edit the annotations, then regenerate.
 - **Declare each tracking `@event` on the component that actually fires it.** `woocommerce-grow-tracking-jsdoc` renders one section per `@event` *declaration*, not per event name. Never add a separate doc-only module just to hold declarations. If a single reusable component fires the event and other files merely render it (e.g. `js/src/components/app-documentation-link/index.js` for `rfw_documentation_link_click`), declare it once there and reference it from callers with `@fires` only — cross-file `@fires` references require the event name to be added to `definedTypes` in `.eslintrc.js`, otherwise `jsdoc/no-undefined-types` flags it. If the same event name is independently fired by more than one component (e.g. the Reddit Ads promo's `rfw_reddit_ads_promo_shown`, fired separately by the order-attribution and channel-visibility meta boxes), declare `@event` on each of them — this renders one `Tracking.md` section per component, which is expected, and avoids `definedTypes` entries entirely.
 - **Write a bare `|` in `@property` descriptions.** The generator escapes it to `\|` for the Markdown table. Writing `\|` yourself renders `\\|`, which breaks the table cell.
+- **Don't add entries to `eslint-suppressions.json` to get a change through.** It records the existing uses of components the WordPress Design System no longer recommends (`wpds/use-recommended-components`). New code uses the recommended `@wordpress/ui` component. After migrating a file, run `npm run lint:js:prune-suppressions`. Details in `docs/design-system.md`.
+- **Update `@wordpress/ui`, `@wordpress/admin-ui` and `@wordpress/theme` together, at exact versions, and move the `@wordpress/private-apis` override with them.** WordPress doesn't ship these packages, so we bundle them, and a second copy of `@wordpress/private-apis` in the tree can break Jest with "Cannot unlock an object that was not locked before" (or not, depending on how npm resolves, so passing tests are not proof). Don't hold a nested version in `package-lock.json` by hand to work around it. Details in `docs/design-system.md`.
+- **Don't write fallbacks for `--wpds-*` tokens by hand.** Stylelint rejects them; the webpack PostCSS step adds them at build time.
 - **Always run linting before committing.** Run `npm run lint` to catch PHP, JS, and CSS issues early.
 - **Don't call Reddit APIs directly.** All external calls must go through `WcsClient` → WCS. Direct HTTP requests to Reddit will bypass auth and break in production.
 - **Don't store Reddit credentials locally.** Authentication is handled entirely by Jetpack tokens. The plugin holds no OAuth tokens directly.

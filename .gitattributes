@@ -17,6 +17,8 @@ phpunit.xml.dist export-ignore
 webpack.config.js export-ignore
 jest.config.js export-ignore
 eslint.config.js export-ignore
+eslint-suppressions.json export-ignore
+docs export-ignore
 .eslintrc.js export-ignore
 reddit-for-woocommerce.zip export-ignore
 .editorconfig export-ignore

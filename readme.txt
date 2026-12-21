@@ -1,8 +1,8 @@
 === Reddit for WooCommerce ===
 Contributors: automattic, woocommerce
 Tags: woocommerce, woo, reddit, product feed, ads
-Tested up to: 7.1
-Stable tag: 1.1.1
+Tested up to: 7.2
+Stable tag: 1.2.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -44,7 +44,7 @@ Getting started with the Reddit for WooCommerce plugin is quick and easy! Just f
 
 == External services ==
 
-This plugin connects to a [Reddit](https://www.reddit.com) Business account to automatically sync the product catalog and track pixel and conversions events. For pixel tracking, the plugin loads the pixel script from https://www.redditstatic.com/ and sends product details, order totals, user IP address, and user agent information in the event payload if user has given consent.
+This plugin connects to a [Reddit](https://www.reddit.com) Business account to automatically sync the product catalog and track pixel and conversions events. For pixel tracking, the plugin loads the pixel script from https://www.redditstatic.com/ and sends product details, order totals, user IP address, and user agent information in the event payload. Tracking runs by default. If a consent management plugin that supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) is active, the plugin checks it each time an event happens and sends nothing while it reports that the shopper hasn't given marketing consent, including right after the shopper withdraws consent on the page they are viewing.
 
 This service is provided by "Reddit, Inc.": [terms of use](https://redditinc.com/policies/user-agreement), [privacy policy](https://www.reddit.com/policies/privacy-policy).
 
@@ -54,6 +54,21 @@ This service is provided by "Reddit, Inc.": [terms of use](https://redditinc.com
 Yes, it uses a [Jetpack](https://jetpack.com/) account to connect and communicate with the [Reddit](https://www.reddit.com) API.
 
 == Changelog ==
+
+= 1.2.0 - 2026-12-21 =
+* Add - Register Reddit for WooCommerce as a Jetpack connection participant so it appears in Jetpack's connected plugins list.
+* Add - Send product-level quantity and item price with Conversions API events.
+* Fix - Opening Marketing > Reddit from another WooCommerce admin page no longer shows "Sorry, you are not allowed to access this page."
+* Fix - Prevent fatal errors when WordPress.com token checks fail and preserve the shared connection during timeouts.
+* Fix - Send a synthetic purchase event during onboarding instead of data from the latest store order.
+* Fix - Send the quantity a shop or archive add-to-cart button adds with the Reddit AddToCart pixel and Conversions API events.
+* Fix - Show an error notice instead of a broken page when the WordPress.com connection fails.
+* Fix - Stop sending Reddit "Add to cart" events as soon as a shopper withdraws marketing consent, without waiting for a page reload.
+* Fix - Validate and rate-limit requests to the public conversion tracking endpoints.
+* Tweak - Bump the minimum supported WooCommerce version to 11.2.
+* Tweak - Bump WooCommerce "tested up to" version to 11.4.
+* Tweak - Bump WordPress "tested up to" version to 7.2.
+* Update - Block creating a catalog file when onboarding with a store that has 0 products.
 
 = 1.1.1 - 2026-11-30 =
 * Add - Validate the store currency and block onboarding and catalog creation when it isn't supported by Reddit.
@@ -66,13 +81,5 @@ Yes, it uses a [Jetpack](https://jetpack.com/) account to connect and communicat
 = 1.1.0 - 2026-11-25 =
 * Add - Send hashed customer match keys (email, phone number, external ID) with Reddit conversion events when Advanced Sharing is enabled.
 * Dev - Update dompurify to 3.4.18 to resolve Dependabot security alerts.
-
-= 1.0.8 - 2026-11-16 =
-* Dev - Tested with PHP 8.5.
-* Dev - Updates to local development files and dependencies to support Node 24.
-* Fix - Correct the Ad Partner base class namespace so optimized builds can load it.
-* Fix - Variation forms no longer stay stuck loading when Reddit tracking data is missing from the page.
-* Tweak - Bump WooCommerce "tested up to" version to 11.3.
-* Tweak - Update the WordPress.com logo on the account connection card.
 
 [See changelog for all versions](https://raw.githubusercontent.com/woocommerce/reddit-for-woocommerce/trunk/changelog.txt).
