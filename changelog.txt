@@ -12,7 +12,7 @@
 * Fix - Validate and rate-limit requests to the public conversion tracking endpoints.
 * Tweak - Bump the minimum supported WooCommerce version to 11.2.
 * Tweak - Bump WooCommerce "tested up to" version to 11.4.
-* Tweak - Bump WordPress "Tested up to" version to 7.2.
+* Tweak - Bump WordPress "tested up to" version to 7.2.
 * Update - Block creating a catalog file when onboarding with a store that has 0 products.
 
 = 1.1.1 - 2026-11-30 =
