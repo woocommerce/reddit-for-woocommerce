@@ -64,9 +64,12 @@ Yes, it uses a [Jetpack](https://jetpack.com/) account to connect and communicat
 * Fix - Prevent fatal errors when WordPress.com token checks fail and preserve the shared connection during timeouts.
 * Fix - Send a synthetic purchase event during onboarding instead of data from the latest store order.
 * Fix - Send the quantity a shop or archive add-to-cart button adds with the Reddit AddToCart pixel and Conversions API events.
+* Fix - Show an error notice instead of a broken page when the WordPress.com connection fails.
 * Fix - Stop sending Reddit "Add to cart" events as soon as a shopper withdraws marketing consent, without waiting for a page reload.
 * Fix - Validate and rate-limit requests to the public conversion tracking endpoints.
+* Tweak - Bump the minimum supported WooCommerce version to 11.2.
 * Tweak - Bump WooCommerce "tested up to" version to 11.4.
+* Tweak - Bump WordPress "Tested up to" version to 7.2.
 * Update - Block creating a catalog file when onboarding with a store that has 0 products.
 
 = 1.1.1 - 2026-11-30 =
