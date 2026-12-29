@@ -96,11 +96,17 @@ class RemoteConversionTracker implements ConversionTrackerInterface {
 		// Make sure there is a valid order object and it is not already marked as tracked.
 		if ( ! $order || in_array( $current_state, $track_states, true ) ) {
 			return;
-		} else {
-			// Mark the order as queued for tracking.
-			$order->update_meta_data( self::ORDER_CONVERSION_TRACKED_META_KEY, 'queued' );
-			$order->save_meta_data();
 		}
+
+		// WooCommerce shows the order confirmation for a declined payment too. Leave the order
+		// unmarked, so the purchase is still tracked if the customer pays for it later.
+		if ( $order->has_status( array( 'failed', 'cancelled' ) ) ) {
+			return;
+		}
+
+		// Mark the order as queued for tracking.
+		$order->update_meta_data( self::ORDER_CONVERSION_TRACKED_META_KEY, 'queued' );
+		$order->save_meta_data();
 
 		$event   = new PurchaseEvent( $order_id );
 		$payload = $event->build_payload(
