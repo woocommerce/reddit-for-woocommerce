@@ -217,6 +217,12 @@ final class RemotePixelTracker implements PixelTrackerInterface {
 			return;
 		}
 
+		// WooCommerce shows the order confirmation for a declined payment too. Leave the order
+		// unmarked, so the purchase is still tracked if the customer pays for it later.
+		if ( $order->has_status( array( 'failed', 'cancelled' ) ) ) {
+			return;
+		}
+
 		// Mark the order as tracked, to avoid double-reporting if the confirmation page is reloaded.
 		$order->update_meta_data( self::ORDER_PIXEL_TRACKED_META_KEY, 1 );
 		$order->save_meta_data();

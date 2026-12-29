@@ -285,4 +285,54 @@ class RemoteConversionTrackerTest extends WP_UnitTestCase {
 		$this->assertArrayNotHasKey( 'phone_number', $user );
 		$this->assertArrayNotHasKey( 'external_id', $user );
 	}
+
+	/**
+	 * An unpaid order queues nothing, and still queues its Purchase once it is paid.
+	 *
+	 * @dataProvider provide_unpaid_order_statuses
+	 *
+	 * @param string $status Order status.
+	 */
+	public function test_track_purchase_waits_until_an_unpaid_order_is_paid( string $status ): void {
+		$queued = 0;
+		add_filter(
+			'pre_as_enqueue_async_action',
+			function () use ( &$queued ) {
+				++$queued;
+				return 1;
+			}
+		);
+
+		$order   = wc_create_order( array( 'status' => $status ) );
+		$tracker = new RemoteConversionTracker(
+			$this->createMock( WcsClient::class ),
+			$this->createMock( ConversionEventLogger::class )
+		);
+
+		$tracker->track_purchase( $order->get_id() );
+
+		$this->assertSame( 0, $queued );
+		$this->assertSame(
+			'',
+			wc_get_order( $order->get_id() )->get_meta( RemoteConversionTracker::ORDER_CONVERSION_TRACKED_META_KEY, true )
+		);
+
+		$order->set_status( 'processing' );
+		$order->save();
+		$tracker->track_purchase( $order->get_id() );
+
+		$this->assertSame( 1, $queued );
+	}
+
+	/**
+	 * Statuses of orders that were not paid.
+	 *
+	 * @return array[]
+	 */
+	public function provide_unpaid_order_statuses(): array {
+		return array(
+			'failed'    => array( 'failed' ),
+			'cancelled' => array( 'cancelled' ),
+		);
+	}
 }

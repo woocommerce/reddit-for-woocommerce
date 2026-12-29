@@ -265,4 +265,50 @@ class RemotePixelTrackerTest extends WP_UnitTestCase {
 			$output
 		);
 	}
+
+	/**
+	 * An unpaid order fires no Purchase pixel, and still fires it once the order is paid.
+	 *
+	 * @dataProvider provide_unpaid_order_statuses
+	 *
+	 * @param string $status Order status.
+	 */
+	public function test_track_purchase_event_waits_until_an_unpaid_order_is_paid( string $status ) {
+		$order = wc_create_order( array( 'status' => $status ) );
+
+		add_filter( 'woocommerce_is_order_received_page', '__return_true' );
+		set_query_var( 'order-received', $order->get_id() );
+		$_GET['key'] = $order->get_order_key();
+		wp_register_script( \RedditForWooCommerce\Config::ASSET_HANDLE_PREFIX . 'tracking', 'https://example.test/tracking.js', array(), '1.0.0', true );
+
+		$tracker = new RemotePixelTracker( $this->createMock( WcsClient::class ) );
+		$tracker->track_purchase_event();
+
+		$unpaid_script = $this->get_tracking_inline_script();
+		$unpaid_meta   = wc_get_order( $order->get_id() )->get_meta( '_reddit_pixel_tracked', true );
+
+		$order->set_status( 'processing' );
+		$order->save();
+		$tracker->track_purchase_event();
+
+		unset( $_GET['key'] );
+		set_query_var( 'order-received', '' );
+		remove_filter( 'woocommerce_is_order_received_page', '__return_true' );
+
+		$this->assertStringNotContainsString( 'rdt("track", "Purchase"', $unpaid_script );
+		$this->assertSame( '', $unpaid_meta );
+		$this->assertStringContainsString( 'rdt("track", "Purchase"', $this->get_tracking_inline_script() );
+	}
+
+	/**
+	 * Statuses of orders that were not paid.
+	 *
+	 * @return array[]
+	 */
+	public function provide_unpaid_order_statuses(): array {
+		return array(
+			'failed'    => array( 'failed' ),
+			'cancelled' => array( 'cancelled' ),
+		);
+	}
 }
